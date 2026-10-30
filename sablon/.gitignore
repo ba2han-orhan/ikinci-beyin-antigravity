@@ -1,0 +1,20 @@
+# Sırlar: asla commit edilmez
+# (.agents/hooks.json bu makinenin mutlak yollarını taşır; kurulumda yeniden üretilir)
+.agents/hooks.json
+.env
+*.yedek
+*.yedek-*
+*.bak
+*.orig
+
+# Yerel çalışma durumu
+.beyin/hooks/.state/
+.beyin/scripts/.state/*
+!.beyin/scripts/.state/.gitkeep
+
+# İşletim sistemi / editör gürültüsü
+.DS_Store
+.obsidian/workspace*
+.obsidian/cache
+__pycache__/
+*.pyc
