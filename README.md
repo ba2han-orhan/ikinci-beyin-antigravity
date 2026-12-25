@@ -23,7 +23,7 @@ Kendi asistanına şunu yaz:
 
 > Şu repodan alabileceğimiz bir şey var mı? İndir, içindeki YENILIKLER.md dosyasını oku, bizim sistemle karşılaştır ve işimize yarayanları bana seçtir: https://github.com/ba2han-orhan/ikinci-beyin-antigravity
 
-Hiçbir şey sormadan değiştirmez. `yenilik-al` skill'ini de alırsan sonraki seferde "kitte yeni ne var?" yeter; aynı skill başka repo, mail ya da txt için de çalışır.
+Hiçbir şey sormadan değiştirmez. Sonraki seferde de aynı mesaj yeter.
 
 ## İçerik
 

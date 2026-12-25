@@ -98,11 +98,6 @@ bozulursa yedeğe dön, hata metnini kullanıcıya ver; kitin sahibine iletsin.
 - **Ne:** Ajan teslimden önce iddialarını gördüm, çıkardım, varsaydım diye ayırır ve en önemlilerini sınar.
 - **Dosyalar:** `.agents/skills/oz-denetim/`
 
-### Y11 · Bir dahaki sefere tek cümle yetsin
-- **Ne:** Kullanıcı "kitte yeni ne var?" deyince bu listeye bakılır; başka bir repo, mail ya da txt verip
-  "buradan alabileceğimiz bir şey var mı?" derse aynı eleme onun için yapılır. Öner.
-- **Dosyalar:** `.agents/skills/yenilik-al/`
-
 ## Hazır kodu olmayan fikirler
 
 Kullanıcı isterse kendi sisteminde sen kur:

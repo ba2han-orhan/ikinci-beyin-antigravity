@@ -34,7 +34,6 @@ Kullanıcı: {{KULLANICI_ADI}}. Bağlam: {{KULLANICI_BAGLAM}}
 | Sağlık kontrolü | `beyin-doktor` skill'i ("beyin doktor") |
 | Haftalık özet | `haftalik-ozet` skill'i |
 | Tekrar eden hatalar | `hata-defteri` skill'i |
-| "Buradan alabileceğimiz bir şey var mı" (repo, mail, txt), "kitte yeni ne var" | `yenilik-al` skill'i |
 | Eski sohbet geçmişi aktarımı | `gecmis-import` skill'i |
 
 {{MEVCUT_NOTLAR_SATIRI}}
