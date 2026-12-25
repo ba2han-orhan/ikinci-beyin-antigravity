@@ -115,7 +115,7 @@ def doldur(metin: str, degerler: dict[str, str]) -> str:
     return YER_TUTUCU.sub(degistir, metin)
 
 
-MEKANIK = (".beyin/hooks", ".beyin/scripts", ".beyin/config", ".agents/skills")
+MEKANIK = (".beyin/hooks", ".beyin/scripts", ".beyin/config", ".beyin/arama", ".agents/skills")
 
 
 def guncelle(hedef: Path, kuru: bool) -> int:
@@ -135,6 +135,7 @@ def guncelle(hedef: Path, kuru: bool) -> int:
             hedef_yol.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(kaynak, hedef_yol)
     if not kuru:
+        shutil.copy2(SABLON / ".beyin-version", hedef / ".beyin-version")
         sonuc = subprocess.run([sys.executable, str(hedef / ".beyin/scripts/antigravity_kur.py")],
                                capture_output=True, text=True, encoding="utf-8")
         print(sonuc.stdout.strip() or sonuc.stderr.strip())

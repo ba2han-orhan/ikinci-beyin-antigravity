@@ -45,7 +45,8 @@ if sys.platform == "win32":  # pragma: no cover - platform branch
 
     def detached_kwargs() -> dict[str, Any]:
         flags = subprocess.CREATE_NEW_PROCESS_GROUP
-        flags |= getattr(subprocess, "DETACHED_PROCESS", 0x00000008)
+        # DETACHED_PROCESS, Windows Terminal'de her tur sonunda boş bir python.exe penceresi açıyordu.
+        flags |= getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000)
         return {"creationflags": flags}
 
 else:

@@ -147,7 +147,7 @@ def _latest_user_prompt(transcript_path: Path) -> tuple[int | None, str | None]:
     try:
         if transcript_path.is_symlink() or not transcript_path.is_file():
             return None, None
-        lines = transcript_path.read_text(encoding="utf-8", errors="replace").splitlines()
+        lines = transcript_path.read_text(encoding="utf-8", errors="replace").split("\n")
     except OSError:
         return None, None
     for raw_line in reversed(lines):
@@ -252,6 +252,34 @@ def pre_invocation(
     if not messages:
         return {}
     return {"injectSteps": [{"ephemeralMessage": "\n\n".join(messages)}]}
+
+
+def pre_tool_use(payload: dict[str, Any]) -> dict[str, Any]:
+    """Geri alınamaz kabuk komutunu durdurur; bekçinin kendi hatası aracı kilitlemez."""
+    if os.environ.get("BEYIN_INVOKED_BY"):
+        return {"decision": "allow"}
+    call = payload.get("toolCall")
+    if isinstance(call, dict):
+        name, args = call.get("name"), call.get("args")
+    else:
+        name, args = payload.get("toolName"), payload.get("toolInput")
+    if str(name or "").strip().lower() != "run_command" or not isinstance(args, dict):
+        return {"decision": "allow"}
+    command = str(args.get("CommandLine") or args.get("command") or "")
+    paths = payload.get("workspacePaths")
+    cwd = args.get("Cwd") or (paths[0] if isinstance(paths, list) and paths else None)
+    try:
+        sys.path.insert(0, str(VAULT_ROOT / ".beyin" / "hooks"))
+        import komut_bekcisi
+        reason = komut_bekcisi.karar(command, cwd if isinstance(cwd, str) else None)
+    except Exception as exc:
+        flush.write_health(STATE_DIR, f"warn:komut-bekcisi:{exc.__class__.__name__}", warning=True)
+        return {"decision": "allow"}
+    if reason is None:
+        return {"decision": "allow"}
+    return {"decision": "deny", "reason": (
+        f"Yıkıcı komut bekçisi durdurdu: {reason}. Bu işlem geri alınamaz. Kullanıcıya neyi neden "
+        "yapacağını söyle; onaylarsa komutu kendisi çalıştırır. Kancayı atlatmaya çalışma.")}
 
 
 def post_tool_use(payload: dict[str, Any]) -> dict[str, Any]:
@@ -471,7 +499,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=("session-start", "pre-invocation", "post-tool-use", "stop", "worker"),
+        choices=("session-start", "pre-invocation", "pre-tool-use", "post-tool-use", "stop", "worker"),
     )
     parser.add_argument("--hook-input", type=Path)
     args = parser.parse_args(argv)
@@ -488,12 +516,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             output: dict[str, Any] = session_start(payload)
         elif args.action == "pre-invocation":
             output = pre_invocation(payload)
+        elif args.action == "pre-tool-use":
+            output = pre_tool_use(payload)
         elif args.action == "post-tool-use":
             output = post_tool_use(payload)
         else:
             output = stop(payload)
     except (OSError, ValueError, json.JSONDecodeError):
-        output = {"decision": "stop"} if args.action == "stop" else {}
+        output = {"stop": {"decision": "stop"}, "pre-tool-use": {"decision": "allow"}}.get(args.action, {})
     print(json.dumps(output, ensure_ascii=False))
     return 0
 

@@ -245,8 +245,8 @@ Kullanıcıya şu biçimde kısa bir rapor ver:
 ✅ İkinci beyin kuruldu: <HEDEF>
 - Asistan: <ASISTAN_ADI> · Ton: <TON>
 - Mevcut notlar: <N> not, dokunulmadı
-- Hook'lar: 4 Antigravity olayı bağlı (oturum başı, her mesaj, araç sonrası, tur sonu)
-- Skill'ler: beyin-doktor, haftalik-ozet, hata-defteri, gecmis-import
+- Hook'lar: 5 Antigravity olayı bağlı (oturum başı, her mesaj, komut öncesi, araç sonrası, tur sonu)
+- Skill'ler: beyin-doktor, haftalik-ozet, hata-defteri, gecmis-import, dobra, oz-denetim, yenilik-al
 - Yedek: <git commit / remote / zamanlayıcı durumu>
 - Atlanan dosyalar: <varsa>
 ```
@@ -273,7 +273,7 @@ Sonra kullanım talimatını ver:
 
 ## Sonra: güncelleme ve kaldırma
 
-**Güncelleme:** Repo güncellenirse yalnız mekanik katman (hook, script, skill) yenilenir; hafıza ve
+**Güncelleme:** Seçerek almak için `YENILIKLER.md` dosyasını izle. Hepsini almak için: repo güncellenirse yalnız mekanik katman (hook, script, skill) yenilenir; hafıza ve
 notlara dokunulmaz:
 
 ```powershell

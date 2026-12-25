@@ -1,0 +1,80 @@
+# Sorgu eşdeğerleri. Her satır bir kümedir.
+# Teknik terimler, kısaltmalar ve Türkçe karşılıklar
+ablation	ablasyon	bileşen çıkarma deneyi
+agent	ajan
+alias	takma ad
+anchor	çapa	ankor
+append only	yalnızca ekleme
+archive	arşiv
+artificial intelligence	yapay zekâ
+backup	yedek	yedekleme
+benchmark	kıyaslama	kıyas seti
+branch	git dalı
+cache	önbellek
+checkpoint	kontrol noktası
+code review	kod incelemesi
+cold start	soğuk başlangıç
+command line interface	komut satırı arayüzü	cli
+context	bağlam
+context window	bağlam penceresi
+credential	kimlik bilgisi
+data loss	veri kaybı
+debugging	hata ayıklama
+dependency	bağımlılık
+deployment	dağıtım
+deterministic	deterministik	belirlenimci
+duplicate	yinelenen	mükerrer
+embedding	gömme vektörü	vektör temsili
+encryption	şifreleme
+fallback	yedek seçenek
+feedback	geri bildirim
+fine tuning	ince ayar
+guardrail	koruma kuralı
+handoff	devir
+holdout	ayrı tutulan değerlendirme kümesi
+hook	kanca
+idempotency	idempotent	tekrarlı çağrı güvenliği
+information retrieval	bilgi erişimi
+keyword	anahtar kelime
+last write wins	son yazılan kazanır
+latency	gecikme
+lexical	sözcüksel
+lint	statik biçim denetimi
+llm	large language model	büyük dil modeli
+logging	loglama	günlükleme
+malware	zararlı yazılım
+memory	hafıza	bellek
+mvp	minimum viable product	asgari uygulanabilir ürün
+observability	gözlemlenebilirlik
+orchestration	orkestrasyon
+overfitting	aşırı uyum	ezberleme
+parallelism	paralellik
+payload	yük verisi
+provenance	kaynak kökeni
+pull request	pr
+quota	kota
+rate limit	istek hız sınırı
+read only	salt okunur	salt okur
+refactor	yeniden yapılandırma
+regression	gerileme	regresyon
+reranker	yeniden sıralayıcı
+retrieval	getirme
+retry	yeniden deneme
+rollback	geri alma
+runbook	işletim kılavuzu
+sandbox	kum havuzu	sanal alan
+schema	şema
+screen time	ekran süresi
+secret	gizli bilgi
+snapshot	anlık görüntü
+source code	kaynak kod
+source of truth	doğruluk kaynağı
+ssot	single source of truth	tek doğruluk kaynağı
+state machine	durum makinesi
+test fixture	test düzeneği
+threat model	tehdit modeli
+timeout	zaman aşımı
+workflow	iş akışı
+# Notların frontmatter aliases alanları
+ProjectScreenTime	Limen Lock	Dijital Denge
+ProjectWarehouse	depo otomasyonu	depo oyunu

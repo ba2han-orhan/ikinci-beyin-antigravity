@@ -57,7 +57,13 @@ def rules_block() -> str:
             active = True
         if active:
             out.append(line)
-    return "\n".join(out).rstrip("\n")
+    text = "\n".join(out).rstrip("\n")
+    try:  # [geçerli: ...], [önem: ...] etiketleri; süzgeç yoksa ya da bozulursa kurallar aynen gelir
+        from datetime import date
+        import acilis_suzgeci
+        return acilis_suzgeci.suz(text, date.today(), 9900)[0].rstrip("\n")
+    except Exception:
+        return text
 
 
 def last_session() -> str:

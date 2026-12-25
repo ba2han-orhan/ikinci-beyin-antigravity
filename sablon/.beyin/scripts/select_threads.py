@@ -19,10 +19,30 @@ def units(text):
     return len(text.encode('utf-16-le')) // 2
 
 
+_WORD_RE = re.compile(r'[a-z0-9]+')
+_TR_MAP = str.maketrans('çıöşüğÇİÖŞÜĞ', 'ciosugciosug')
+_COMB_RE = re.compile(
+    '[' + ''.join(chr(i) for i in range(0x0300, 0x0370) if unicodedata.combining(chr(i))) + ']+'
+)
+_MAYBE_COMB_HIGH = re.compile(
+    r'[\u0370-\u1fff\u20d0-\u20ff\u2ce0-\u2dff\u3020-\u309f\ua640-\uabff'
+    r'\ufb1e\ufe20-\ufe2f\U00010000-\U0001efff\U00020000-\U0010ffff]'
+)
+
+
+def normalize_words(text):
+    text = text.translate(_TR_MAP).casefold()
+    if not text.isascii():
+        text = unicodedata.normalize('NFKD', text)
+        if not text.isascii():
+            text = _COMB_RE.sub('', text)
+            if _MAYBE_COMB_HIGH.search(text) and any(unicodedata.combining(c) for c in text if ord(c) >= 0x370):
+                text = ''.join(c for c in text if not unicodedata.combining(c))
+    return _WORD_RE.findall(text)
+
+
 def normalize(text):
-    text = text.casefold().replace('ı', 'i')
-    text = ''.join(c for c in unicodedata.normalize('NFKD', text) if not unicodedata.combining(c))
-    return ' '.join(re.findall(r'[a-z0-9]+', text))
+    return ' '.join(normalize_words(text))
 
 
 def parse(text):

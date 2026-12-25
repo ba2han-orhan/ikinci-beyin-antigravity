@@ -51,7 +51,7 @@ def hook_kaydi() -> None:
         kayit("HATA", "Hook kaydı", ".agents/hooks.json içinde 'beyin' yok → python .beyin/scripts/antigravity_kur.py")
         return
     eksik = [o for o in ("SessionStart", "PreInvocation", "PostToolUse", "Stop") if o not in girdi]
-    komutlar = " ".join(h["command"] for liste in girdi.values() for h in liste)
+    komutlar = json.dumps(girdi, ensure_ascii=False).replace("\\\\", "\\")
     tasinmis = str(VAULT / ".beyin") not in komutlar
     if eksik or tasinmis:
         kayit("HATA", "Hook kaydı", ("olay eksik: " + ", ".join(eksik)) if eksik
@@ -97,6 +97,9 @@ def gunluk_log() -> None:
 
 
 def derleme() -> None:
+    if (VAULT / ".beyin" / "derleme-kapali").is_file():
+        kayit("OK", "Derleme", "bilerek kapalı (.beyin/derleme-kapali)")
+        return
     veri = json_oku(STATE / "compile-state.json")
     if not isinstance(veri, dict):
         kayit("UYARI", "Derleme", "henüz hiç derleme çalışmadı (akşam 18:00 sonrası ilk oturumda başlar)")

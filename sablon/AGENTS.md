@@ -21,6 +21,7 @@ Kullanıcı: {{KULLANICI_ADI}}. Bağlam: {{KULLANICI_BAGLAM}}
 | --- | --- |
 | Günün durumu, ana sayfa | [[kontrol-paneli]] |
 | Ham yakalama, hızlı not | [[hizli-not-yakalama]] (mesajın sonuna ` 000` yazmak oraya kaydeder) |
+| Geçmişte konuşulan, "bunu yapmıştık" | Önce `python .beyin/scripts/memory_lookup.py "sorgu" --format text`, sonra kaynak dosyayı aç |
 | Hedefler, tarihler | [[hedefler-genel-bakis]]; tarih yaklaşınca oturum başında hatırlat |
 | Proje işi | [[projeler-genel-bakis]] → ilgili `<proje>-proje-durum-ozeti.md` |
 | İnsan yazımı kalıcı bilgi | [[kalici-bilgi-rehberi]] |
@@ -33,6 +34,7 @@ Kullanıcı: {{KULLANICI_ADI}}. Bağlam: {{KULLANICI_BAGLAM}}
 | Sağlık kontrolü | `beyin-doktor` skill'i ("beyin doktor") |
 | Haftalık özet | `haftalik-ozet` skill'i |
 | Tekrar eden hatalar | `hata-defteri` skill'i |
+| "Buradan alabileceğimiz bir şey var mı" (repo, mail, txt), "kitte yeni ne var" | `yenilik-al` skill'i |
 | Eski sohbet geçmişi aktarımı | `gecmis-import` skill'i |
 
 {{MEVCUT_NOTLAR_SATIRI}}

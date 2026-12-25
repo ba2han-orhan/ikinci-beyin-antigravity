@@ -4,6 +4,7 @@
 import argparse
 import hashlib
 import os
+import re
 import tempfile
 from pathlib import Path
 
@@ -20,12 +21,17 @@ def headings(text, levels=("# ", "## ")):
 
 def write(root, relative, text, expected=None, append=False):
     root = Path(root).resolve()
-    path = root / relative
-    resolved = path.resolve()
-    if (not resolved.is_relative_to(root) or path.suffix != ".md"
+    given = root / relative
+    resolved = given.resolve()
+    korunan = ("agents.md", "claude.md")
+    if (not resolved.is_relative_to(root) or given.suffix != ".md" or resolved.suffix != ".md"
+            or resolved == root
             or resolved.relative_to(root).parts[0].startswith(("550-", "800-"))
-            or path.name in ("AGENTS.md", "CLAUDE.md") or resolved.name in ("AGENTS.md", "CLAUDE.md")):
+            or given.name.casefold() in korunan or resolved.name.casefold() in korunan):
         raise ValueError("İzin verilmeyen hafıza yolu")
+    # işlemler çözülmüş yolda yapılır. Önceden "800-x/../850-x/a.md" yasak önekli
+    # artık dizin açıyor, symlink'li not os.replace ile kopyaya dönüşüp bağı koparıyordu.
+    path = resolved
     if not append and not expected:
         raise ValueError("Değiştirme için --expected SHA-256 zorunlu; yeni not için 'new'")
     folder = root / ".beyin/scripts/.state/write-locks"
@@ -42,9 +48,11 @@ def write(root, relative, text, expected=None, append=False):
             # never repeats an existing H1/H2 heading, and only adds its own H2 count.
             if set(headings(text)) & set(headings(old)):
                 raise ValueError("Eklenen metin mevcut başlık içeriyor; yalnız yeni girişi ver")
-            head, sep, links = old.rpartition("\n## İlgili")
-            after = ((head if sep else old).rstrip() + "\n\n" + text.rstrip() + "\n"
-                     + (sep + links if sep else ""))
+            # yalnız tam "## İlgili" satırı; "## İlgili kişiler" gibi başlıklar araya ekleme yaptırmaz.
+            ilgili = [m.start() - 1 for m in re.finditer(r"(?m)^## İlgili[ \t]*$", old) if m.start()]
+            cut = ilgili[-1] if ilgili else None
+            head, links = (old[:cut], old[cut:]) if cut is not None else (old, "")
+            after = head.rstrip() + "\n\n" + text.rstrip() + "\n" + links
             if len(headings(after, "## ")) != len(headings(old, "## ")) + len(headings(text, "## ")):
                 raise ValueError("Ekleme sonrası başlık sayısı tutmuyor; yazılmadı")
         if before is not None:

@@ -54,6 +54,9 @@ def olustur(dosya: Path, kaldir: bool) -> dict:
     else:
         mevcut[ANAHTAR] = {olay: [{"type": "command", "command": komut(eylem), "timeout": sure}]
                            for olay, eylem, sure in OLAYLAR}
+        if (VAULT / ".beyin" / "hooks" / "komut_bekcisi.py").is_file():
+            mevcut[ANAHTAR]["PreToolUse"] = [{"matcher": "run_command", "hooks": [
+                {"type": "command", "command": komut("pre-tool-use"), "timeout": 10}]}]
     return mevcut
 
 
