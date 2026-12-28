@@ -130,7 +130,7 @@ class UctanUca(unittest.TestCase):
         return gunluk[0].read_text(encoding="utf-8"), self.kayit.read_text(encoding="utf-8")
 
     def test_acilis_bekci_ve_arama(self):
-        baglam = self.kanca("session-start", {"conversationId": "a"})["systemMessage"]["systemMessage"]
+        baglam = self.kanca("session-start", {"conversationId": "a"})["injectSteps"][0]["systemMessage"]["systemMessage"]
         self.assertIn("Echo", baglam)
         self.assertIn("[Hafıza: Kurallar]", baglam)
         red = self.kanca("pre-tool-use", {"toolCall": {"name": "run_command", "args": {"CommandLine": "git reset --hard"}}})
@@ -160,7 +160,8 @@ class UctanUca(unittest.TestCase):
         (self.vault / ".beyin/scripts/maske.py").unlink()
         (self.vault / ".beyin-version").write_text("1.0.0\n", encoding="utf-8")
         self.assertEqual(kur(self.vault, "--guncelle").returncode, 0)
-        self.assertEqual((self.vault / ".beyin-version").read_text(encoding="utf-8").strip(), "1.2.0")
+        self.assertEqual((self.vault / ".beyin-version").read_text(encoding="utf-8").strip(),
+                         (KOK / "sablon/.beyin-version").read_text(encoding="utf-8").strip())
         self.assertIn("BENIM KURALIM", kural.read_text(encoding="utf-8"))
         self.assertTrue((self.vault / ".beyin/scripts/maske.py").is_file())
 

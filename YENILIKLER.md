@@ -20,18 +20,25 @@
      Notlara ve `850-hafiza/` dosyalarına dokunmaz; "elle" yazan adımları ayrıca yap.
    - Bir kısmı isteniyorsa o maddenin "Dosyalar" satırındakileri `sablon/` altından aynı yere kopyala.
    - Kullanıcı bir dosyayı değiştirmişse üzerine yazma; iki sürümü birleştir.
-   - Vault Codex ya da Claude Code sürümüyse kanca dosyaları farklıdır (`.sh`); hazır dosyayı kopyalama,
-     fikri kendi sistemine uyarla. `--guncelle` bu sürümde kullanılmaz.
+   - Vault'ta `.beyin/hooks/session-start.sh` varsa kit bu depodan değil, Mac/Linux sürümünden kurulmuştur:
+     hazır dosyayı kopyalama, `--guncelle` koşma. Onun deposu: https://github.com/ba2han-orhan/ikinci-beyin-mac
 6. **Sına.** `python .beyin\scripts\beyin_doktor.py` içinde `HATA` olmamalı. Sonra maddenin "Sına" satırını uygula.
 7. **Kaydet.** `.beyin/alinanlar.json` dosyasına yaz:
-   `{"alinan": {"Y01": "GG.AA.YYYY"}, "istenmeyen": ["Y07"], "kit_surumu": "1.1.0"}`
+   `{"alinan": {"Y01": "GG.AA.YYYY"}, "istenmeyen": ["Y07"], "kit_surumu": "1.3.0"}`
 
-**Dürüst durum:** Kod Linux'ta sahte `agy` ile uçtan uca denendi. Windows'ta bu hâliyle denenmedi. Bir şey
-bozulursa yedeğe dön, hata metnini kullanıcıya ver; kitin sahibine iletsin.
+**Dürüst durum:** Otomatik testler her sürümde gerçek Windows'ta koşar (GitHub Actions, sahte `claude` ve `agy` ile).
+Gerçek hesapla Windows'ta açılmış bir oturum henüz denenmedi. Bir şey bozulursa yedeğe dön, hata metnini kullanıcıya ver; kitin sahibine iletsin.
 
 ---
 
 ## Önce bunlar
+
+### Y13 · Antigravity'de hafıza oturum başında gerçekten geliyor (düzeltme)
+- **Ne:** Eski sürüm hafızayı Antigravity'nin kabul etmediği bir biçimde veriyordu; araç bunu sessizce atıyor, asistan son oturumu
+  ve kuralları görmüyordu. Antigravity kullanan herkes almalı. Claude Code etkilenmiyordu.
+- **Dosyalar:** `.beyin/scripts/antigravity_hooks.py`, `.beyin/scripts/beyin_doktor.py`
+- **Sende var mı:** `antigravity_hooks.py` içinde `"injectSteps": [{"systemMessage"` geçiyorsa var.
+- **Sına:** Yeni oturumda "Bağlamında [Hafıza: Kurallar] bölümü var mı?" diye sor; "var" demeli.
 
 ### Y01 · Uzun oturumun başı artık kaybolmuyor
 - **Ne:** Eski özetleyici konuşmanın yalnız son 30 turunu, en çok 15.000 karakterini okuyordu. Yenisi oturumu
@@ -97,6 +104,23 @@ bozulursa yedeğe dön, hata metnini kullanıcıya ver; kitin sahibine iletsin.
 ### Y10 · "Bitti" demeden önce kendini çürütme (`oz-denetim`)
 - **Ne:** Ajan teslimden önce iddialarını gördüm, çıkardım, varsaydım diye ayırır ve en önemlilerini sınar.
 - **Dosyalar:** `.agents/skills/oz-denetim/`
+
+### Y11 · Claude Code desteği
+- **Ne:** Aynı vault artık Claude Code ile de açılır: hafıza açılışta gelir, özet oturum kapanınca yazılır, riskli komut durur.
+- **Kur:** `python araclar\kur.py --hedef <vault> --guncelle --claude`. İki araç birden: `--claude --antigravity`.
+- **Sende var mı:** `.claude/settings.json` içinde `claude_hooks.py` geçiyorsa var.
+- **Sına:** `python .beyin\scripts\beyin_doktor.py` içinde "Claude Code hook kaydı" satırı OK olmalı.
+
+### Y12 · Tercihlerin gerçekten kurala dönüşüyor
+- **Ne:** Kişiselleştirme sayfası yenilendi: dokuz kısa adım, ödevde nasıl yardım edeceği, neyi sormadan yapabileceği, neyi
+  not etmeyeceği. Eskiden cevaplar açılışta okunmayan bir notta kalıyordu; artık her oturumda yüklenen kurallara giriyor.
+- **Dosyalar:** `.beyin/scripts/flush.py` (`--guncelle` getirir).
+- **Elle:** `araclar\profil-anketi.html` sayfasını aç, kullanıcı doldurup `profil.json` indirsin. Sonra
+  `python araclar\kur.py --hedef <vault> --profil <profil.json> --kuru` koş (dosya yazmaz). `ELLE` satırının altındaki
+  kuralları `850-hafiza/calisma-cekirdegi.md` içindeki `## Kurallar` bölümüne ekle. Kaydedilmeyecek konu seçildiyse
+  onları `.beyin/config/kaydetme.txt` dosyasına virgülle ayırarak yaz.
+- **Sende var mı:** `calisma-cekirdegi.md` içinde "Kurulumda seçilen tercihler" geçiyorsa var.
+- **Sına:** Yeni oturumda "ödevde takılırsam nasıl yardım edersin?" diye sor.
 
 ## Hazır kodu olmayan fikirler
 

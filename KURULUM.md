@@ -267,7 +267,7 @@ Kullanıcıya şu biçimde kısa bir rapor ver:
 ✅ İkinci beyin kuruldu: <HEDEF>
 - Asistan: <ASISTAN_ADI> · Ton: <TON>
 - Mevcut notlar: <N> not, dokunulmadı
-- Hook'lar: 5 Antigravity olayı bağlı (oturum başı, her mesaj, komut öncesi, araç sonrası, tur sonu)
+- Hook'lar: <Antigravity: 5 olay / Claude Code: 7 olay> bağlı
 - Skill'ler: beyin-doktor, haftalik-ozet, hata-defteri, gecmis-import, dobra, oz-denetim
 - Yedek: <git commit / remote / zamanlayıcı durumu>
 - Atlanan dosyalar: <varsa>

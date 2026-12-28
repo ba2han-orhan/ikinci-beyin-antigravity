@@ -139,7 +139,8 @@ def session_start(
     context = _run_session_start_context(conversation_id, runner=runner)
     if not context:
         return {}
-    return {"systemMessage": {"systemMessage": context}}
+    # Belgelenen tek alan injectSteps; başka biçimi agy sessizce reddeder ve hafıza modele ulaşmaz.
+    return {"injectSteps": [{"systemMessage": {"systemMessage": context}}]}
 
 
 def _latest_user_prompt(transcript_path: Path) -> tuple[int | None, str | None]:

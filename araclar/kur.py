@@ -125,8 +125,9 @@ def tercih_kurallari(profil: dict) -> str:
     if not kurallar:
         return ""
     return "\n".join([
-        "- **Kurulumda seçilen tercihler.** Üstteki genel maddelerle çelişirse bunlar geçerlidir; sırları koruma ve",
-        "  silmeden önce onay alma gevşemez. Kullanıcı sonradan farklı bir şey isterse ilgili maddeyi güncelle.",
+        "- **Kurulumda seçilen tercihler.** Üstteki genel maddelerle çelişirse bunlar geçerlidir. Üçü gevşemez:",
+        "  sırları koru, silmeden önce onay al, kurulumdan önceki notları izinsiz değiştirme ya da taşıma.",
+        "  Kullanıcı sonradan farklı bir şey isterse ilgili maddeyi güncelle.",
         *[f"- {k}" for k in kurallar]])
 
 
@@ -159,13 +160,13 @@ def profil_notu(profil: dict, degerler: dict[str, str]) -> str:
         "## Asistan için",
         "",
         "İlk oturumda bu notu oku: projeler için `300-projeler/` altında durum notu, tarihler için",
-        "[[hedefler-genel-bakis]] girdisi aç; \"onaysız yapmasın\" ve \"sinir eden davranış\" maddelerini",
-        "[[davranis-kurallari]] dosyasına kural olarak yaz. Her adımı kullanıcıya kısaca bildir.",
+        "[[hedefler-genel-bakis]] girdisi aç. Davranış tercihleri kurulumda [[calisma-cekirdegi]] içine kural olarak",
+        "yazıldı; yeniden yazma. Her adımı kullanıcıya kısaca bildir.",
         "",
         "## İlgili",
         "",
         "- [[kimlik-cekirdegi]] — bu tercihlerin özetlendiği kimlik çapası.",
-        "- [[davranis-kurallari]] — sınırların bağlayıcı kurala dönüştüğü yer.",
+        "- [[calisma-cekirdegi]] — tercihlerin her oturumda yüklenen kurala dönüştüğü yer.",
         "",
     ]
     return "\n".join(satirlar)

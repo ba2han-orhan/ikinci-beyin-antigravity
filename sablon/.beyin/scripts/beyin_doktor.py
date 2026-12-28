@@ -90,9 +90,9 @@ def canli_deneme() -> None:
                                input=json.dumps({"conversationId" if not claude else "session_id": f"doktor-{int(time.time())}"}),
                                text=True, encoding="utf-8", capture_output=True, timeout=20, check=False)
         cikti = json.loads(sonuc.stdout)
-        baglam = cikti["hookSpecificOutput"]["additionalContext"] if claude else cikti["systemMessage"]["systemMessage"]
+        baglam = cikti["hookSpecificOutput"]["additionalContext"] if claude else cikti["injectSteps"][0]["systemMessage"]["systemMessage"]
         kayit("OK", "Canlı deneme", f"SessionStart {len(baglam)} karakter bağlam üretti")
-    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+    except (OSError, ValueError, KeyError, IndexError, TypeError, subprocess.TimeoutExpired):
         kayit("HATA", "Canlı deneme", "SessionStart bağlam üretmedi (hafıza dosyaları ya da Python yolu bozuk)")
 
 

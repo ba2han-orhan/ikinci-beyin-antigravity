@@ -57,7 +57,8 @@ class Anket(unittest.TestCase):
         cekirdek = (vault / "850-hafiza/calisma-cekirdegi.md").read_text(encoding="utf-8")
         kurallar = cekirdek.split("## Kurallar")[1].split("## Nasıl büyür")[0]
         for parca in ("önce sor", "önce ipucu ver", "bırakacakların: GitHub'a göndermek", "temelini anlatma: Go", "örnekle anlat: Kubernetes",
-                      "övgüyle başlaması", "özete yazma: sağlık bilgilerim, maaş"):
+                      "övgüyle başlaması", "özete yazma: sağlık bilgilerim, maaş",
+                      "kurulumdan önceki notları izinsiz değiştirme"):
             self.assertIn(parca, kurallar)
         self.assertLess(len(cekirdek), 9900)
         self.assertIn("GitHub'a göndermek: yapma", (vault / "850-hafiza/kullanici-profili.md").read_text(encoding="utf-8"))
