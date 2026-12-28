@@ -1,21 +1,23 @@
-# İkinci Beyin — Obsidian + Antigravity hafıza sistemi (Windows 11)
+# İkinci Beyin — Windows 11 için Claude Code ya da Antigravity hafıza sistemi
 
 Obsidian vault'unu, oturumlar arasında kendiliğinden hatırlayan bir AI ikinci beynine çevirir.
 Oturum sonunda konuşma otomatik özetlenir, akşam bilgi tabanına derlenir, bir sonraki oturumun
-başında asistan kaldığınız yeri bilir. API anahtarı gerekmez; **Google Antigravity** aboneliğiyle çalışır.
+başında asistan kaldığınız yeri bilir. API anahtarı gerekmez; **Claude Code** ya da **Google Antigravity** aboneliğiyle çalışır.
 
-Bu sürüm Antigravity ve Windows 11 içindir. Bash gerekmez: hook'ların tamamı Python'dur.
+Bu sürüm Windows 11 içindir. Bash ve WSL gerekmez: hook'ların tamamı Python'dur. Mac kullanıyorsan: https://github.com/ba2han-orhan/ikinci-beyin-mac
 
 ## Kurulum
 
-Antigravity'yi aç ve şunu yaz:
+Claude Code'u (PowerShell'de `claude`) aç ve şunu yaz:
 
-> Bu repoyu indir ve içindeki KURULUM.md dosyasını baştan sona okuyup benim için ikinci beynimi kur: https://github.com/ba2han-orhan/ikinci-beyin-antigravity
+> Bu repoyu indir ve içindeki KURULUM.md dosyasını baştan sona okuyup benim için ikinci beynimi kur, Claude Code kullanacağım: https://github.com/ba2han-orhan/ikinci-beyin-antigravity
 
-Asistan önce birkaç soru sorar (adın, asistanın adı, vault'unun yeri, konuşma tarzı), mevcut
-notlarına dokunmadan kurar ve test eder.
+Antigravity kullanıyorsan aynı cümleyi Antigravity'de yaz, sonundaki aracı değiştir.
 
-Gereksinimler: Windows 11 (Linux/macOS da çalışır) · git · Python 3.10+ · Antigravity ve `agy` CLI (girişli).
+Önce tarayıcıda kısa bir sayfa açılır; orada asistanının adını, tarzını ve sınırlarını seçersin. Asistan
+sonra mevcut notlarına dokunmadan kurar ve test eder.
+
+Gereksinimler: Windows 11 (Linux/macOS da çalışır) · git · Python 3.10+ · Claude Code (`claude`, girişli) ya da Antigravity ve `agy` CLI (girişli).
 
 ## Zaten kurduysan: yenilikler
 
@@ -30,5 +32,5 @@ Hiçbir şey sormadan değiştirmez. Sonraki seferde de aynı mesaj yeter.
 - `YENILIKLER.md` — kurulu sisteme sonradan alınabilecekler listesi (AI okur, sen seçersin)
 - `KURULUM.md` — AI'ın okuyup uyguladığı kurulum rehberi
 - `araclar/kur.py` — şablonu üzerine yazmadan kuran yardımcı (`--guncelle` ile yalnız hook/script yeniler)
-- `araclar/profil-anketi.html` — isteğe bağlı kişiselleştirme anketi
+- `araclar/profil-anketi.html` — asistanı kişiselleştirme sayfası (tarayıcıda açılır, internet istemez)
 - `sablon/` — vault iskeleti, hafıza dosyaları, hook'lar (`.beyin/hooks`), script'ler, Antigravity skill'leri (`.agents/skills`)

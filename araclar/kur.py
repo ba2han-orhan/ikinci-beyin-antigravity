@@ -10,8 +10,9 @@ Kullanım:
 Kurallar:
 - Hedefte zaten olan dosyanın üzerine asla yazılmaz; atlanır ve raporda listelenir.
 - Yer tutucular ({{AD}}) yalnız bu çalıştırmada kopyalanan dosyalarda doldurulur.
-- Kurulum sonunda Antigravity hook'ları `.agents/hooks.json` dosyasına yazılır
-  (`.beyin/scripts/antigravity_kur.py`); dosyada başka hook varsa korunur.
+- `--claude`: Claude Code hook'ları `.claude/settings.json` dosyasına yazılır (`.beyin/scripts/claude_kur.py`).
+- Araç seçilmezse ya da `--antigravity` verilirse hook'lar `.agents/hooks.json` dosyasına yazılır
+  (`.beyin/scripts/antigravity_kur.py`). İki durumda da dosyadaki diğer ayar ve hook'lar korunur.
 - Windows 11, Linux ve macOS'ta aynı şekilde çalışır; sembolik bağlantı ve bash gerekmez.
 """
 
@@ -118,7 +119,24 @@ def doldur(metin: str, degerler: dict[str, str]) -> str:
 MEKANIK = (".beyin/hooks", ".beyin/scripts", ".beyin/config", ".beyin/arama", ".agents/skills")
 
 
-def guncelle(hedef: Path, kuru: bool) -> int:
+def baglayici(hedef: Path, ad: str) -> tuple[bool, str]:
+    sonuc = subprocess.run([sys.executable, str(hedef / f".beyin/scripts/{ad}_kur.py")], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", env={**os.environ, "PYTHONUTF8": "1"})
+    return sonuc.returncode == 0, sonuc.stdout.strip() or sonuc.stderr.strip()
+
+
+def bagli_araclar(hedef: Path) -> list[str]:
+    """Güncellemede yalnız kullanıcının kurduğu araçlar yenilenir."""
+    araclar = []
+    for ad, dosya, iz in (("claude", ".claude/settings.json", "claude_hooks.py"),
+                          ("antigravity", ".agents/hooks.json", "antigravity_hooks.py")):
+        yol = hedef / dosya
+        if yol.is_file() and iz in yol.read_text(encoding="utf-8", errors="replace"):
+            araclar.append(ad)
+    return araclar
+
+
+def guncelle(hedef: Path, kuru: bool, araclar: list[str]) -> int:
     """Mekanik katmanın üzerine yazar (.state hariç); hafıza ve notlara dokunmaz."""
     if not (hedef / ".beyin").is_dir():
         sys.exit("HATA: hedefte .beyin yok; önce normal kurulum yap.")
@@ -136,9 +154,13 @@ def guncelle(hedef: Path, kuru: bool) -> int:
             shutil.copy2(kaynak, hedef_yol)
     if not kuru:
         shutil.copy2(SABLON / ".beyin-version", hedef / ".beyin-version")
-        sonuc = subprocess.run([sys.executable, str(hedef / ".beyin/scripts/antigravity_kur.py")],
-                               capture_output=True, text=True, encoding="utf-8")
-        print(sonuc.stdout.strip() or sonuc.stderr.strip())
+        if "claude" in araclar and not (hedef / "CLAUDE.md").exists():
+            shutil.copy2(SABLON / "CLAUDE.md", hedef / "CLAUDE.md")
+        for ad in araclar or bagli_araclar(hedef) or ["antigravity"]:
+            tamam, metin = baglayici(hedef, ad)
+            print(metin)
+            if not tamam:
+                return 1
     print(f"{adet} dosya {'yenilenecek' if kuru else 'yenilendi'}.")
     return 0
 
@@ -150,13 +172,16 @@ def main() -> int:
     ap.add_argument("--degerler", type=Path, help="elle doldurulmuş değerler (profildekileri ezer)")
     ap.add_argument("--profil", type=Path, help="araclar/profil-anketi.html çıktısı")
     ap.add_argument("--kuru", action="store_true", help="yalnız planı göster")
+    ap.add_argument("--claude", action="store_true", help="Claude Code'a bağla")
+    ap.add_argument("--antigravity", action="store_true", help="Antigravity'ye bağla (araç seçilmezse varsayılan)")
     ap.add_argument("--guncelle", action="store_true",
                     help="yalnız mekanik katmanı (hook, script, skill) yeniler; notlara ve hafızaya dokunmaz")
     args = ap.parse_args()
 
     hedef = args.hedef.expanduser().resolve()
+    araclar = [ad for ad in ("claude", "antigravity") if getattr(args, ad)]
     if args.guncelle:
-        return guncelle(hedef, args.kuru)
+        return guncelle(hedef, args.kuru, araclar)
     if not (args.degerler or args.profil):
         ap.error("--degerler ya da --profil gerekli")
     profil = json.loads(args.profil.read_text(encoding="utf-8-sig")) if args.profil else {}
@@ -190,12 +215,14 @@ def main() -> int:
             profil_yolu.parent.mkdir(parents=True, exist_ok=True)
             profil_yolu.write_text(profil_notu(profil, degerler), encoding="utf-8")
 
-    rapor.append("HOOK  .agents/hooks.json (beyin girdisi eklenir, diğer hook'lar korunur)")
-    if not args.kuru:
-        sonuc = subprocess.run([sys.executable, str(hedef / ".beyin/scripts/antigravity_kur.py")],
-                               capture_output=True, text=True, encoding="utf-8")
-        rapor.append("      " + (sonuc.stdout.strip() or sonuc.stderr.strip()).replace("\n", "\n      "))
-        if sonuc.returncode != 0:
+    for ad in araclar or ["antigravity"]:
+        dosya = ".claude/settings.json" if ad == "claude" else ".agents/hooks.json"
+        rapor.append(f"HOOK  {dosya} (beyin girdisi eklenir, diğerleri korunur)")
+        if args.kuru:
+            continue
+        tamam, metin = baglayici(hedef, ad)
+        rapor.append("      " + metin.replace("\n", "\n      "))
+        if not tamam:
             print("\n".join(rapor))
             return 1
 

@@ -44,7 +44,24 @@ def dosyalar() -> None:
     kayit("HATA" if eksik else "OK", "Dosyalar", ("eksik: " + ", ".join(eksik)) if eksik else "hepsi yerinde")
 
 
+def claude_ayari() -> str:
+    """Claude Code bağlıysa ayar metni, değilse boş."""
+    try:
+        metin = (VAULT / ".claude" / "settings.json").read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    return metin.replace("\\\\", "\\") if "claude_hooks.py" in metin else ""
+
+
 def hook_kaydi() -> None:
+    claude = claude_ayari()
+    if claude:
+        tamam = str(VAULT / ".beyin") in claude and all(
+            o in claude for o in ("acilis-hafiza", "acilis-kurallar", "istem", "komut", "arac-hatasi", "sikistirma", "kapanis"))
+        kayit("OK" if tamam else "HATA", "Claude Code hook kaydı", "7 olay bağlı, yol bu vault'u gösteriyor" if tamam
+              else "eksik ya da vault taşınmış → python .beyin/scripts/claude_kur.py")
+        if not (VAULT / ".agents" / "hooks.json").is_file():
+            return
     veri = json_oku(VAULT / ".agents" / "hooks.json")
     girdi = veri.get("beyin") if isinstance(veri, dict) else None
     if not girdi:
@@ -62,17 +79,18 @@ def hook_kaydi() -> None:
 
 def canli_deneme() -> None:
     """Adaptörü gerçek bir SessionStart girdisiyle çalıştırır."""
-    adaptor = VAULT / ".beyin" / "scripts" / "antigravity_hooks.py"
+    claude = bool(claude_ayari())
+    adaptor = VAULT / ".beyin" / "scripts" / ("claude_hooks.py" if claude else "antigravity_hooks.py")
     if not adaptor.is_file():
         return
     ortam = {**os.environ, "PYTHONUTF8": "1", "BEYIN_DENEME": "1"}
     ortam.pop("BEYIN_INVOKED_BY", None)
     try:
-        sonuc = subprocess.run([sys.executable, str(adaptor), "session-start"], cwd=VAULT, env=ortam,
-                               input=json.dumps({"conversationId": f"doktor-{int(time.time())}"}),
+        sonuc = subprocess.run([sys.executable, str(adaptor), "acilis-hafiza" if claude else "session-start"], cwd=VAULT, env=ortam,
+                               input=json.dumps({"conversationId" if not claude else "session_id": f"doktor-{int(time.time())}"}),
                                text=True, encoding="utf-8", capture_output=True, timeout=20, check=False)
         cikti = json.loads(sonuc.stdout)
-        baglam = cikti["systemMessage"]["systemMessage"]
+        baglam = cikti["hookSpecificOutput"]["additionalContext"] if claude else cikti["systemMessage"]["systemMessage"]
         kayit("OK", "Canlı deneme", f"SessionStart {len(baglam)} karakter bağlam üretti")
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
         kayit("HATA", "Canlı deneme", "SessionStart bağlam üretmedi (hafıza dosyaları ya da Python yolu bozuk)")
@@ -82,9 +100,10 @@ def ortam() -> None:
     surum = sys.version_info
     kayit("OK" if surum >= (3, 10) else "HATA", "Python", f"{surum.major}.{surum.minor}.{surum.micro}"
           + ("" if surum >= (3, 10) else " (3.10+ gerekli)"))
-    agy = shutil.which("agy")
-    kayit("OK" if agy else "UYARI", "agy (Antigravity CLI)",
-          agy or "PATH'te yok: oturum özetleyici ve derleyici çalışmaz")
+    ad, aciklama = ("claude", "claude (Claude Code)") if claude_ayari() else ("agy", "agy (Antigravity CLI)")
+    cli = shutil.which(ad)
+    kayit("OK" if cli else "UYARI", aciklama,
+          cli or "PATH'te yok: oturum özetleyici ve derleyici çalışmaz")
 
 
 def gunluk_log() -> None:
