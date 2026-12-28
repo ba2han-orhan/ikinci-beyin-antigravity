@@ -59,7 +59,7 @@ PROFIL_ETIKETLERI = (
     ("hatirlatma", "Oturum başı hatırlatma"), ("onaysiz_yapmasin", "Onaysız yapmasın"),
     ("sinir_eden", "Sinir eden davranış"), ("ek_not", "Ek not"),
     ("bildigi", "İyi bildiği konular"), ("ogreniyor", "Baştan anlatılacak konular"),
-    ("belirsizlik", "İş belirsizse"), ("bitti", "“Bitti” demek için"), ("yetkiler", "Yetkiler"),
+    ("belirsizlik", "İş belirsizse"), ("yardim", "Ödevde takılınca"), ("yetkiler", "Yetkiler"),
     ("kaydetme", "Kaydedilmeyecekler"),
 )  # İlk sürüm anketin alanları da durur; eski profil.json okunabilir.
 
@@ -80,10 +80,10 @@ TERCIH_CUMLELERI = {
         "küçükse varsayıp yazsın, büyükse sorsun": "İstek belirsizse: geri alması kolay işte varsayımını yazıp ilerle, değilse önce sor.",
         "varsayımını yazıp devam etsin": "İstek belirsizse en olası yorumla devam et, neyi varsaydığını sonda söyle.",
     },
-    "bitti": {
-        "kod yazılınca": "Kod yazılınca “bitti” diyebilirsin; denemediysen denemediğini açıkça yaz.",
-        "testler geçince": "Testleri çalıştırıp sonucu göstermeden “bitti” deme.",
-        "testler geçip değişiklik çalışırken denenince": "Testler geçmeden ve değişikliği çalışırken denemeden “bitti” deme.",
+    "yardim": {
+        "önce ipucu versin": "Ödev ve alıştırmada çözümü hemen verme: önce ipucu ver, kullanıcının denemesini bekle; açıkça isterse çöz.",
+        "birlikte adım adım çözsün": "Ödev ve alıştırmada adım adım ilerle: bir adımı anlat, sıradaki adımı kullanıcıya sor.",
+        "çözümü yazıp açıklasın": "Ödev ve alıştırmada çözümü yaz, ardından nasıl bulunduğunu açıkla.",
     },
     "hatirlatma": {
         "açık işleri ve yaklaşan tarihleri hatırlatsın": "Oturum başında açık işleri ve yaklaşan tarihleri kısaca söyle.",
@@ -91,8 +91,8 @@ TERCIH_CUMLELERI = {
         "ben sormadıkça hatırlatmasın": "Sorulmadıkça açık iş ya da tarih hatırlatma.",
     },
 }
-YETKI_ADLARI = {"duzenleme": "dosya düzenlemek", "silme": "dosya silmek", "paket": "paket kurmak",
-                "commit": "commit atmak", "push": "push etmek", "disari": "dışarı veri göndermek"}
+YETKI_ADLARI = {"duzenleme": "dosya değiştirmek", "silme": "dosya silmek", "paket": "program kurmak",
+                "push": "GitHub'a göndermek", "disari": "internete bilgi göndermek"}
 YETKI_CUMLELERI = {"kendi": "Sormadan yapabileceklerin", "sor": "Her seferinde önce onay alacakların",
                    "yapma": "Hiç yapmayıp kullanıcıya bırakacakların"}
 
@@ -115,8 +115,8 @@ def tercih_kurallari(profil: dict) -> str:
         adlar = [ad for k, ad in YETKI_ADLARI.items() if yetkiler.get(k) == deger]
         if adlar:
             kurallar.append(f"{baslik}: {', '.join(adlar)}.")
-    for alan, bas in (("bildigi", "Şu konularda temeli anlatma, doğrudan ayrıntıya gir"),
-                      ("ogreniyor", "Şu konularda önce kavramı kısaca açıkla"),
+    for alan, bas in (("bildigi", "Kullanıcının rahat olduğu konular, temelini anlatma"),
+                      ("ogreniyor", "Kullanıcının zorlandığı konular, en baştan ve basit örnekle anlat"),
                       ("sinir_eden", "Kullanıcının istemediği davranış")):
         if _tek_satir(c.get(alan)):
             kurallar.append(f"{bas}: {_tek_satir(c[alan]).rstrip('.')}.")

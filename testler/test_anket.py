@@ -28,8 +28,8 @@ PROFIL = {
                  "TON": "kuru ve iş odaklı", "BUGUN": "28.12.2026"},
     "profil": {"bildigi": "Go", "ogreniyor": "Kubernetes", "projeler": ["Ödeme — v2"], "uzunluk": "kısa ve öz",
                "itiraz": "nazikçe alternatif önersin", "sinir_eden": "övgüyle\nbaşlaması", "belirsizlik": "önce sorsun",
-               "bitti": "testler geçince",
-               "yetkiler": {"duzenleme": "kendi", "silme": "sor", "paket": "sor", "commit": "kendi", "push": "yapma", "disari": "sor"},
+               "yardim": "önce ipucu versin",
+               "yetkiler": {"duzenleme": "kendi", "silme": "sor", "paket": "sor", "push": "yapma", "disari": "sor"},
                "kaydetme": ["sağlık bilgilerim", "maaş"], "tarihler": [], "hedef_3_ay": "", "hatirlatma": ""}}
 
 
@@ -56,11 +56,11 @@ class Anket(unittest.TestCase):
         vault = self.kur(PROFIL)
         cekirdek = (vault / "850-hafiza/calisma-cekirdegi.md").read_text(encoding="utf-8")
         kurallar = cekirdek.split("## Kurallar")[1].split("## Nasıl büyür")[0]
-        for parca in ("önce sor", "Testleri çalıştırıp", "bırakacakların: push etmek", "ayrıntıya gir: Go", "açıkla: Kubernetes",
+        for parca in ("önce sor", "önce ipucu ver", "bırakacakların: GitHub'a göndermek", "temelini anlatma: Go", "örnekle anlat: Kubernetes",
                       "övgüyle başlaması", "özete yazma: sağlık bilgilerim, maaş"):
             self.assertIn(parca, kurallar)
         self.assertLess(len(cekirdek), 9900)
-        self.assertIn("push etmek: yapma", (vault / "850-hafiza/kullanici-profili.md").read_text(encoding="utf-8"))
+        self.assertIn("GitHub'a göndermek: yapma", (vault / "850-hafiza/kullanici-profili.md").read_text(encoding="utf-8"))
 
     def test_kaydetme_listesi_ozet_istemine_girer(self):
         flush = modul(self.kur(PROFIL) / ".beyin/scripts/flush.py", "kit_flush")
