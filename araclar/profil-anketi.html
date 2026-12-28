@@ -22,7 +22,7 @@
   --aksan-yumusak:rgba(230,155,83,0.14);
   --aksan-cizgi:rgba(230,155,83,0.55);
   --aksan-metin:#110e0a;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --serif:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --yaricap:14px;
@@ -105,7 +105,7 @@ body{
   position:relative;
   background:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.008));
   border:1px solid var(--cizgi);
-  border-radius:24px;
+  border-radius:14px;
   padding:20px 20px 18px;
   overflow:hidden;
 }
@@ -175,7 +175,7 @@ body{
   justify-content:center;
 }
 
-/* İkinci canlı parça: Asistanın sesi */
+/* İkinci canlı parça: Örnek yanıt */
 .ses-karti{
   background:var(--yuzey);
   border:1px solid var(--cizgi);
@@ -856,6 +856,13 @@ pre#onizleme{
 @media (min-width:900px) and (max-height:860px){
   .cekirdek-cerceve{width:min(100%,32vh);margin-inline:auto}
 }
+.cekirdek-cerceve{max-height:none;aspect-ratio:1.18/1}
+.degisim-notu{font-family:var(--mono);font-size:.78rem;justify-content:flex-start;text-align:left;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:3.9em}
+@media (min-width:900px) and (max-height:860px){
+  .cekirdek-karti{padding:12px 16px}
+  .cekirdek-cerceve{width:min(100%,47vh)}
+  .degisim-notu{min-height:2.6em;-webkit-line-clamp:1}
+}
 </style>
 </head>
 <body>
@@ -870,18 +877,18 @@ pre#onizleme{
         <div class="cekirdek-yedek" aria-hidden="true"></div>
       </div>
       <div class="cekirdek-bilgi">
-        <p class="cekirdek-ad" id="cekirdek-ad">Henüz uykuda</p>
-        <p class="cekirdek-durum" id="cekirdek-durum">Adını verdiğinde uyanacak.</p>
+        <p class="cekirdek-ad" id="cekirdek-ad">Asistan</p>
+        <p class="cekirdek-durum" id="cekirdek-durum">Bellek yapılandırması</p>
       </div>
-      <div class="degisim-notu" id="degisim-notu" aria-live="polite">Her cevabın çekirdeği biçimlendirir.</div>
+      <div class="degisim-notu" id="degisim-notu" aria-live="polite">profil.json henüz değişmedi</div>
     </div>
 
-    <div class="ses-karti" id="ses-karti" aria-label="Asistanın ses önizlemesi">
+    <div class="ses-karti" id="ses-karti" aria-label="Örnek yanıt önizlemesi">
       <div class="ses-ust">
-        <p class="ses-baslik">Asistanın sesi</p>
+        <p class="ses-baslik">Örnek yanıt</p>
         <span class="ses-rozet" id="ses-rozet">Sıcak ve direkt</span>
       </div>
-      <p class="ses-soru">Projeyi bir haftada bitirebilir miyim?</p>
+      <p class="ses-soru">Bu servisi cuma günü canlıya alabilir miyiz?</p>
       <div class="ses-yanit-kapsayici">
         <span class="ses-kim" id="ses-kim">Asistan</span>
         <p class="ses-balon" id="ses-balon" aria-live="polite"></p>
@@ -899,46 +906,46 @@ pre#onizleme{
 
       <!-- Adım 0: İsimler -->
       <section class="adim" data-adim="1">
-        <h1 class="adim-baslik" tabindex="-1">Asistanını uyandır</h1>
-        <p class="adim-aciklama">Dört beş dakika sürer. Cevapların bilgisayarından çıkmaz; ilk iki sorudan sonra istersen kalanları geçebilirsin.</p>
+        <h1 class="adim-baslik" tabindex="-1">Asistanını yapılandır</h1>
+        <p class="adim-aciklama">13 kısa adım. Sayfa yerelde çalışır ve ağ isteği yapmaz; ilk iki adımdan sonra kalanları geçebilirsin.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="ad">Sana nasıl hitap etsin?</label>
           <span class="soru-ipucu">Her oturumda sana bu adla seslenir.</span>
-          <input type="text" id="ad" name="KULLANICI_ADI" required aria-describedby="hata-ad" placeholder="Örneğin adın ya da lakabın">
+          <input type="text" id="ad" name="KULLANICI_ADI" required aria-describedby="hata-ad" placeholder="Adın">
           <div class="hata-metni" id="hata-ad" role="alert">Devam etmek için sana nasıl hitap edeceğini yaz.</div>
         </div>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="asistan">Asistanın adı ne olsun?</label>
           <span class="soru-ipucu">Örnek: Atlas, Nova, Echo. Boş bırakırsan adı Asistan olur.</span>
-          <input type="text" id="asistan" name="ASISTAN_ADI" placeholder="İstersen bir ad ver">
+          <input type="text" id="asistan" name="ASISTAN_ADI" placeholder="Asistan">
         </div>
       </section>
 
       <!-- Adım 1: Bağlam ve üç şey -->
       <section class="adim" data-adim="2">
-        <h2 class="adim-baslik" tabindex="-1">Kiminle çalışacağını bilsin</h2>
-        <p class="adim-aciklama">Bu iki cevap hafızasının ilk çapası olur; seni her seferinde baştan tanıması gerekmez.</p>
+        <h2 class="adim-baslik" tabindex="-1">Seni ve çalıştığın alanı tanımla</h2>
+        <p class="adim-aciklama">Bu bilgi her oturumun bağlamına eklenir; kendini yeniden anlatman gerekmez.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="baglam">Kendini bir iki cümleyle anlat</label>
           <span class="soru-ipucu">Ne iş yapıyorsun, ne okuyorsun, günün nelerle geçiyor?</span>
-          <textarea id="baglam" name="KULLANICI_BAGLAM" required aria-describedby="hata-baglam" placeholder="Örneğin: Yazılım mühendisliği okuyorum, bir yandan küçük bir tasarım ekibinde çalışıyorum."></textarea>
+          <textarea id="baglam" name="KULLANICI_BAGLAM" required aria-describedby="hata-baglam" placeholder="Örneğin: Backend geliştiriciyim. Go ve PostgreSQL kullanıyorum, ödeme servislerinden sorumluyum."></textarea>
           <div class="hata-metni" id="hata-baglam" role="alert">Asistanın seni tanıyabilmesi için bu alan gerekli.</div>
         </div>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="uc-sey">Seni en iyi anlatan üç şey neler?</label>
           <span class="soru-ipucu">Kelime de olabilir, kısa cümle de olabilir. İsteğe bağlı.</span>
-          <input type="text" id="uc-sey" name="uc_sey" placeholder="Meraklı, gece çalışmayı sever, dağınık notlar">
+          <input type="text" id="uc-sey" name="uc_sey" placeholder="Örneğin: test odaklı, sade kod, uzun odak blokları">
         </div>
       </section>
 
       <!-- Adım 2: Genel ton -->
       <section class="adim" data-adim="3">
         <h2 class="adim-baslik" tabindex="-1">Nasıl bir tonda konuşsun?</h2>
-        <p class="adim-aciklama">Kartların üzerine gelince hem çekirdeğin hem sesin değiştiğini göreceksin.</p>
+        <p class="adim-aciklama">Bir seçeneğin üzerine geldiğinde örnek yanıt o tona göre değişir.</p>
 
         <fieldset class="secim-grubu" data-tek="TON">
           <legend>Genel ton</legend>
@@ -950,7 +957,7 @@ pre#onizleme{
                 <span class="kart-baslik-grubu"><span class="ton-iz sicak" aria-hidden="true"></span><span class="kart-ad">Sıcak ve direkt</span></span>
                 <span class="kart-tus" aria-hidden="true">1</span>
               </span>
-              <span class="kart-not">Yakın, açık sözlü ve lafı dolandırmayan bir üslup.</span>
+              <span class="kart-not">Açık ve doğrudan; gerekçesini kısaca söyler.</span>
             </label>
 
             <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="kuru ve iş odaklı">
@@ -968,7 +975,7 @@ pre#onizleme{
                 <span class="kart-baslik-grubu"><span class="ton-iz esprili" aria-hidden="true"></span><span class="kart-ad">Samimi ve esprili</span></span>
                 <span class="kart-tus" aria-hidden="true">3</span>
               </span>
-              <span class="kart-not">Canlı, hafif takılan ve sohbeti ağırlaştırmayan bir hava.</span>
+              <span class="kart-not">Rahat bir dil; yerinde, ölçülü mizah.</span>
             </label>
 
             <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="sakin ve sabırlı">
@@ -977,21 +984,21 @@ pre#onizleme{
                 <span class="kart-baslik-grubu"><span class="ton-iz sakin" aria-hidden="true"></span><span class="kart-ad">Sakin ve sabırlı</span></span>
                 <span class="kart-tus" aria-hidden="true">4</span>
               </span>
-              <span class="kart-not">Telaşsız, dingin ve düşünecek alan bırakan bir ritim.</span>
+              <span class="kart-not">Adım adım ilerler, karar için alan bırakır.</span>
             </label>
           </div>
         </fieldset>
 
         <div class="soru-grubu ek-giris">
           <label class="soru-etiket" for="ton-ozel">Ya da kendi tarifin</label>
-          <input type="text" id="ton-ozel" name="ton_ozel" placeholder="Örneğin: ciddi ama bazen ince ironili">
+          <input type="text" id="ton-ozel" name="ton_ozel" placeholder="Örneğin: teknik, kısa, varsayımlarını belirten">
         </div>
       </section>
 
       <!-- Adım 3: Cevap uzunluğu ve itiraz -->
       <section class="adim" data-adim="4">
-        <h2 class="adim-baslik" tabindex="-1">Sözü ne kadar uzatsın, ne zaman dursun?</h2>
-        <p class="adim-aciklama">Bu iki tercih yanıtların ağırlığını ve fikir ayrılığındaki duruşunu belirler.</p>
+        <h2 class="adim-baslik" tabindex="-1">Yanıt uzunluğu ve itiraz biçimi</h2>
+        <p class="adim-aciklama">Yanıtların ayrıntı düzeyini ve kararına katılmadığında ne yapacağını belirler.</p>
 
         <fieldset class="secim-grubu" data-tek="uzunluk">
           <legend>Cevap uzunluğu</legend>
@@ -1038,8 +1045,8 @@ pre#onizleme{
 
       <!-- Adım 4: Emoji ve öğrenme -->
       <section class="adim" data-adim="5">
-        <h2 class="adim-baslik" tabindex="-1">Nasıl anlatsın, ne kadar renk katsın?</h2>
-        <p class="adim-aciklama">Öğrenme biçimin çekirdeğin iç desenini, emoji seçimin etrafındaki ışıltıyı değiştirir.</p>
+        <h2 class="adim-baslik" tabindex="-1">Anlatım biçimi</h2>
+        <p class="adim-aciklama">Yeni bir kavramı nasıl açıklayacağını ve emoji kullanıp kullanmayacağını seç.</p>
 
         <fieldset class="secim-grubu" data-tek="emoji">
           <legend>Emoji kullanımı</legend>
@@ -1097,8 +1104,8 @@ pre#onizleme{
 
       <!-- Adım 5: Odak alanları -->
       <section class="adim" data-adim="6">
-        <h2 class="adim-baslik" tabindex="-1">Şu sıralar nelerle uğraşıyorsun?</h2>
-        <p class="adim-aciklama">Seçtiğin her odak alanı çekirdeğin çevresinde kendi yörüngesine girer.</p>
+        <h2 class="adim-baslik" tabindex="-1">Odak alanların neler?</h2>
+        <p class="adim-aciklama">Asistan bağlam seçerken bu alanlara öncelik verir.</p>
 
         <fieldset class="secim-grubu" data-coklu="odak">
           <legend>Odak alanların</legend>
@@ -1151,48 +1158,48 @@ pre#onizleme{
 
       <!-- Adım 6: Aktif projeler -->
       <section class="adim" data-adim="7">
-        <h2 class="adim-baslik" tabindex="-1">Masanda hangi projeler duruyor?</h2>
-        <p class="adim-aciklama">Her proje için ayrı bir durum notu açılır ve yörüngede parlak bir uyduya dönüşür.</p>
+        <h2 class="adim-baslik" tabindex="-1">Aktif projelerin neler?</h2>
+        <p class="adim-aciklama">Her proje için ayrı bir durum notu tutulur: kararlar, açık işler, son durum.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="projeler">Aktif projelerin</label>
           <span class="soru-ipucu">Her satıra bir proje yaz: "ad — tek cümle". İsteğe bağlı.</span>
-          <textarea id="projeler" name="projeler" rows="5" placeholder="Bitirme projesi — mobil uygulama, ocakta teslim"></textarea>
+          <textarea id="projeler" name="projeler" rows="5" placeholder="Ödeme servisi — v2 geçişi, ocakta canlıya alınacak"></textarea>
         </div>
       </section>
 
       <!-- Adım 7: Hedefler -->
       <section class="adim" data-adim="8">
-        <h2 class="adim-baslik" tabindex="-1">Nereye gitmek istiyorsun?</h2>
-        <p class="adim-aciklama">Hedeflerin çekirdeğin etrafında ufuk yayları oluşturur; kararlarında pusula olur.</p>
+        <h2 class="adim-baslik" tabindex="-1">Hedeflerin neler?</h2>
+        <p class="adim-aciklama">Asistan öncelik önerirken bu hedefleri dikkate alır.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="h3">Önümüzdeki üç ayda neyi başarmak istiyorsun?</label>
-          <textarea id="h3" name="hedef_3_ay" placeholder="Yakın dönem hedefini birkaç cümleyle yazabilirsin"></textarea>
+          <textarea id="h3" name="hedef_3_ay" placeholder="Örneğin: test kapsamını artırmak, v2 sürümünü çıkarmak"></textarea>
         </div>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="h12">Bir yıl sonra nerede olmak istersin?</label>
-          <textarea id="h12" name="hedef_1_yil" placeholder="Daha geniş ufukta seni heyecanlandıran tablo ne?"></textarea>
+          <textarea id="h12" name="hedef_1_yil" placeholder="Örneğin: sistem tasarımı sorumluluğu almak"></textarea>
         </div>
       </section>
 
       <!-- Adım 8: Yaklaşan tarihler -->
       <section class="adim" data-adim="9">
-        <h2 class="adim-baslik" tabindex="-1">Takviminde hangi günler önemli?</h2>
+        <h2 class="adim-baslik" tabindex="-1">Yaklaşan tarihler</h2>
         <p class="adim-aciklama">Tarihler yaklaştığında asistan oturum başında seni uyarır.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="tarihler">Yaklaşan önemli tarihler</label>
           <span class="soru-ipucu">Her satıra bir tane yaz: "GG.AA.YYYY — ne".</span>
-          <textarea id="tarihler" name="tarihler" rows="5" placeholder="15.01.2027 — final sınavı"></textarea>
+          <textarea id="tarihler" name="tarihler" rows="5" placeholder="15.01.2027 — v2 sürüm tarihi"></textarea>
         </div>
       </section>
 
       <!-- Adım 9: Saatler ve oturum düzeni -->
       <section class="adim" data-adim="10">
-        <h2 class="adim-baslik" tabindex="-1">Günün hangi saatlerinde zihnin açık?</h2>
-        <p class="adim-aciklama">Çalışma ritmin çekirdeğin ışığını ve nefes temposunu belirler.</p>
+        <h2 class="adim-baslik" tabindex="-1">Çalışma düzenin nasıl?</h2>
+        <p class="adim-aciklama">Asistan iş önerilerini ve oturum planını buna göre ayarlar.</p>
 
         <fieldset class="secim-grubu" data-coklu="saatler">
           <legend>En verimli olduğun saatler</legend>
@@ -1245,8 +1252,8 @@ pre#onizleme{
 
       <!-- Adım 10: Hatırlatma -->
       <section class="adim" data-adim="11">
-        <h2 class="adim-baslik" tabindex="-1">Oturum açıldığında seni nasıl karşılasın?</h2>
-        <p class="adim-aciklama">Her sohbetin başında ne kadar inisiyatif alacağını sen belirlersin.</p>
+        <h2 class="adim-baslik" tabindex="-1">Oturum başında ne yapsın?</h2>
+        <p class="adim-aciklama">Açık işleri ve tarihleri kendiliğinden hatırlatıp hatırlatmayacağını seç.</p>
 
         <fieldset class="secim-grubu" data-tek="hatirlatma">
           <legend>Oturum başında hatırlatma</legend>
@@ -1272,8 +1279,8 @@ pre#onizleme{
 
       <!-- Adım 11: Sınırlar -->
       <section class="adim" data-adim="12">
-        <h2 class="adim-baslik" tabindex="-1">Sınırlarını çiz</h2>
-        <p class="adim-aciklama">Burada belirlediklerin değişmez kural olur ve çekirdeğin çevresinde koruyucu bir halka kurar.</p>
+        <h2 class="adim-baslik" tabindex="-1">Onay gerektiren işlemler</h2>
+        <p class="adim-aciklama">Seçtiklerin kalıcı kural olarak yazılır; asistan bunları sana sormadan yapmaz.</p>
 
         <fieldset class="secim-grubu" data-coklu="kirmizi">
           <legend>Onay almadan yapmasın</legend>
@@ -1305,14 +1312,14 @@ pre#onizleme{
         <div class="soru-grubu">
           <label class="soru-etiket" for="sinir">Asistanlarda seni en çok sinir eden davranış ne?</label>
           <span class="soru-ipucu">Örnek: her cevabı övgüyle açması, gereksiz uzun yazması.</span>
-          <textarea id="sinir" name="sinir_eden" placeholder="Bunu asla yapmasın dediğin alışkanlıkları yazabilirsin"></textarea>
+          <textarea id="sinir" name="sinir_eden" placeholder="Örneğin: varsayımı kesin bilgi gibi yazması"></textarea>
         </div>
       </section>
 
       <!-- Adım 12: Ek not -->
       <section class="adim" data-adim="13">
-        <h2 class="adim-baslik" tabindex="-1">Son bir notun var mı?</h2>
-        <p class="adim-aciklama">Aklında kalan özel bir tercih varsa buraya bırakabilirsin. Yoksa asistanını uyandırmaya hazırsın.</p>
+        <h2 class="adim-baslik" tabindex="-1">Ek not</h2>
+        <p class="adim-aciklama">Yukarıdaki sorulara girmeyen bir tercih varsa yaz. Yoksa yapılandırmayı tamamla.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="ek">Eklemek istediğin başka bir şey</label>
@@ -1323,7 +1330,7 @@ pre#onizleme{
       <!-- Adım 13: Final -->
       <section class="adim" data-adim="14">
         <h2 class="adim-baslik" tabindex="-1" id="final-baslik">Asistanın hazır</h2>
-        <p class="adim-aciklama">Verdiğin cevaplardan doğan son hâli burada. Profil dosyanı indirip kurulumu sürdürebilirsin.</p>
+        <p class="adim-aciklama">Profil dosyasını indir ve kuruluma bununla devam et.</p>
 
         <div class="ilk-mesaj-kutusu">
           <p class="ilk-mesaj-kim" id="ilk-mesaj-kim">Asistan</p>
@@ -1390,7 +1397,7 @@ pre#onizleme{
 
   let simdiki = 0;
   let onizlemeGecici = null;
-  let sonDegisimNotu = "Her cevabın çekirdeği biçimlendirir.";
+  let sonDegisimNotu = "profil.json henüz değişmedi";
   let finalDalgaBaslangic = -1;
 
   /* =========================================================
@@ -1663,7 +1670,7 @@ pre#onizleme{
     });
     hatalariTemizle();
     onizlemeGecici = null;
-    sonDegisimNotu = "Her cevabın çekirdeği biçimlendirir.";
+    sonDegisimNotu = "profil.json henüz değişmedi";
     simdiki = 0;
     goster(true);
     guncelleTumGorunum();
@@ -1743,83 +1750,95 @@ pre#onizleme{
   }
 
   const SES_PARCALARI = {
-    sicak: {
-      acik: {
-        kisa: "Dürüst olayım, bu kapsamla bir hafta yetmez; iki ana parçayı ayıklarsan yetişir.",
-        orta: "Dürüst olayım, bu kapsamla bir hafta yetmez; son güne nefes alacak pay kalmaz. İki temel parçaya indirirsen yetişir, birlikte ayıklayalım mı?",
-        uzun: "Dürüst olayım, bu kapsamla bir hafta yetmez; hem kurulum hem düzeltme aynı haftaya sıkışınca iş aksar. İlk sürümde şart olan iki parçayı öne alıp gerisini sonraki haftaya bırakırsan temiz biter. İstersen şimdi hangilerinin gerçekten zorunlu olduğunu birlikte seçelim."
-      },
-      nazik: {
-        kisa: "Bir haftada tamamı sıkışabilir; önce çekirdek parçayı bitirip kalanını bölmek daha rahat olur.",
-        orta: "Bir haftada tamamı seni fazla yorabilir; bunun yerine temel sürümü cumaya çıkarıp ince ayarları ikinci haftaya alabiliriz. Bu plan sana uyar mı?",
-        uzun: "Bir haftada bütün parçaları yetiştirmek seni gereksiz yere sıkıştırabilir. Bunun yerine önce çalışan temel sürümü ortaya çıkaralım, ek özellikleri ikinci haftaya bırakalım. Hem elinde somut bir sonuç olur hem de tempo bozulmaz; ilk üç adımı çıkarayım mı?"
-      },
-      risk: {
-        kisa: "Sıkı bir tempo ama temel parçalar bir haftada çıkar; tek risk testlere zaman kalmaması.",
-        orta: "Tempo sıkı ama odaklanırsan bir haftada çıkabilir. Tek gerçek risk son güne kalan aksilikler; perşembe akşamına kadar ana parçayı kapatırsan güvende olursun.",
-        uzun: "Tempo sıkı ama net bir sıralamayla bir haftada çıkarabilirsin. Burada tek ciddi risk son gün çıkabilecek beklenmedik hatalara pay kalmaması. İlk dört günde çekirdek işi bitirip cuma gününü yalnız kontrole ayırırsan sağlam yürür; gün gün bölelim mi?"
-      },
-      emojiTek: " 🧭",
-      emojiCok: [" 🔥", " 🧭"]
+  "sicak": {
+    "acik": {
+      "kisa": "Hayır, önermem; yük testi yapılmadı.",
+      "orta": "Hayır, önermem: yük testi yapılmadı ve geri dönüş planı yok. İkisini perşembe tamamlayalım, pazartesi sabahı çıkalım.",
+      "uzun": "Hayır, önermem. Yük testi yapılmadı, geri dönüş planı yok ve hafta sonu nöbet kapsamı zayıf. Perşembe yük testini koşalım, geçişi bir özellik bayrağının arkasına alalım, pazartesi sabahı kademeli çıkalım. İstersen kontrol listesini çıkarayım."
     },
-    kuru: {
-      acik: {
-        kisa: "Mevcut kapsamla bir hafta gerçekçi değil; önce kapsamı daraltmalısın.",
-        orta: "Mevcut kapsamla bir hafta gerçekçi değil; test ve düzeltmeye süre kalmaz. Kapsamı yarıya indirip kritik işleri öne almalısın.",
-        uzun: "Mevcut kapsamla bir hafta gerçekçi değil. Uygulama, kontrol ve düzeltme aynı takvime sığmaz; yarım kalma olasılığı yüksek. Önce temel çıktıyı tanımla, ikincil işleri ikinci haftaya aktar. Öncelik listesini çıkaralım."
-      },
-      nazik: {
-        kisa: "Tamamı bir haftada sıkışır; ilk sürümü bu haftaya, kalanını sonraki haftaya bölmek daha verimli olur.",
-        orta: "Tamamı bir haftada sıkışır; bunun yerine çalışan ilk sürümü cumaya hedefleyip kalan maddeleri ikinci haftaya almak daha dengeli olur. Öncelik sırasını çıkarayım mı?",
-        uzun: "Tamamı bir haftada sıkışır ve kalite düşer. Alternatif olarak bu hafta yalnız temel işlevleri tamamlayıp ikinci aşamayı gelecek haftaya planlayabiliriz. Böylece teslim riski düşer ve ilerleme ölçülebilir olur. İşleri iki gruba ayıralım."
-      },
-      risk: {
-        kisa: "Takvim sıkı ama yetişebilir; kritik risk son gün çıkabilecek entegrasyon hataları.",
-        orta: "Takvim sıkı ama temel çıktılar için yetişebilir. Tek kritik risk son gün çıkabilecek engeller; perşembe akşamına kadar ana parçayı kilitlemek gerekir.",
-        uzun: "Takvim sıkı ama disiplinli ilerlenirse temel çıktılar bir haftada yetişir. Kritik risk son gün çıkabilecek entegrasyon ya da teslim aksaklıklarıdır. Bunu azaltmak için en riskli üç işi ilk iki güne koyup cuma gününü yalnız doğrulamaya ayır."
-      },
-      emojiTek: " 📋",
-      emojiCok: [" 📌", " ⏱️"]
+    "nazik": {
+      "kisa": "Olabilir, ama pazartesi sabahı daha güvenli.",
+      "orta": "Olabilir, ama pazartesi sabahı daha güvenli: ekip yerinde olur ve sorunu hızlı görürüz. Cuma yalnız test ortamına alalım mı?",
+      "uzun": "Olabilir, ama pazartesi sabahını öneririm. Ekip yerinde olur, izleme verisini gün içinde takip ederiz. Cuma günü test ortamına alıp hafta sonu boyunca hata oranına bakarız, sorun yoksa pazartesi canlıya geçeriz."
     },
-    esprili: {
-      acik: {
-        kisa: "Uykuyu tamamen bırakmıyorsan bütün bu iş bir haftaya sığmaz; iki parçayı budayalım.",
-        orta: "Uykuyu tamamen rafa kaldırmıyorsan bütün bu iş bir haftaya sığmaz. İki özelliği sonraki tura atarsak hem proje çıkar hem sağlığın kalır, hangileri beklesin?",
-        uzun: "Uykuyu tamamen rafa kaldırmıyorsan bu listenin tamamı bir haftaya sığmaz; çarşamba akşamı kahve bile kurtarmaz. Ama akıllı davranıp en kritik iki parçayı bu haftaya alırsak cuma günü rahatça nefes alırsın. Gel, neleri erteleyebileceğimize bakalım."
-      },
-      nazik: {
-        kisa: "Bir hafta biraz iddialı ama küçük bir ilk sürümle cuma günü gayet güzel kutlama yapabiliriz.",
-        orta: "Bir hafta bütün paket için biraz iddialı; gel önce çalışan minik bir ilk sürümü cumaya çıkaralım, süslemeler gelecek haftaya kalsın. Kulağa daha insani geliyor değil mi?",
-        uzun: "Bir hafta bütün paket için biraz iddialı; kendini kahramanlık sınavına sokmaya gerek yok. Bunun yerine bu hafta yalnız omurgayı ayağa kaldıralım, cilayı sonraki haftaya bırakalım. Hem cuma günü elde mis gibi bir ürün olur hem de hafta sonu sana kalır. Nereden başlayalım?"
-      },
-      risk: {
-        kisa: "Sıkı ama imkânsız değil; sadece son geceye sürpriz bırakma yeter.",
-        orta: "Sıkı bir hafta olur ama imkânsız değil. Tek tehlike perşembe gecesi çıkabilecek sürprizler; ana parçayı erken kapatırsan rahatça yetişir.",
-        uzun: "Sıkı bir hafta olur ama iyi tempoyla yetişebilir. Tek ciddi tuzak son güne kalan ufak hataların devleşmesi; o yüzden en çetrefilli parçayı en başta aradan çıkaralım. Cuma gününü temizlik için boş bırakırsan bu iş olur, takvimi kuralım mı?"
-      },
-      emojiTek: " 😄",
-      emojiCok: [" 😅", " 🎯"]
+    "risk": {
+      "kisa": "Evet, çıkabiliriz; geri dönüş planını hazır tut.",
+      "orta": "Evet, çıkabiliriz. Tek ciddi risk geri dönüş planının olmaması; çıkıştan önce önceki sürüme dönüşü bir kez deneyelim.",
+      "uzun": "Evet, çıkabiliriz. Testler yeterliyse tek ciddi risk geri dönüş planının olmaması. Çıkıştan önce önceki sürüme dönüşü bir kez deneyelim, ilk bir saat hata oranını birlikte izleyelim."
     },
-    sakin: {
-      acik: {
-        kisa: "Açık söylemek gerekirse bu kapsam için bir hafta dar; yükü biraz hafifletmek iyi olur.",
-        orta: "Açık söylemek gerekirse bu kapsam için bir hafta biraz dar kalır. Önce en önemli iki parçayı ayırıp diğerlerini sonraya bırakırsak daha huzurlu ilerlersin.",
-        uzun: "Açık söylemek gerekirse bu kapsam için bir hafta biraz dar kalır; her şeyi aynı anda yetiştirmeye çalışmak gereksiz bir baskı yaratır. Önce en temel iki parçayı tamamlayıp kalanını sakin bir tempoyla sonraki haftaya bırakabiliriz. İstersen hangilerinin önce geleceğine birlikte bakalım."
-      },
-      nazik: {
-        kisa: "Bir hafta biraz sıkışık olabilir; bu hafta yalnız omurgayı kurup kalanını zamana yayalım.",
-        orta: "Bir hafta biraz sıkışık gelebilir ama acele etmeden güzel bir yol kurabiliriz. Bu hafta yalnız omurgayı tamamlasak, ayrıntıları gelecek haftaya bıraksak nasıl olur?",
-        uzun: "Bir hafta biraz sıkışık gelebilir ama acele etmeden iyi bir yol kurabiliriz. Bu hafta yalnız temel omurgayı ortaya çıkarmayı hedeflesek, kalan ayrıntıları gelecek haftaya bıraksak tempo çok daha dengeli olur. İlk iki günde neyi bitirirsen için rahatlar, oradan başlayalım."
-      },
-      risk: {
-        kisa: "Sakin ve düzenli gidersen yetişebilir; yalnız son güne düzeltme payı bırakmayı unutma.",
-        orta: "Düzenli bir ritimle bir haftada yetişebilir. Dikkat etmemiz gereken tek nokta son güne sıkışma riski; perşembeye kadar ana parçayı bitirmek seni rahatlatır.",
-        uzun: "Düzenli bir ritimle bir haftada yetişebilir. Burada göz önünde tutmamız gereken tek ciddi risk son güne kalan beklenmedik düzeltmeler. En kritik parçaları ilk günlere yerleştirip cuma gününü dinlenme ve kontrol payı olarak bırakırsan süreç çok daha rahat akar."
-      },
-      emojiTek: " 🌿",
-      emojiCok: [" 🌿", " ✨"]
-    }
-  };
+    "emojiTek": " 👍",
+    "emojiCok": [
+      " 👍",
+      " 🚀"
+    ]
+  },
+  "kuru": {
+    "acik": {
+      "kisa": "Hayır. Yük testi ve geri dönüş planı eksik.",
+      "orta": "Hayır. Yük testi yok, geri dönüş planı yok. Öneri: perşembe test, pazartesi 10.00'da kademeli çıkış.",
+      "uzun": "Hayır. Eksikler: yük testi, geri dönüş planı, hafta sonu nöbeti. Öneri: perşembe yük testi, cuma test ortamı, pazartesi 10.00'da yüzde 5 trafikle kademeli çıkış. Hata oranı yüzde 1'i aşarsa geri dönüş."
+    },
+    "nazik": {
+      "kisa": "Mümkün. Pazartesi sabahı daha düşük riskli.",
+      "orta": "Mümkün. Pazartesi sabahı daha düşük riskli: nöbet kapsamı tam, müdahale süresi kısa. Cuma için alternatif: yalnız test ortamı.",
+      "uzun": "Mümkün. İki seçenek var. Cuma: hızlı, ancak hafta sonu müdahale süresi uzun. Pazartesi: iki gün geç, nöbet kapsamı tam. İkincisini öneririm; cuma günü test ortamına alınabilir."
+    },
+    "risk": {
+      "kisa": "Evet. Koşul: geri dönüş denenmiş olmalı.",
+      "orta": "Evet. Tek kritik koşul: önceki sürüme dönüş çıkıştan önce denenmiş olmalı.",
+      "uzun": "Evet. Tek kritik koşul: önceki sürüme dönüş çıkıştan önce denenmiş olmalı. Çıkış sonrası 60 dakika hata oranı ve gecikme izlenmeli."
+    },
+    "emojiTek": " 📌",
+    "emojiCok": [
+      " 📌",
+      " 🚀"
+    ]
+  },
+  "esprili": {
+    "acik": {
+      "kisa": "Hayır; cuma çıkışı hafta sonu nöbeti demek.",
+      "orta": "Hayır; cuma çıkışı hafta sonu nöbeti demek. Yük testini perşembe koşalım, pazartesi sabahı ekip yerindeyken çıkalım.",
+      "uzun": "Hayır; cuma çıkışı hafta sonu nöbeti demek. Yük testi yok, geri dönüş planı da şimdilik iyi niyetten ibaret. Perşembe testi koşalım, planı yazalım, pazartesi sabahı kademeli çıkalım."
+    },
+    "nazik": {
+      "kisa": "Olur, ama pazartesi çıkarsak cumartesi bizim kalır.",
+      "orta": "Olur, ama pazartesi çıkarsak cumartesi bizim kalır. Cuma test ortamına alalım, hafta sonu metrikler çalışsın; ne dersin?",
+      "uzun": "Olur, ama pazartesi çıkarsak cumartesi bizim kalır. Cuma test ortamına alırız, metrikler hafta sonu birikir. Pazartesi sabahı elimizde tahmin yerine veri olur, karar da kolaylaşır."
+    },
+    "risk": {
+      "kisa": "Evet, çıkalım; geri dönüş komutu elinin altında olsun.",
+      "orta": "Evet, çıkalım. Tek ciddi risk geri dönüşü ilk kez canlıda denemek; onu bugün test ortamında yapalım.",
+      "uzun": "Evet, çıkalım. Tek ciddi risk geri dönüşü ilk kez canlıda denemek; onu bugün test ortamında yapalım. Çıkıştan sonra bir saat panoya bakarız, sonra hafta sonu başlar."
+    },
+    "emojiTek": " 🙂",
+    "emojiCok": [
+      " 🙂",
+      " 🚀"
+    ]
+  },
+  "sakin": {
+    "acik": {
+      "kisa": "Şimdilik önermem; önce yük testini tamamlayalım.",
+      "orta": "Şimdilik önermem. Önce yük testini tamamlayalım, sonra geri dönüş planını yazalım. Bu ikisi bitince pazartesi rahatça çıkabiliriz.",
+      "uzun": "Şimdilik önermem; iki adım eksik. İlki yük testi: beklenen trafiğin iki katını deneyelim. İkincisi geri dönüş planı: hangi durumda, kimin, nasıl geri alacağını yazalım. İkisi de tamamlanınca pazartesi çıkabiliriz."
+    },
+    "nazik": {
+      "kisa": "Yapılabilir; pazartesi sabahı biraz daha rahat olur.",
+      "orta": "Yapılabilir, ancak pazartesi sabahı daha rahat olur. Cuma günü test ortamına alıp sonuçları birlikte inceleyebiliriz.",
+      "uzun": "Yapılabilir, ancak pazartesi sabahı daha rahat olur. Cuma günü test ortamına alalım. Hafta sonu hata oranı ve gecikme verisi toplansın. Pazartesi bu veriye bakıp kararı birlikte verelim."
+    },
+    "risk": {
+      "kisa": "Evet; çıkıştan önce geri dönüşü bir kez deneyelim.",
+      "orta": "Evet, çıkabiliriz. Dikkat edilecek tek nokta geri dönüş: çıkıştan önce bir kez deneyelim.",
+      "uzun": "Evet, çıkabiliriz. Dikkat edilecek tek nokta geri dönüş. Önce test ortamında önceki sürüme dönmeyi deneyelim, sonra çıkışı yapalım ve ilk bir saat ölçümleri izleyelim."
+    },
+    "emojiTek": " ✅",
+    "emojiCok": [
+      " ✅",
+      " 🚀"
+    ]
+  }
+};
 
   function sesMetniUret(durum) {
     const kat = tonKategorisi(durum.TON);
@@ -1871,11 +1890,11 @@ pre#onizleme{
     if (kat === "kuru") {
       cumleler.push(`Merhaba ${ad}. Ben ${asistan}. Kurulum tamamlandığında verdiğin tercihlerle çalışmaya hazırım.`);
     } else if (kat === "esprili") {
-      cumleler.push(`Selam ${ad}, ben ${asistan}. Artık uykudan çıktım ve senin ritmine göre ayarlandım.`);
+      cumleler.push(`Selam ${ad}, ben ${asistan}. Tercihlerin yüklendi, başlayabiliriz.`);
     } else if (kat === "sakin") {
       cumleler.push(`Merhaba ${ad}, ben ${asistan}. Seninle sakin ve düzenli bir çalışma alanı kurmak için buradayım.`);
     } else {
-      cumleler.push(`Merhaba ${ad}, ben ${asistan}. Artık seni tanıyorum ve senin seçtiğin tonda çalışmaya hazırım.`);
+      cumleler.push(`Merhaba ${ad}, ben ${asistan}. Seçtiğin ton ve kurallarla çalışmaya hazırım.`);
     }
 
     if (d.ODAK_ALANLARI && d.ODAK_ALANLARI !== "henüz belirtilmedi") {
@@ -2031,7 +2050,18 @@ pre#onizleme{
 
     const sinirSayisi = durum.onaysiz_yapmasin.length + (durum.sinir_eden ? 1 : 0);
 
+    const say = (...x) => x.filter(Boolean).length;
+    const secili = ad => Boolean(document.querySelector(`input[name="${ad}"]:checked`));
     return {
+      katmanlar: [
+        [say(durum.KULLANICI_ADI, durum.ASISTAN_ADI, durum.KULLANICI_BAGLAM, durum.uc_sey), 4],
+        [say(durum.tonOzel || secili("r_ton"), durum.uzunluk, durum.itiraz, durum.emoji, durum.ogrenme.length), 5],
+        [say(durum.odak.length, durum.projeler.length), 2],
+        [say(durum.hedef_3_ay, durum.hedef_1_yil, durum.tarihler.length), 3],
+        [say(durum.saatler.length, durum.oturum, durum.hatirlatma), 3],
+        [sinirSayisi, 5]
+      ],
+      aktif: ADIM_KATMANI[simdiki],
       uyanik: adTam,
       kat,
       tonAgirlik: [
@@ -2082,187 +2112,167 @@ pre#onizleme{
   let glLoc = {};
   let webglHazir = false;
 
+  const KATMAN_ADLARI = ["Kimlik", "Üslup", "Projeler", "Hedefler", "Ritim", "Kurallar"];
+  const ADIM_KATMANI = [0, 0, 1, 1, 1, 2, 2, 3, 3, 4, 4, 5, -1, -1];
+  const KATMAN = 6, KENAR = 9, HUCRE = KATMAN * KENAR * KENAR, ARALIK = 0.235, EGIM = 0.56;
+  const hucreSeviye = new Float32Array(HUCRE);
+  const ornekVeri = new Float32Array(HUCRE * 5);
+  const katmanY = new Float32Array(KATMAN);
+  let ornekTampon = null, vao = null;
+
+  function hucreEsik(i) { return ((Math.imul(i + 1, 2654435761) >>> 0) % 1000) / 1000; }
+  function katmanOrani(k) { return k ? Math.min(1, k[0] / k[1]) : 0; }
+  // Bütün çizimlerin ortak geometrisi: hücre konumu, yüksekliği ve doluluğu.
+  function sahneHesapla(st, zaman, yumusat) {
+    const aktif = st.aktif, son = st.finalMod;
+    let y = 0;
+    for (let k = 0; k < KATMAN; k++) {
+      const bosluk = (0.58 - son * 0.1) + (k === aktif || k - 1 === aktif ? 0.17 : 0);
+      if (k) y += bosluk;
+      katmanY[k] += (y - katmanY[k]) * yumusat;
+    }
+    const orta = katmanY[KATMAN - 1] / 2;
+    const dalga = st.tonAgirlik[0] * 0.05 + st.tonAgirlik[2] * 0.12 + st.tonAgirlik[3] * 0.08;
+    const hiz = st.tonAgirlik[3] > 0.5 ? 0.8 : 1.6;
+    for (let i = 0; i < HUCRE; i++) {
+      const k = Math.floor(i / (KENAR * KENAR)), a = i % KENAR, b = Math.floor(i / KENAR) % KENAR;
+      const oran = katmanOrani(st.katmanlar[k]);
+      const istenen = oran >= 1 || hucreEsik(i) < oran ? 1 : 0;
+      hucreSeviye[i] += (istenen - hucreSeviye[i]) * yumusat;
+      const s = hucreSeviye[i];
+      const tarama = Math.max(0, 1 - Math.abs(((zaman * 0.35 + k * 0.17) % 1.6) * KENAR - a - b * 0.35) * 0.7);
+      const o = i * 5;
+      ornekVeri[o] = (a - (KENAR - 1) / 2) * ARALIK;
+      ornekVeri[o + 1] = katmanY[k] - orta;
+      ornekVeri[o + 2] = (b - (KENAR - 1) / 2) * ARALIK;
+      ornekVeri[o + 3] = 0.035 + s * (0.07 + dalga * (0.5 + 0.5 * Math.sin(a * 0.9 + b * 0.6 + zaman * hiz + k)));
+      ornekVeri[o + 4] = s * (0.62 + 0.38 * tarama) * (aktif < 0 || k === aktif ? 1 : 0.72);
+    }
+  }
+  function aci(zaman) { return 0.78 + Math.sin(zaman * 0.22) * 0.2; }
+  function izdusum(x, y, z, yon) {
+    const c = Math.cos(yon), s = Math.sin(yon), rz = -x * s + z * c;
+    return [x * c + z * s, y * Math.cos(EGIM) - rz * Math.sin(EGIM), rz * Math.cos(EGIM) + y * Math.sin(EGIM)];
+  }
+
   function webglBaslat() {
-    if (!glCanvas || !glCanvas.getContext) return false;
-    try {
-      gl = glCanvas.getContext("webgl", { alpha: true, antialias: true, premultipliedAlpha: true })
-        || glCanvas.getContext("experimental-webgl", { alpha: true, antialias: true });
-    } catch (e) {
-      gl = null;
-    }
+    if (!glCanvas) return false;
+    try { gl = glCanvas.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true }); } catch (e) { gl = null; }
     if (!gl) return false;
-
-    const vsSrc = `
-      attribute vec2 aPos;
-      varying vec2 vUv;
-      void main() {
-        vUv = aPos;
-        gl_Position = vec4(aPos, 0.0, 1.0);
-      }
-    `;
-
-    const fsSrc = `
-      precision mediump float;
-      varying vec2 vUv;
-      uniform float uTime;
-      uniform float uAwake;
-      uniform float uScale;
-      uniform float uSharp;
-      uniform float uSeed;
-      uniform float uLightAngle;
-      uniform float uFinal;
-      uniform float uBloom;
-      uniform vec4 uTone;
-      uniform vec3 uColA;
-      uniform vec3 uColB;
-      uniform vec3 uColHi;
-
-      void main() {
-        vec2 p = vUv;
-        float r = length(p);
-        float ang = atan(p.y, p.x);
-
-        float t = uTime;
-        float seedPhase = uSeed * 6.28318;
-
-        // 4 tonun ayırt edici biçim karakterleri
-        // Sıcak: 3 geniş nabızlı organik lob
-        float warmShape = 0.055 * sin(ang * 3.0 + t * 1.15 + seedPhase)
-                        + 0.025 * cos(ang * 2.0 - t * 0.8);
-        float warmPulse = 0.032 * pow(0.5 + 0.5 * sin(t * 2.2), 3.0);
-
-        // Kuru: keskin 8 yüzeyli kristal-geometrik kontur
-        float oct = cos(mod(ang + 0.392699 + t * 0.08, 0.785398) - 0.392699);
-        float dryShape = (0.86 / max(oct, 0.78) - 1.0) * 0.32;
-        float dryPulse = 0.008 * sin(t * 1.3);
-
-        // Esprili: 5 canlı oynaşan lob ve hareketli kıvrım
-        float wittyShape = 0.085 * sin(ang * 5.0 + t * 1.9 + seedPhase)
-                         + 0.040 * cos(ang * 3.0 - t * 2.3);
-        float wittyPulse = 0.026 * sin(t * 2.8 + cos(ang * 2.0));
-
-        // Sakin: pürüzsüz, yavaş genişleyen su dalgalı küre
-        float calmShape = 0.022 * sin(ang * 2.0 + t * 0.55 + seedPhase)
-                        + 0.015 * sin(r * 14.0 - t * 1.35);
-        float calmPulse = 0.024 * sin(t * 0.95);
-
-        float deform = uTone.x * (warmShape + warmPulse)
-                     + uTone.y * (dryShape + dryPulse)
-                     + uTone.z * (wittyShape + wittyPulse)
-                     + uTone.w * (calmShape + calmPulse);
-
-        // İtiraz biçimine göre kontur vurgusu
-        deform *= (0.78 + uSharp * 0.42);
-
-        float baseR = (0.31 + uFinal * 0.045) * uScale;
-        float d = r - (baseR + deform);
-
-        // İç akışkan katman deseni (zengin derinlik ve damarlar)
-        float flow1 = sin(p.x * 6.4 + t * 0.85 + sin(p.y * 5.2 - t * 0.65 + seedPhase));
-        float flow2 = cos(p.y * 7.2 - t * 1.05 + cos(p.x * 5.8 + t * 0.55));
-        float swirl = sin(ang * 2.0 + r * 9.0 - t * 0.9 + seedPhase);
-        float fluid = 0.5 + 0.5 * (flow1 * 0.45 + flow2 * 0.35 + swirl * 0.2);
-
-        // Kuru tonda belirgin kristal faset düzlemleri
-        float facetA = abs(sin((ang + t * 0.08) * 4.0));
-        float facetB = abs(cos((ang - t * 0.05) * 4.0 + r * 5.0));
-        float crystal = 0.25 + 0.5 * pow(facetA, 1.5) + 0.25 * facetB;
-        fluid = mix(fluid, crystal, uTone.y * 0.82);
-
-        // Esprili tonda canlı iki renkli mercan + yeşim geçişi
-        float dualTone = 0.5 + 0.5 * sin(ang * 2.0 - t * 1.1 + p.x * 4.0);
-
-        // Işık yönü (çalışma saatlerine göre)
-        vec2 lightDir = vec2(cos(uLightAngle), sin(uLightAngle));
-        float directional = clamp(dot(normalize(p + vec2(0.0001)), lightDir) * 0.5 + 0.5, 0.0, 1.0);
-
-        // Çekirdek gövdesi ve küresel derinlik
-        float edgeSoft = mix(0.065, 0.022, clamp(uSharp * 0.55 + uTone.y * 0.5, 0.0, 1.0));
-        float body = smoothstep(edgeSoft, -edgeSoft, d);
-        float radialNorm = clamp(r / max(baseR, 0.1), 0.0, 1.4);
-        float sphereShade = clamp(1.0 - radialNorm * radialNorm * 0.55, 0.18, 1.0);
-        float coreHot = exp(-r * r * (15.5 - uAwake * 3.5));
-
-        // Dış atmosfer parıltısı (yalnız gövde dışında yumuşak dağılır)
-        float outerHalo = exp(-max(d, 0.0) * (6.2 - uTone.w * 1.5)) * (1.0 - body * 0.88) * (0.34 + uAwake * 0.44);
-
-        // Sakin tonda dışa yayılan dingin su halkaları
-        float rippleBand = abs(fract(r * 2.9 - t * 0.26) - 0.5);
-        float calmRipple = smoothstep(0.032, 0.0, rippleBand - 0.468)
-                         * smoothstep(0.95, 0.34, r) * smoothstep(0.28, 0.44, r) * uTone.w * 0.52;
-
-        // Final uyanış dalgası
-        float bloomWave = 0.0;
-        if (uBloom > 0.001 && uBloom < 0.999) {
-          float waveR = uBloom * 0.98;
-          bloomWave = exp(-pow((r - waveR) * 14.0, 2.0)) * (1.0 - uBloom) * 1.05;
-        }
-
-        // Derin ve doygun renk karışımı (beyaza patlamadan)
-        float pigmentMix = mix(fluid * 0.65 + directional * 0.35, dualTone * 0.72 + fluid * 0.28, uTone.z);
-        vec3 deepBase = mix(uColB * 0.78, uColA, clamp(pigmentMix, 0.0, 1.0));
-        vec3 bodyCol = deepBase * (0.58 + 0.48 * sphereShade);
-
-        // İç ışık çekirdeği ve ince damar parıltısı
-        float vein = pow(clamp(fluid, 0.0, 1.0), 3.0) * 0.28 * uAwake;
-        bodyCol += mix(uColA, uColHi, 0.72) * (coreHot * (0.48 + uAwake * 0.28) + vein);
-
-        // Kenar Fresnel ışıltısı (itiraz ve kuru tonda belirginleşir)
-        float rim = exp(-pow(d * 28.0, 2.0)) * (0.34 + uSharp * 0.42 + uTone.y * 0.22);
-        vec3 rimCol = mix(uColA, uColHi, 0.65);
-
-        float lum = 0.36 + uAwake * 0.64;
-        vec3 finalRgb = bodyCol * body * lum
-                      + mix(uColB, uColA, 0.68) * outerHalo * lum
-                      + rimCol * rim * lum
-                      + mix(uColA, uColHi, 0.55) * calmRipple
-                      + uColHi * bloomWave * 0.85;
-
-        // Yumuşak sinematik ton sıkıştırma (highlights doygun kalır)
-        finalRgb = finalRgb / (1.0 + finalRgb * 0.38);
-
-        float alpha = clamp((body * 0.98 + outerHalo * 0.82 + calmRipple + bloomWave + rim * 0.75) * smoothstep(1.0, 0.82, r), 0.0, 1.0);
-        gl_FragColor = vec4(finalRgb * alpha, alpha);
-      }
-    `;
-
-    function derle(tip, kaynak) {
-      const s = gl.createShader(tip);
-      gl.shaderSource(s, kaynak);
-      gl.compileShader(s);
-      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-        gl.deleteShader(s);
-        return null;
-      }
-      return s;
-    }
-
-    const vs = derle(gl.VERTEX_SHADER, vsSrc);
-    const fs = derle(gl.FRAGMENT_SHADER, fsSrc);
-    if (!vs || !fs) return false;
-
+    const derle = (tip, kaynak) => {
+      const g = gl.createShader(tip);
+      gl.shaderSource(g, kaynak); gl.compileShader(g);
+      return gl.getShaderParameter(g, gl.COMPILE_STATUS) ? g : null;
+    };
+    const v = derle(gl.VERTEX_SHADER, `#version 300 es
+      layout(location=0) in vec3 aP; layout(location=1) in vec3 aN;
+      layout(location=2) in vec3 iP; layout(location=3) in vec2 iV;
+      uniform float uYon, uEgim, uOlcek, uKayma; out vec3 vN; out float vS; out float vU;
+      vec3 don(vec3 p){ float c=cos(uYon), s=sin(uYon); p=vec3(p.x*c+p.z*s, p.y, -p.x*s+p.z*c);
+        float a=cos(uEgim), b=sin(uEgim); return vec3(p.x, p.y*a-p.z*b, p.z*a+p.y*b); }
+      void main(){ vec3 p=iP+vec3(aP.x*.196, aP.y*iV.x, aP.z*.196); vec3 q=don(p);
+        gl_Position=vec4(q.x*uOlcek+uKayma, q.y*uOlcek, -q.z*.2, 1.); vN=aN; vS=iV.y; vU=aP.y; }`);
+    const f = derle(gl.FRAGMENT_SHADER, `#version 300 es
+      precision highp float; in vec3 vN; in float vS; in float vU; out vec4 renk;
+      uniform vec3 uA, uB, uHi; uniform float uDalga;
+      void main(){ float ust=step(.5,vN.y); float yan=.45+.3*abs(vN.x);
+        vec3 bos=vec3(.125,.145,.18)*(ust>.5?1.25:yan); vec3 dolu=mix(uA*yan*(.45+.55*vU), mix(uA,uHi,.25+.35*vS), ust);
+        renk=vec4(mix(bos,dolu,smoothstep(0.,.6,vS))+uHi*uDalga*.35,1.); }`);
+    if (!v || !f) return false;
     glProg = gl.createProgram();
-    gl.attachShader(glProg, vs);
-    gl.attachShader(glProg, fs);
-    gl.linkProgram(glProg);
-    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) {
-      return false;
-    }
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-
-    const aPos = gl.getAttribLocation(glProg, "aPos");
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    const adlar = [
-      "uTime", "uAwake", "uScale", "uSharp", "uSeed",
-      "uLightAngle", "uFinal", "uBloom", "uTone", "uColA", "uColB", "uColHi"
-    ];
-    adlar.forEach(ad => { glLoc[ad] = gl.getUniformLocation(glProg, ad); });
+    gl.attachShader(glProg, v); gl.attachShader(glProg, f); gl.linkProgram(glProg);
+    if (!gl.getProgramParameter(glProg, gl.LINK_STATUS)) return false;
+    ["uYon", "uEgim", "uOlcek", "uKayma", "uA", "uB", "uHi", "uDalga"].forEach(n => { glLoc[n] = gl.getUniformLocation(glProg, n); });
+    const kup = [];
+    [[[0, 1, 0], [[-1, 1, -1], [-1, 1, 1], [1, 1, 1], [1, 1, -1]]], [[1, 0, 0], [[1, 0, -1], [1, 1, -1], [1, 1, 1], [1, 0, 1]]],
+     [[-1, 0, 0], [[-1, 0, 1], [-1, 1, 1], [-1, 1, -1], [-1, 0, -1]]], [[0, 0, 1], [[1, 0, 1], [1, 1, 1], [-1, 1, 1], [-1, 0, 1]]],
+     [[0, 0, -1], [[-1, 0, -1], [-1, 1, -1], [1, 1, -1], [1, 0, -1]]]].forEach(([n, k]) => {
+      [0, 1, 2, 0, 2, 3].forEach(i => kup.push(k[i][0] / 2, k[i][1], k[i][2] / 2, ...n));
+    });
+    vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(kup), gl.STATIC_DRAW);
+    [0, 1].forEach(i => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 24, i * 12); });
+    ornekTampon = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, ornekTampon);
+    gl.bufferData(gl.ARRAY_BUFFER, ornekVeri.byteLength, gl.DYNAMIC_DRAW);
+    [[2, 3, 0], [3, 2, 12]].forEach(([i, n, o]) => {
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 20, o); gl.vertexAttribDivisor(i, 1);
+    });
+    gl.enable(gl.DEPTH_TEST);
+    glCanvas.addEventListener("webglcontextlost", e => { e.preventDefault(); webglHazir = false; });
     return true;
+  }
+
+  function sahneCizGL(st, zaman, bloom) {
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(glProg); gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER, ornekTampon); gl.bufferSubData(gl.ARRAY_BUFFER, 0, ornekVeri);
+    gl.uniform1f(glLoc.uYon, aci(zaman)); gl.uniform1f(glLoc.uEgim, EGIM);
+    gl.uniform1f(glLoc.uOlcek, 0.41); gl.uniform1f(glLoc.uKayma, tuvalGenislik < 200 ? 0 : -0.24);
+    gl.uniform1f(glLoc.uDalga, bloom > 0 ? Math.sin(bloom * Math.PI) : 0);
+    gl.uniform3fv(glLoc.uA, st.ana); gl.uniform3fv(glLoc.uHi, st.parlak);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, HUCRE);
+  }
+
+  // Aynı sahnenin 2B hâli: WebGL olmayan tarayıcı ve kimlik kartı görseli.
+  function sahneCiz2D(ctx, w, h, st, zaman, kayma) {
+    const yon = aci(zaman), o = Math.min(w, h) * 0.22, cx = w / 2 + kayma * w / 2, cy = h / 2, y2 = 0.098;
+    const sira = Array.from({ length: HUCRE }, (_, i) => i).sort((p, q) => {
+      const kp = Math.floor(p / 81), kq = Math.floor(q / 81);
+      return kp - kq || izdusum(ornekVeri[q * 5], 0, ornekVeri[q * 5 + 2], yon)[2] * -1 + izdusum(ornekVeri[p * 5], 0, ornekVeri[p * 5 + 2], yon)[2];
+    });
+    const yuz = (noktalar, renk) => {
+      ctx.beginPath();
+      noktalar.forEach((n, i) => { const r = izdusum(n[0], n[1], n[2], yon); ctx[i ? "lineTo" : "moveTo"](cx + r[0] * o, cy - r[1] * o); });
+      ctx.closePath(); ctx.fillStyle = renk; ctx.fill();
+    };
+    sira.forEach(i => {
+      const [x, y, z, b, s] = ornekVeri.subarray(i * 5, i * 5 + 5), t = y + b;
+      const renk = g => `rgb(${st.ana.map((c, j) => Math.round(255 * (([0.125, 0.145, 0.18][j]) * (1 - s) + c * s) * g)).join(",")})`;
+      yuz([[x + y2, y, z - y2], [x + y2, t, z - y2], [x + y2, t, z + y2], [x + y2, y, z + y2]], renk(0.6));
+      yuz([[x - y2, y, z + y2], [x - y2, t, z + y2], [x + y2, t, z + y2], [x + y2, y, z + y2]], renk(0.45));
+      yuz([[x - y2, t, z - y2], [x - y2, t, z + y2], [x + y2, t, z + y2], [x + y2, t, z - y2]], renk(1.05));
+    });
+  }
+
+  function etiketleriCiz(ctx, w, h, st, zaman) {
+    if (w < 200) return;
+    const yon = aci(zaman), o = w * 0.205, cx = w / 2 - 0.12 * w, cy = h / 2, orta = katmanY[KATMAN - 1] / 2, u = KENAR * ARALIK / 2;
+    const px = Math.max(11, w / 31), oranY = h * 0.205;
+    ctx.textBaseline = "middle"; ctx.lineWidth = Math.max(1, w / 400);
+    for (let k = 0; k < KATMAN; k++) {
+      const y = katmanY[k] - orta, vurgu = k === st.aktif, [n, m] = st.katmanlar[k];
+      const koseler = [[u, u], [u, -u], [-u, u], [-u, -u]].map(q => izdusum(q[0], y, q[1], yon));
+      const sag = koseler.reduce((p, q) => (q[0] > p[0] ? q : p));
+      const x1 = cx + sag[0] * o + 4, y1 = cy - sag[1] * oranY, x2 = w * 0.765;
+      ctx.strokeStyle = vurgu ? rgbCss(st.ana, 0.95) : "rgba(200,210,225,0.24)";
+      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - 6, y1); ctx.stroke();
+      ctx.font = `${vurgu ? 600 : 400} ${px}px system-ui, "Segoe UI", sans-serif`;
+      ctx.fillStyle = vurgu ? "#f4f6f8" : "rgba(214,221,232,0.78)";
+      ctx.fillText(KATMAN_ADLARI[k], x2, y1);
+      ctx.font = `400 ${px * 0.88}px ui-monospace, Menlo, Consolas, monospace`;
+      ctx.fillStyle = n ? rgbCss(st.ana, 1) : "rgba(200,210,225,0.55)";
+      ctx.textAlign = "right"; ctx.fillText(`${Math.min(n, m)}/${m}`, w - 4, y1); ctx.textAlign = "left";
+    }
+    // Katmanlar arası veri yolu: paketler alttan üste taşınır.
+    const sol = [[u, u], [u, -u], [-u, u], [-u, -u]].reduce((p, q) => (izdusum(q[0], 0, q[1], yon)[0] < izdusum(p[0], 0, p[1], yon)[0] ? q : p));
+    const alt = izdusum(sol[0], -orta, sol[1], yon), ust = izdusum(sol[0], orta, sol[1], yon);
+    const ax = cx + alt[0] * o - w * 0.02, ay = cy - alt[1] * oranY, uy = cy - ust[1] * oranY;
+    ctx.strokeStyle = "rgba(200,210,225,0.2)";
+    ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax, uy); ctx.stroke();
+    ctx.fillStyle = rgbCss(st.ana, 0.95);
+    for (let i = 0; i < 3; i++) {
+      const t = (zaman * 0.22 + i / 3) % 1, b = Math.max(3, w / 90);
+      ctx.fillRect(ax - b / 2, ay + (uy - ay) * t - b / 2, b, b);
+    }
+  }
+
+  // Kart görselleri: ana sahnenin durumunu bozmadan hedef hâli tek karede çizer.
+  function cizCekirdek2D(ctx, w, h, st, zaman) {
+    const s = hucreSeviye.slice(), y = katmanY.slice();
+    sahneHesapla(st, zaman, 1);
+    sahneCiz2D(ctx, w, h, st, zaman, 0);
+    hucreSeviye.set(s); katmanY.set(y);
   }
 
   webglHazir = webglBaslat();
@@ -2294,6 +2304,8 @@ pre#onizleme{
       mevcut.parlak[i] = lerp(mevcut.parlak[i], hedef.parlak[i], f);
     }
     mevcut.kat = hedef.kat;
+    mevcut.katmanlar = hedef.katmanlar;
+    mevcut.aktif = hedef.aktif;
     mevcut.isiltiSayisi = hedef.isiltiSayisi;
     mevcut.odakSayisi = hedef.odakSayisi;
     mevcut.projeSayisi = hedef.projeSayisi;
@@ -2313,288 +2325,6 @@ pre#onizleme{
   }
 
   // 2D çekirdek çizici (hem WebGL yoksa yedek hem PNG kimlik kartı için kullanılır)
-  function cizCekirdek2D(ctx, w, h, st, zaman, cizGovde) {
-    const cx = w * 0.5;
-    const cy = h * 0.5;
-    const minBoy = Math.min(w, h);
-    const bazR = minBoy * 0.165 * st.olcek * (1 + st.finalMod * 0.1);
-    const seedFaz = st.tohumNorm * Math.PI * 2;
-
-    if (cizGovde) {
-      // Dış parıltı
-      const haloR = bazR * 2.4;
-      const haloGrad = ctx.createRadialGradient(cx, cy, bazR * 0.25, cx, cy, haloR);
-      haloGrad.addColorStop(0, rgbCss(st.ana, 0.34 * st.uyanik));
-      haloGrad.addColorStop(0.55, rgbCss(st.ikinci, 0.14 * st.uyanik));
-      haloGrad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = haloGrad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, haloR, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Sakin tonda yayılan dingin su halkaları
-      if (st.tonAgirlik[3] > 0.15) {
-        ctx.save();
-        for (let k = 0; k < 2; k++) {
-          const faz = (zaman * 0.25 + k * 0.5) % 1;
-          const rr = bazR * (1.1 + faz * 1.45);
-          ctx.strokeStyle = rgbCss(st.parlak, (1 - faz) * 0.32 * st.tonAgirlik[3]);
-          ctx.lineWidth = Math.max(1, minBoy * 0.004);
-          ctx.beginPath();
-          ctx.arc(cx, cy, rr, 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.restore();
-      }
-
-      // Organik / kristal gövde
-      const adimlarN = 64;
-      ctx.beginPath();
-      for (let i = 0; i <= adimlarN; i++) {
-        const a = (i / adimlarN) * Math.PI * 2;
-        const warmD = 0.11 * Math.sin(a * 3 + zaman * 1.15 + seedFaz) + 0.05 * Math.cos(a * 2 - zaman * 0.8);
-        const oct = Math.cos(((a + 0.3927 + zaman * 0.08) % 0.7854 + 0.7854) % 0.7854 - 0.3927);
-        const dryD = (0.88 / Math.max(oct, 0.78) - 1) * 0.65;
-        const wittyD = 0.16 * Math.sin(a * 5 + zaman * 1.9 + seedFaz) + 0.07 * Math.cos(a * 3 - zaman * 2.2);
-        const calmD = 0.04 * Math.sin(a * 2 + zaman * 0.55 + seedFaz);
-
-        const d = (
-          st.tonAgirlik[0] * warmD +
-          st.tonAgirlik[1] * dryD +
-          st.tonAgirlik[2] * wittyD +
-          st.tonAgirlik[3] * calmD
-        ) * (0.8 + st.keskinlik * 0.4);
-
-        const rr = bazR * (1 + d);
-        const x = cx + Math.cos(a) * rr;
-        const y = cy + Math.sin(a) * rr;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-
-      const lx = cx + Math.cos(st.isikAci) * bazR * 0.38;
-      const ly = cy + Math.sin(st.isikAci) * bazR * 0.38;
-      const govdeGrad = ctx.createRadialGradient(lx, ly, bazR * 0.08, cx, cy, bazR * 1.25);
-      govdeGrad.addColorStop(0, rgbCss(st.parlak, 0.94 * (0.45 + st.uyanik * 0.55)));
-      govdeGrad.addColorStop(0.48, rgbCss(st.ana, 0.92 * (0.45 + st.uyanik * 0.55)));
-      govdeGrad.addColorStop(1, rgbCss(st.ikinci, 0.85 * (0.4 + st.uyanik * 0.6)));
-      ctx.fillStyle = govdeGrad;
-      ctx.fill();
-
-      ctx.strokeStyle = rgbCss(st.parlak, 0.25 + st.keskinlik * 0.42);
-      ctx.lineWidth = Math.max(1, minBoy * 0.0045);
-      ctx.stroke();
-    }
-
-    // Öğrenme tarzı iç/yakın katmanları
-    const og = st.ogrenme;
-    if (og.buyukResim) {
-      ctx.save();
-      ctx.strokeStyle = rgbCss(st.parlak, 0.2);
-      ctx.lineWidth = Math.max(1, minBoy * 0.003);
-      ctx.beginPath();
-      ctx.arc(cx, cy, bazR * 2.25, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (og.benzetme) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(zaman * 0.18 + seedFaz);
-      ctx.strokeStyle = rgbCss(st.parlak, 0.36);
-      ctx.lineWidth = Math.max(1.2, minBoy * 0.004);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, bazR * 1.28, bazR * 0.66, 0.35, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.ellipse(0, 0, bazR * 1.28, bazR * 0.66, -0.35, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (og.sema) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(-zaman * 0.1 + seedFaz * 0.5);
-      ctx.strokeStyle = rgbCss(st.ana, 0.38);
-      ctx.lineWidth = Math.max(1, minBoy * 0.003);
-      const rS = bazR * 1.38;
-      ctx.beginPath();
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2;
-        const x = Math.cos(a) * rS;
-        const y = Math.sin(a) * rS;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    if (og.adim) {
-      ctx.save();
-      ctx.strokeStyle = rgbCss(st.parlak, 0.5);
-      ctx.lineWidth = Math.max(1.5, minBoy * 0.0045);
-      const rA = bazR * 1.22;
-      for (let i = 0; i < 6; i++) {
-        const a0 = zaman * 0.22 + i * (Math.PI / 3);
-        ctx.beginPath();
-        ctx.arc(cx, cy, rA, a0, a0 + 0.32);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    if (og.ornek) {
-      ctx.save();
-      ctx.fillStyle = rgbCss(st.parlak, 0.72);
-      for (let i = 0; i < 4; i++) {
-        const a = zaman * 0.35 + i * (Math.PI / 2) + seedFaz;
-        const px = cx + Math.cos(a) * bazR * 0.52;
-        const py = cy + Math.sin(a) * bazR * 0.52;
-        ctx.beginPath();
-        ctx.arc(px, py, Math.max(1.8, minBoy * 0.0065), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Hedef ufuk yayları (3 ay & 1 yıl)
-    if (st.hedef3) {
-      ctx.save();
-      ctx.strokeStyle = rgbCss(st.ana, 0.52);
-      ctx.lineWidth = Math.max(1.5, minBoy * 0.005);
-      ctx.beginPath();
-      ctx.arc(cx, cy, minBoy * 0.35, -Math.PI * 0.78, -Math.PI * 0.22);
-      ctx.stroke();
-      ctx.restore();
-    }
-    if (st.hedef12) {
-      ctx.save();
-      ctx.strokeStyle = rgbCss(st.parlak, 0.42);
-      ctx.lineWidth = Math.max(1.5, minBoy * 0.0045);
-      ctx.beginPath();
-      ctx.arc(cx, cy, minBoy * 0.425, -Math.PI * 0.85, -Math.PI * 0.15);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Odak alanları yörüngesi
-    if (st.odakSayisi > 0) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      const egim = -0.34 + st.tohumNorm * 0.28;
-      ctx.rotate(egim);
-      const rx = minBoy * 0.32;
-      const ry = minBoy * 0.145;
-      ctx.strokeStyle = rgbCss(st.ana, 0.28);
-      ctx.lineWidth = Math.max(1, minBoy * 0.003);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      for (let i = 0; i < st.odakSayisi; i++) {
-        const a = zaman * 0.32 + (i / st.odakSayisi) * Math.PI * 2 + seedFaz;
-        const x = Math.cos(a) * rx;
-        const y = Math.sin(a) * ry;
-        const derinlik = 0.55 + 0.45 * Math.sin(a);
-        ctx.fillStyle = rgbCss(st.parlak, 0.38 + derinlik * 0.55);
-        ctx.beginPath();
-        ctx.arc(x, y, Math.max(2.2, minBoy * 0.009 * (0.72 + derinlik * 0.4)), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Aktif projeler uyduları
-    if (st.projeSayisi > 0) {
-      ctx.save();
-      ctx.translate(cx, cy);
-      ctx.rotate(0.58 - st.tohumNorm * 0.25);
-      const rx = minBoy * 0.375;
-      const ry = minBoy * 0.19;
-      ctx.strokeStyle = rgbCss(st.parlak, 0.22);
-      ctx.lineWidth = Math.max(1, minBoy * 0.003);
-      ctx.beginPath();
-      ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      for (let i = 0; i < st.projeSayisi; i++) {
-        const a = -zaman * 0.24 + (i / st.projeSayisi) * Math.PI * 2 + 1.1;
-        // Kuyruk izi
-        ctx.strokeStyle = rgbCss(st.ana, 0.45);
-        ctx.lineWidth = Math.max(1.5, minBoy * 0.005);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, rx, ry, 0, a, a + 0.28);
-        ctx.stroke();
-
-        const x = Math.cos(a) * rx;
-        const y = Math.sin(a) * ry;
-        ctx.fillStyle = rgbCss(st.parlak, 0.94);
-        ctx.beginPath();
-        ctx.arc(x, y, Math.max(3, minBoy * 0.012), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-
-    // Yaklaşan tarihler işaretçileri
-    if (st.tarihSayisi > 0) {
-      ctx.save();
-      const rT = minBoy * 0.445;
-      for (let i = 0; i < st.tarihSayisi; i++) {
-        const a = -Math.PI * 0.5 + ((i + 0.5) / st.tarihSayisi - 0.5) * Math.PI * 1.15;
-        const x = cx + Math.cos(a) * rT;
-        const y = cy + Math.sin(a) * rT;
-        const s = Math.max(3, minBoy * 0.011);
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.rotate(a + Math.PI / 4);
-        ctx.fillStyle = rgbCss(st.parlak, 0.88);
-        ctx.fillRect(-s * 0.5, -s * 0.5, s, s);
-        ctx.restore();
-      }
-      ctx.restore();
-    }
-
-    // Sınırlar koruyucu halkası
-    if (st.sinirSayisi > 0) {
-      ctx.save();
-      const rK = minBoy * 0.405;
-      const parcaSayisi = Math.max(2, st.sinirSayisi * 2);
-      const yayUzunluk = (Math.PI * 2 / parcaSayisi) * (0.48 + st.sinirSayisi * 0.08);
-      const donme = zaman * 0.09;
-      ctx.strokeStyle = rgbCss(st.parlak, 0.28 + st.sinirVurgu * 0.45);
-      ctx.lineWidth = Math.max(1.8, minBoy * (0.0055 + st.sinirVurgu * 0.0035));
-      ctx.lineCap = "round";
-      for (let i = 0; i < parcaSayisi; i++) {
-        const a0 = donme + (i / parcaSayisi) * Math.PI * 2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, rK, a0, a0 + yayUzunluk);
-        ctx.stroke();
-      }
-      ctx.restore();
-    }
-
-    // Emoji ışıltı parçacıkları (en çok 14)
-    if (st.isiltiSayisi > 0) {
-      ctx.save();
-      for (let i = 0; i < st.isiltiSayisi; i++) {
-        const aci = zaman * (0.35 + (i % 3) * 0.12) + i * 2.39996;
-        const uzaklik = bazR * (1.35 + ((i * 37) % 100) / 100 * 1.15);
-        const x = cx + Math.cos(aci) * uzaklik;
-        const y = cy + Math.sin(aci) * uzaklik + Math.sin(zaman * 1.8 + i) * minBoy * 0.015;
-        const parilti = 0.45 + 0.55 * Math.sin(zaman * 2.4 + i * 1.7);
-        ctx.fillStyle = rgbCss(i % 2 === 0 ? st.parlak : st.ana, parilti * 0.82);
-        ctx.beginPath();
-        ctx.arc(x, y, Math.max(1.6, minBoy * 0.0065 * (0.7 + parilti * 0.5)), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.restore();
-    }
-  }
-
   let tuvalGenislik = 300;
   let tuvalYukseklik = 300;
 
@@ -2645,28 +2375,13 @@ pre#onizleme{
       }
     }
 
-    if (webglHazir && gl && glProg) {
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.useProgram(glProg);
-      gl.uniform1f(glLoc.uTime, azalt ? 0.6 : animZaman);
-      gl.uniform1f(glLoc.uAwake, mevcut.uyanik);
-      gl.uniform1f(glLoc.uScale, mevcut.olcek);
-      gl.uniform1f(glLoc.uSharp, mevcut.keskinlik);
-      gl.uniform1f(glLoc.uSeed, mevcut.tohumNorm);
-      gl.uniform1f(glLoc.uLightAngle, mevcut.isikAci);
-      gl.uniform1f(glLoc.uFinal, mevcut.finalMod);
-      gl.uniform1f(glLoc.uBloom, bloom);
-      gl.uniform4f(glLoc.uTone, mevcut.tonAgirlik[0], mevcut.tonAgirlik[1], mevcut.tonAgirlik[2], mevcut.tonAgirlik[3]);
-      gl.uniform3f(glLoc.uColA, mevcut.ana[0], mevcut.ana[1], mevcut.ana[2]);
-      gl.uniform3f(glLoc.uColB, mevcut.ikinci[0], mevcut.ikinci[1], mevcut.ikinci[2]);
-      gl.uniform3f(glLoc.uColHi, mevcut.parlak[0], mevcut.parlak[1], mevcut.parlak[2]);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-
+    const zaman = azalt ? 0.6 : animZaman;
+    sahneHesapla(mevcut, zaman, azalt ? 1 : Math.min(1, dt * 6));
+    if (webglHazir && gl && glProg) sahneCizGL(mevcut, zaman, bloom);
     if (ctx2d) {
       ctx2d.clearRect(0, 0, tuvalGenislik, tuvalYukseklik);
-      cizCekirdek2D(ctx2d, tuvalGenislik, tuvalYukseklik, mevcut, azalt ? 0.6 : animZaman, !webglHazir);
+      if (!webglHazir) sahneCiz2D(ctx2d, tuvalGenislik, tuvalYukseklik, mevcut, zaman, tuvalGenislik < 200 ? 0 : -0.24);
+      etiketleriCiz(ctx2d, tuvalGenislik, tuvalYukseklik, mevcut, zaman);
     }
   }
 
@@ -2773,10 +2488,10 @@ pre#onizleme{
     const x0 = 595;
     ctx.fillStyle = rgbCss(st.parlak, 0.82);
     ctx.font = '600 22px system-ui, -apple-system, sans-serif';
-    ctx.fillText("Kişisel asistan kimliği", x0, 150);
+    ctx.fillText("Asistan yapılandırması", x0, 150);
 
     ctx.fillStyle = "#f2ede4";
-    ctx.font = '500 64px Georgia, "Times New Roman", serif';
+    ctx.font = '500 64px system-ui, "Segoe UI", sans-serif';
     const asistanAd = (veri.degerler.ASISTAN_ADI || "Asistan").slice(0, 22);
     ctx.fillText(asistanAd, x0, 232);
 
@@ -2807,7 +2522,7 @@ pre#onizleme{
     // Alt özellik özeti
     const ozet = [];
     if (veri.profil.uzunluk) ozet.push(veri.profil.uzunluk);
-    if (veri.profil.onaysiz_yapmasin.length) ozet.push(`${veri.profil.onaysiz_yapmasin.length} koruyucu sınır`);
+    if (veri.profil.onaysiz_yapmasin.length) ozet.push(`${veri.profil.onaysiz_yapmasin.length} onay kuralı`);
     if (veri.profil.projeler.length) ozet.push(`${veri.profil.projeler.length} proje`);
     ctx.fillStyle = "#a39d91";
     ctx.font = '400 20px system-ui, -apple-system, sans-serif';
@@ -2866,19 +2581,10 @@ pre#onizleme{
     const degisimEl = document.getElementById("degisim-notu");
 
     const asistanAd = durum.ASISTAN_ADI || "Asistan";
-    if (!durum.KULLANICI_ADI && !durum.ASISTAN_ADI) {
-      cekirdekAdEl.textContent = "Henüz uykuda";
-      cekirdekDurumEl.textContent = "Adını verdiğinde uyanacak.";
-    } else if (durum.ASISTAN_ADI && durum.KULLANICI_ADI) {
-      cekirdekAdEl.textContent = durum.ASISTAN_ADI;
-      cekirdekDurumEl.textContent = `Uyandı. Seni dinliyorum, ${durum.KULLANICI_ADI}.`;
-    } else if (durum.ASISTAN_ADI) {
-      cekirdekAdEl.textContent = durum.ASISTAN_ADI;
-      cekirdekDurumEl.textContent = `Uyandı. Ben ${durum.ASISTAN_ADI}.`;
-    } else {
-      cekirdekAdEl.textContent = "Asistan";
-      cekirdekDurumEl.textContent = `Merhaba ${durum.KULLANICI_ADI}, buradayım.`;
-    }
+    const dolu = hedef.katmanlar.reduce((t, k) => t + Math.min(k[0], k[1]), 0);
+    const toplam = hedef.katmanlar.reduce((t, k) => t + k[1], 0);
+    cekirdekAdEl.textContent = durum.ASISTAN_ADI || "Asistan";
+    cekirdekDurumEl.textContent = `Bellek yapılandırması: ${dolu}/${toplam} alan tanımlı`;
     degisimEl.textContent = sonDegisimNotu;
 
     // Canlı ses önizlemesi
@@ -2931,60 +2637,18 @@ pre#onizleme{
     kucukKartCiz();
   }
 
-  function degisimAciklamasiUret(el) {
-    if (!el) return "";
-    if (el.name === "KULLANICI_ADI" || el.name === "ASISTAN_ADI") {
-      return el.value.trim() ? "Çekirdek uyandı ve adını benimsedi." : "Çekirdek yeniden dinginliğe çekildi.";
-    }
-    if (el.name === "KULLANICI_BAGLAM" || el.name === "uc_sey") {
-      return "Kimlik bağlamın çekirdeğin tohumuna işlendi.";
-    }
-    if (el.name === "r_ton" || el.name === "ton_ozel") {
-      const d = etkinDurumOku();
-      const kat = tonKategorisi(d.TON);
-      if (kat === "kuru") return "Kuru ve iş odaklı: kristal hatlar, net odak.";
-      if (kat === "esprili") return "Samimi ve esprili: canlı kıvrımlar, sıcak mercan ve yeşil ışıltı.";
-      if (kat === "sakin") return "Sakin ve sabırlı: genişleyen dingin su halkaları.";
-      return "Sıcak ve direkt: amber kor, güçlü ve dengeli nabız.";
-    }
-    if (el.name === "r_uz") {
-      return "Cevap uzunluğu çekirdeğin genişliğini ve sesin akışını değiştirdi.";
-    }
-    if (el.name === "r_it") {
-      return "İtiraz biçimi çekirdeğin kenar vurgusunu ve yanıtın duruşunu yeniledi.";
-    }
-    if (el.name === "r_em") {
-      return "Emoji tercihi etraftaki ışıltı parçacıklarını ayarladı.";
-    }
-    if (el.closest && el.closest('[data-coklu="ogrenme"]')) {
-      return "Öğrenme tarzın çekirdeğin iç geometrisine işlendi.";
-    }
-    if (el.closest && (el.closest('[data-coklu="odak"]') || el.name === "odak_diger")) {
-      const adet = etkinDurumOku().odak.length;
-      return adet > 0 ? `${adet} odak alanı yörüngeye girdi.` : "Odak yörüngesi boşaldı.";
-    }
-    if (el.name === "projeler") {
-      const adet = satirlar(el.value).length;
-      return adet > 0 ? `${adet} aktif proje uydu olarak eklendi.` : "Proje yörüngesi temizlendi.";
-    }
-    if (el.name === "hedef_3_ay" || el.name === "hedef_1_yil") {
-      return "Hedeflerin çekirdeğin üstünde ufuk yayı oluşturdu.";
-    }
-    if (el.name === "tarihler") {
-      const adet = satirlar(el.value).length;
-      return adet > 0 ? `${adet} yaklaşan tarih dış halkaya işaretlendi.` : "Tarih işaretleri kaldırıldı.";
-    }
-    if (el.closest && (el.closest('[data-coklu="saatler"]') || el.name === "r_ot")) {
-      return "Çalışma ritmin ışık açısını ve nefes temposunu ayarladı.";
-    }
-    if (el.name === "r_ha") {
-      return "Oturum başı hatırlatma tercihin kaydedildi.";
-    }
-    if (el.closest && (el.closest('[data-coklu="kirmizi"]') || el.name === "sinir_eden")) {
-      const adet = etkinDurumOku().onaysiz_yapmasin.length;
-      return adet > 0 ? `${adet} koruyucu sınır halkası kuruldu.` : "Koruyucu halka gevşetildi.";
-    }
-    return "Çekirdek yeni cevabına göre güncellendi.";
+  let oncekiProfil = null;
+  function duzProfil() {
+    const v = topla(), duz = {};
+    ["degerler", "profil"].forEach(g => Object.keys(v[g]).forEach(k => { duz[`${g}.${k}`] = JSON.stringify(v[g][k]); }));
+    return duz;
+  }
+  // Son cevabın profil.json'da değiştirdiği satır.
+  function profilFarki() {
+    const yeni = duzProfil(), eski = oncekiProfil || yeni;
+    oncekiProfil = yeni;
+    const k = Object.keys(yeni).find(a => yeni[a] !== eski[a]);
+    return k ? `${k} = ${yeni[k]}` : "";
   }
 
   function goster(odakla) {
@@ -2996,13 +2660,13 @@ pre#onizleme{
     document.getElementById("klavye-ipucu").classList.toggle("gizli", son);
     document.getElementById("geri").style.visibility = simdiki === 0 ? "hidden" : "visible";
     document.getElementById("gec").classList.toggle("gizli", !istegeBagli);
-    document.getElementById("ileri").textContent = simdiki === sonAdim - 1 ? "Asistanı uyandır" : "İleri";
+    document.getElementById("ileri").textContent = simdiki === sonAdim - 1 ? "Tamamla" : "İleri";
     document.getElementById("adim-sayac").textContent = son ? "Tamamlandı" : `Adım ${simdiki + 1} / ${sonAdim}`;
     document.getElementById("cubuk").style.width = `${(simdiki / sonAdim) * 100}%`;
 
     if (son) {
       finalDalgaBaslangic = performance.now();
-      sonDegisimNotu = "Bütün cevapların tek bir özgün biçimde birleşti.";
+      sonDegisimNotu = "profil.json hazır";
     }
 
     guncelleTumGorunum();
@@ -3090,12 +2754,12 @@ pre#onizleme{
       }
     }
     kaydet();
-    guncelleTumGorunum(degisimAciklamasiUret(hedefEl));
+    guncelleTumGorunum(profilFarki());
   });
 
   form.addEventListener("change", e => {
     kaydet();
-    guncelleTumGorunum(degisimAciklamasiUret(e.target));
+    guncelleTumGorunum(profilFarki());
   });
 
   // Kart üzerine gelince canlı önizleme
