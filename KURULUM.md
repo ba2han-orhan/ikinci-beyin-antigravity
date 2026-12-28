@@ -1,10 +1,30 @@
-# KURULUM.md — İkinci Beyin Kurulum Rehberi (Antigravity + Windows 11, AI için)
+# KURULUM.md — İkinci Beyin Kurulum Rehberi (Windows 11, AI için)
 
-> Sen bu repoyu indiren yapay zekâ asistanısın: **Google Antigravity** (IDE ya da `agy` CLI).
+> Sen bu repoyu indiren yapay zekâ asistanısın: **Claude Code** ya da **Google Antigravity** (IDE ya da `agy` CLI).
+> Claude Code isen önce hemen aşağıdaki "Claude Code notları"nı oku; metindeki Antigravity adımlarının karşılığı oradadır.
 > Karşındaki kişi kendi Obsidian vault'unun üstüne, oturumlar arasında **kendiliğinden hatırlayan**
 > bir ikinci beyin kurmak istiyor. Bu dosya eksiksiz kurulum talimatıdır. Baştan sona bir kez oku,
 > sonra aşamaları sırayla uygula. Komutlar **Windows 11 PowerShell** içindir; Linux ve macOS'ta
 > aynı adımlar `python3` ile çalışır.
+
+---
+
+## Claude Code notları
+
+Kullanıcı Claude Code kullanıyorsa aşamaları aynı sırayla uygula, şu farklarla:
+
+- **Ön koşul (aşama 0):** `agy` yerine `claude --version` çalışmalı ve giriş yapılmış olmalı. Özetleyici arka planda
+  `claude -p --model haiku` çağırır. Git Bash ya da WSL şart değildir.
+- **Kurulum (aşama 4):** `kur.py` komutunun sonuna `--claude` ekle. Hook'lar `<vault>\.claude\settings.json` dosyasına
+  yazılır; oradaki diğer ayarlar korunur, ilk hâli `settings.json.kurulum-oncesi` olarak saklanır. İki araç birden
+  kullanılacaksa `--claude --antigravity`.
+- **Yönlendirici:** Claude Code `CLAUDE.md` okur; dosya tek satırla `AGENTS.md`'yi içeri alır. Vault'ta zaten bir
+  `CLAUDE.md` varsa kurulum ona dokunmaz: sonuna `@AGENTS.md` satırını eklemeyi öner, onay alırsan ekle.
+- **Doğrulama (aşama 5):** `python .beyin\scripts\beyin_doktor.py` çıktısında "Claude Code hook kaydı ... 7 olay bağlı" ve
+  "Canlı deneme" OK olmalı. Antigravity'ye özel kontrolleri atla.
+- **Kurulumdan sonra:** bu oturumu kapat, `cd "<vault>"; claude` ile yeniden aç, klasöre güven sorusunu onayla.
+- **Özet zamanı:** oturum kapanınca ya da sıkıştırmadan önce yazılır; Antigravity'deki gibi her tur sonunda değil.
+- **Vault taşınırsa:** `python .beyin\scripts\claude_kur.py`; kaldırmak için `--kaldir`.
 
 ---
 
@@ -36,7 +56,8 @@ API anahtarı gerekmez; özetleyici ve derleyici kullanıcının Antigravity abo
 5. **Her aşamayı doğrula**, sonra devam et. Sonunda ilk çalıştırma raporunu ver.
 6. **İsteğe bağlı adımda takılma.** Yedek zamanlayıcısı ya da remote kurulamazsa not al, söyle, devam et.
 7. **Sırları koru.** `.env` gibi dosyalar asla commit edilmez.
-8. **Bu kit Windows 11'de henüz gerçek bir makinede denenmedi** (Linux'ta uçtan uca denendi).
+8. **Kit otomatik testlerle gerçek Windows'ta denenir** (GitHub Actions), ama gerçek Claude ya da Antigravity hesabıyla
+   Windows'ta açılmış bir oturum henüz denenmedi.
    Bir adım beklenmedik hata verirse tahmin etme: hata metnini kullanıcıya göster, "Sorun giderme"
    tablosuna bak, çözemezsen kullanıcıdan kit'in sahibine iletmesini iste.
 
@@ -75,10 +96,10 @@ git clone https://github.com/ba2han-orhan/ikinci-beyin-antigravity $REPO
 
 ## AŞAMA 2: Soru-cevap (zorunlu kişiselleştirme)
 
-**Önce sor:** "Profil anketini (`araclar\profil-anketi.html`) doldurdun mu?" Doldurduysa
-`profil.json` yolunu al, 1–5. soruları atla (cevaplar dosyada), yalnız 6–9'u sor ve aşama 4'te
-`--profil <yol>` kullan. Doldurmadıysa anketi tarayıcıda açmasını öner (6 dakika, ayrıntılı
-kişiselleştirme); istemezse aşağıdaki soruları sor.
+**Önce sor:** "Profil anketini (`araclar\profil-anketi.html`) doldurdun mu?" Doldurmadıysa sayfayı sen aç
+(`Start-Process "$REPO\araclar\profil-anketi.html"`), kullanıcı bitirip `profil.json` indirince devam et. Doldurduysa
+`profil.json` yolunu al (genelde `$env:USERPROFILE\Downloads\profil.json`), 1–5. soruları atla (cevaplar dosyada), yalnız 6–9'u sor ve aşama 4'te
+`--profil <yol>` kullan. Sayfayı istemezse aşağıdaki soruları sor.
 
 Soruları **tek tek** ya da küçük gruplar hâlinde, gündelik dille sor. Her sorunun neden önemli
 olduğunu yarım cümleyle söyle. Cevapları not et; sonunda özetleyip onay al.

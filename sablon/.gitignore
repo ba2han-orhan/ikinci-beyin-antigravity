@@ -1,6 +1,9 @@
 # Sırlar: asla commit edilmez
 # (.agents/hooks.json bu makinenin mutlak yollarını taşır; kurulumda yeniden üretilir)
 .agents/hooks.json
+.claude/settings.json
+.claude/settings.json.kurulum-oncesi
+.claude/settings.local.json
 .env
 *.yedek
 *.yedek-*

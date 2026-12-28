@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
+import time
 import unittest
 
 KOK = Path(__file__).resolve().parents[1]
@@ -30,6 +31,13 @@ if "oturum parçasını" in istem:
 else:
     print("## Bağlam\\nşifre: Kedi" + "2026!\\n## Önemli Konuşmalar\\n- a\\n## Alınan Kararlar\\n- b\\n"
           "## Öğrenilenler\\n- c\\n## Yapılacaklar\\n- d")
+"""
+
+
+SAHTE_CLAUDE = """import sys
+sys.stdin.buffer.read()
+sys.stdout.buffer.write(("## Bağlam\\nözet ğüşıöç, şifre: Kedi" + "2026!\\n## Önemli Konuşmalar\\n- a\\n## Alınan Kararlar\\n- b\\n"
+    "## Öğrenilenler\\n- c\\n## Yapılacaklar\\n- d\\n").encode("utf-8"))
 """
 
 
@@ -152,9 +160,98 @@ class UctanUca(unittest.TestCase):
         (self.vault / ".beyin/scripts/maske.py").unlink()
         (self.vault / ".beyin-version").write_text("1.0.0\n", encoding="utf-8")
         self.assertEqual(kur(self.vault, "--guncelle").returncode, 0)
-        self.assertEqual((self.vault / ".beyin-version").read_text(encoding="utf-8").strip(), "1.1.0")
+        self.assertEqual((self.vault / ".beyin-version").read_text(encoding="utf-8").strip(), "1.2.0")
         self.assertIn("BENIM KURALIM", kural.read_text(encoding="utf-8"))
         self.assertTrue((self.vault / ".beyin/scripts/maske.py").is_file())
+
+
+class ClaudeCode(unittest.TestCase):
+    """Windows dahil her sistemde koşar; sahte `claude` komutu özet çağrısının yerine geçer."""
+
+    def setUp(self):
+        self.gecici = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
+        self.addCleanup(self.gecici.cleanup)
+        g = Path(self.gecici.name).resolve()
+        self.vault = g / "Vault Deneme ç"
+        (self.vault / ".claude").mkdir(parents=True)
+        (self.vault / ".claude/settings.json").write_text(json.dumps({"model": "opus", "hooks": {"Stop": [
+            {"hooks": [{"type": "command", "command": "benim"}]}]}}), encoding="utf-8")
+        (g / "bin").mkdir()
+        sahte = g / "bin/sahte.py"
+        sahte.write_text(SAHTE_CLAUDE, encoding="utf-8")
+        if os.name == "nt":
+            (g / "bin/claude.cmd").write_text(f'@"{sys.executable}" "{sahte}" %*\r\n', encoding="mbcs")
+        else:
+            (g / "bin/claude").write_text(f'#!/bin/sh\nexec "{sys.executable}" "{sahte}" "$@"\n', encoding="utf-8")
+            (g / "bin/claude").chmod(0o755)
+        self.ortam = {**os.environ, "PATH": f"{g / 'bin'}{os.pathsep}{os.environ['PATH']}", "BEYIN_DENEME": "1"}
+        for ad in ("BEYIN_INVOKED_BY", "CLAUDE_PROJECT_DIR", "BEYIN_MODEL_RUNNER", "PYTHONUTF8", "PYTHONIOENCODING"):
+            self.ortam.pop(ad, None)
+        (g / "d.json").write_text(json.dumps(DEGERLER), encoding="utf-8")
+        sonuc = kur(self.vault, "--degerler", str(g / "d.json"), "--claude")
+        self.assertEqual(sonuc.returncode, 0, sonuc.stdout + sonuc.stderr)
+        self.ayar = json.loads((self.vault / ".claude/settings.json").read_text(encoding="utf-8"))
+
+    def olay(self, ad, girdi, sira=0):
+        """Ayar dosyasındaki komutu Claude Code gibi, kabuk olmadan çalıştırır."""
+        k = [h for grup in self.ayar["hooks"][ad] for h in grup["hooks"] if "args" in h][sira]
+        s = subprocess.run([k["command"], *k["args"]], input=json.dumps(girdi, ensure_ascii=False).encode("utf-8"),
+                           cwd=self.vault, env=self.ortam, capture_output=True, timeout=k["timeout"] + 20)
+        self.assertEqual(s.returncode, 0, s.stderr)
+        self.assertNotIn(b"Traceback", s.stderr)
+        return json.loads(s.stdout.decode("utf-8"))["hookSpecificOutput"] if s.stdout.strip() else {}
+
+    def test_kurulum_ayari_ve_skiller(self):
+        self.assertEqual(self.ayar["model"], "opus")
+        self.assertEqual(self.ayar["hooks"]["Stop"][0]["hooks"][0]["command"], "benim")
+        self.assertTrue((self.vault / ".claude/skills/dobra/SKILL.md").is_file())
+        self.assertIn("@AGENTS.md", (self.vault / "CLAUDE.md").read_text(encoding="utf-8"))
+        self.assertFalse((self.vault / ".agents/hooks.json").exists())
+        self.assertEqual(kur(self.vault, "--guncelle").returncode, 0)
+        self.assertEqual(json.loads((self.vault / ".claude/settings.json").read_text(encoding="utf-8")), self.ayar)
+        self.assertFalse((self.vault / ".agents/hooks.json").exists())
+        subprocess.run([sys.executable, str(self.vault / ".beyin/scripts/claude_kur.py"), "--kaldir"], check=True, capture_output=True)
+        self.assertNotIn("claude_hooks", (self.vault / ".claude/settings.json").read_text(encoding="utf-8"))
+
+    def test_acilis_iki_parca_ve_sinir(self):
+        cekirdek = self.vault / "850-hafiza/calisma-cekirdegi.md"
+        cekirdek.write_text(cekirdek.read_text(encoding="utf-8").replace("## Kurallar", "## Kurallar\n" + "- ğüşı kural\n" * 900, 1), encoding="utf-8")
+        girdi = {"session_id": "s", "cwd": str(self.vault), "hook_event_name": "SessionStart"}
+        hafiza, kurallar = (self.olay("SessionStart", girdi, i)["additionalContext"] for i in (0, 1))
+        self.assertIn("[Hafıza: Son Oturum]", hafiza)
+        self.assertIn("Süreklilik senin sorumluluğun", hafiza)
+        self.assertNotIn("ğüşı kural", hafiza)
+        self.assertTrue(kurallar.startswith("[Hafıza: Kurallar]"))
+        self.assertLess(max(len(hafiza), len(kurallar)), 10_000)
+
+    def test_bekci_ve_not_yakalama(self):
+        red = self.olay("PreToolUse", {"tool_name": "Bash", "cwd": str(self.vault), "tool_input": {"command": "git reset --hard HEAD~3"}})
+        self.assertEqual(red["permissionDecision"], "deny")
+        self.assertEqual(self.olay("PreToolUse", {"tool_name": "PowerShell", "cwd": str(self.vault), "tool_input": {"command": "git status"}}), {})
+        self.assertIn("kaydedildi", self.olay("UserPromptSubmit", {
+            "session_id": "s", "cwd": str(self.vault), "hook_event_name": "UserPromptSubmit", "prompt": "çiçek fikri 000"})["additionalContext"])
+        self.assertIn("çiçek fikri", (self.vault / "000-gelen-kutusu/hizli-not-yakalama.md").read_text(encoding="utf-8"))
+
+    def test_kapanis_ozeti(self):
+        kayit = Path(self.gecici.name) / "t.jsonl"
+        kayit.write_text("\n".join(json.dumps({"type": r, "message": {"role": r, "content": f"{r} ğış {i} " + "x " * 60}}, ensure_ascii=False)
+                                   for i in range(6) for r in ("user", "assistant")), encoding="utf-8")
+        self.olay("SessionEnd", {"session_id": "s1", "transcript_path": str(kayit), "cwd": str(self.vault),
+                                 "hook_event_name": "SessionEnd", "reason": "other"})
+        gunluk = self.vault / "800-gunluk-oturum-kayitlari"
+        for _ in range(120):
+            metin = "".join(p.read_text(encoding="utf-8") for p in gunluk.glob("*.md"))
+            if "beyin-flush" in metin:
+                break
+            time.sleep(0.25)
+        self.assertIn("özet ğüşıöç", metin)
+        self.assertNotIn("Kedi2026", metin)
+
+    def test_doktor(self):
+        s = subprocess.run([sys.executable, str(self.vault / ".beyin/scripts/beyin_doktor.py")], cwd=self.vault, env=self.ortam,
+                           capture_output=True, text=True, encoding="utf-8")
+        self.assertIn("7 olay bağlı", s.stdout, s.stderr)
+        self.assertIn("karakter bağlam üretti", s.stdout)
 
 
 class WindowsSiniri(unittest.TestCase):
