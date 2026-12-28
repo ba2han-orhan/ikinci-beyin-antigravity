@@ -170,8 +170,9 @@ python "$REPO\araclar\kur.py" --hedef $HEDEF --degerler "$env:TEMP\beyin-degerle
 
 Anket varsa `--profil profil.json` ekle; `--degerler` dosyasına yalnız `VAULT_ADI` ve
 `MEVCUT_NOTLAR_SATIRI` yazman yeter (elle verilen değer anketi ezer). Kurulum ayrıca
-`850-hafiza\kullanici-profili.md` yazar; asistan ilk oturumda bu notu projelere, hedeflere ve
-kurallara dağıtır.
+`850-hafiza\kullanici-profili.md` yazar; asistan ilk oturumda projeleri, hedefi ve tarihleri buradan
+ilgili notlara dağıtır. Davranış tercihleri ise `calisma-cekirdegi.md` içine kural olarak girer (açılışta yüklenir),
+kaydedilmeyecek konular `.beyin/config/kaydetme.txt` dosyasına yazılır. Raporda `ELLE` satırı çıkarsa o kuralları sen ekle.
 
 Onay gelince uygula:
 

@@ -18,6 +18,7 @@
   Açık soruyu oturum başında hatırlat; kapatılan konuyu tekrar gündeme getirme. Yaklaşan tarihleri hatırlat.
 - Kullanıcının mevcut Obsidian notlarına izinsiz dokunma; okumak serbest, taşımak/yeniden adlandırmak onayla.
 - Makine bilgi tabanını (`550-derlenmis-bilgi-tabani/`) elle düzenleme.
+{{TERCIH_KURALLARI}}
 
 ## Nasıl büyür
 

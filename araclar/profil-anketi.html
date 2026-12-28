@@ -79,12 +79,19 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--murekkep);
 .secenek-kart:active{transform:translateY(0)}
 .secenek-kart:has(input:focus-visible){outline:3px solid var(--murekkep);outline-offset:3px}
 .kart-ust{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.ton-iz{display:none}
 .kart-ad{font-weight:600;line-height:1.35}
 .kart-tus{font-size:.82rem;line-height:1.65;color:var(--ipucu);font-variant-numeric:tabular-nums}
 .secenek-kart:has(input:checked) .kart-tus{color:var(--murekkep);font-weight:700}
 .kart-not{font-size:.89rem;line-height:1.42;color:var(--soluk)}
-.ek-giris{margin-top:4px}
+.yetki-tablo{display:grid;gap:10px}
+.yetki{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.yetki-ad{font-weight:600}
+.yetki label{position:relative;cursor:pointer}
+.yetki input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.yetki label span{display:block;text-align:center;font-size:.95rem;padding:10px 6px;border-radius:8px;background:var(--yuzey);color:var(--soluk);box-shadow:0 0 0 1px var(--cizgi);transition:transform 260ms var(--yay),box-shadow 260ms var(--yay),background-color 160ms}
+.yetki label:hover span{background:#fff;box-shadow:0 0 0 1px var(--cizgi-guclu)}
+.yetki input:checked + span{background:#fff;color:var(--murekkep);font-weight:650;transform:translateY(-4px);box-shadow:0 0 0 1px var(--murekkep),0 5px 0 0 var(--govde),0 13px 14px -7px rgba(24,34,46,.4)}
+.yetki input:focus-visible + span{outline:3px solid var(--murekkep);outline-offset:3px}
 
 /* Düğmeler */
 button{font-family:inherit}
@@ -133,6 +140,8 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
   .adim-baslik{font-size:2rem}
   .adim-aciklama{margin-bottom:24px}
   .kart-izgara,.kart-izgara.uc-sutun{grid-template-columns:minmax(0,1fr)}
+  .yetki{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .yetki-ad{grid-column:1 / -1;margin-top:6px}
   .kart-tus,.klavye-ipucu{display:none}
   .nav-kabuk{padding:14px 10px 16px}
   .nav-sag{gap:2px}
@@ -161,7 +170,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
 
 <main class="form-paneli">
     <div class="ust-cubuk">
-      <span class="adim-sayac" id="adim-sayac">Adım 1 / 13</span>
+      <span class="adim-sayac" id="adim-sayac">Adım 1 / 9</span>
       <div class="ilerleme" id="ilerleme" aria-hidden="true"></div>
       <button type="button" class="metin-dugme" id="bastan-ust">Baştan başla</button>
     </div>
@@ -171,7 +180,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       <!-- Adım 0: İsimler -->
       <section class="adim" data-adim="1">
         <h1 class="adim-baslik" tabindex="-1">Asistanını yapılandır</h1>
-        <p class="adim-aciklama">13 kısa adım. Sayfa yerelde çalışır ve ağ isteği yapmaz; ilk iki adımdan sonra kalanları geçebilirsin.</p>
+        <p class="adim-aciklama">9 kısa adım. Cevapların asistanın kurallarına dönüşür. Sayfa ağ isteği yapmaz; ilk iki adımdan sonra kalanları geçebilirsin.</p>
 
         <div class="soru-grubu">
           <label class="soru-etiket" for="ad">Sana nasıl hitap etsin?</label>
@@ -187,412 +196,342 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
         </div>
       </section>
 
-      <!-- Adım 1: Bağlam ve üç şey -->
       <section class="adim" data-adim="2">
-        <h2 class="adim-baslik" tabindex="-1">Seni ve çalıştığın alanı tanımla</h2>
-        <p class="adim-aciklama">Bu bilgi her oturumun bağlamına eklenir; kendini yeniden anlatman gerekmez.</p>
+        <h2 class="adim-baslik" tabindex="-1">Asistan seni nereden tanısın?</h2>
+        <p class="adim-aciklama">İlk cümle her oturumun bağlamına girer. Alttaki ikisi neyi açıklayıp neyi atlayacağını belirler.</p>
 
         <div class="soru-grubu">
-          <label class="soru-etiket" for="baglam">Kendini bir iki cümleyle anlat</label>
-          <span class="soru-ipucu">Ne iş yapıyorsun, ne okuyorsun, günün nelerle geçiyor?</span>
-          <textarea id="baglam" name="KULLANICI_BAGLAM" required aria-describedby="hata-baglam" placeholder="Örneğin: Backend geliştiriciyim. Go ve PostgreSQL kullanıyorum, ödeme servislerinden sorumluyum."></textarea>
+          <label class="soru-etiket" for="baglam">Ne yapıyorsun, neyle yapıyorsun?</label>
+          <textarea id="baglam" name="KULLANICI_BAGLAM" required aria-describedby="hata-baglam" placeholder="Örneğin: Backend geliştiriciyim. Go ve PostgreSQL ile ödeme servisleri yazıyorum."></textarea>
           <div class="hata-metni" id="hata-baglam" role="alert">Asistanın seni tanıyabilmesi için bu alan gerekli.</div>
         </div>
 
         <div class="soru-grubu">
-          <label class="soru-etiket" for="uc-sey">Seni en iyi anlatan üç şey neler?</label>
-          <span class="soru-ipucu">Kelime de olabilir, kısa cümle de olabilir. İsteğe bağlı.</span>
-          <input type="text" id="uc-sey" name="uc_sey" placeholder="Örneğin: test odaklı, sade kod, uzun odak blokları">
+          <label class="soru-etiket" for="bildigi">Neyi sana anlatmasına gerek yok?</label>
+          <span class="soru-ipucu">Bu konularda temeli atlar, doğrudan ayrıntıya girer.</span>
+          <input type="text" id="bildigi" name="bildigi" placeholder="Örneğin: Go, SQL, Docker">
+        </div>
+
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="ogreniyor">Neyi baştan anlatsın?</label>
+          <span class="soru-ipucu">Bu konularda önce kavramı kısaca açıklar.</span>
+          <input type="text" id="ogreniyor" name="ogreniyor" placeholder="Örneğin: Kubernetes, frontend">
         </div>
       </section>
 
-      <!-- Adım 2: Genel ton -->
       <section class="adim" data-adim="3">
-        <h2 class="adim-baslik" tabindex="-1">Nasıl bir tonda konuşsun?</h2>
-        <p class="adim-aciklama">Bir seçeneğin üzerine geldiğinde örnek yanıt o tona göre değişir.</p>
+        <h2 class="adim-baslik" tabindex="-1">Şu an elinde ne var?</h2>
+        <p class="adim-aciklama">Projelerin ilk oturumda ayrı durum notlarına dönüşür.</p>
 
-        <fieldset class="secim-grubu" data-tek="TON">
-          <legend>Genel ton</legend>
-          <span class="soru-ipucu">Seçmezsen sıcak ve direkt başlar.</span>
-          <div class="kart-izgara">
-            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="sıcak ve direkt">
-              <input type="radio" name="r_ton" value="sıcak ve direkt">
-              <span class="kart-ust">
-                <span class="kart-baslik-grubu"><span class="ton-iz sicak" aria-hidden="true"></span><span class="kart-ad">Sıcak ve direkt</span></span>
-                <span class="kart-tus" aria-hidden="true">1</span>
-              </span>
-              <span class="kart-not">Açık ve doğrudan; gerekçesini kısaca söyler.</span>
-            </label>
-
-            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="kuru ve iş odaklı">
-              <input type="radio" name="r_ton" value="kuru ve iş odaklı">
-              <span class="kart-ust">
-                <span class="kart-baslik-grubu"><span class="ton-iz kuru" aria-hidden="true"></span><span class="kart-ad">Kuru ve iş odaklı</span></span>
-                <span class="kart-tus" aria-hidden="true">2</span>
-              </span>
-              <span class="kart-not">Sade, ölçülü ve doğrudan sonuca giden net cümleler.</span>
-            </label>
-
-            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="samimi ve esprili">
-              <input type="radio" name="r_ton" value="samimi ve esprili">
-              <span class="kart-ust">
-                <span class="kart-baslik-grubu"><span class="ton-iz esprili" aria-hidden="true"></span><span class="kart-ad">Samimi ve esprili</span></span>
-                <span class="kart-tus" aria-hidden="true">3</span>
-              </span>
-              <span class="kart-not">Rahat bir dil; yerinde, ölçülü mizah.</span>
-            </label>
-
-            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="sakin ve sabırlı">
-              <input type="radio" name="r_ton" value="sakin ve sabırlı">
-              <span class="kart-ust">
-                <span class="kart-baslik-grubu"><span class="ton-iz sakin" aria-hidden="true"></span><span class="kart-ad">Sakin ve sabırlı</span></span>
-                <span class="kart-tus" aria-hidden="true">4</span>
-              </span>
-              <span class="kart-not">Adım adım ilerler, karar için alan bırakır.</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="soru-grubu ek-giris">
-          <label class="soru-etiket" for="ton-ozel">Ya da kendi tarifin</label>
-          <input type="text" id="ton-ozel" name="ton_ozel" placeholder="Örneğin: teknik, kısa, varsayımlarını belirten">
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="projeler">Aktif projelerin</label>
+          <span class="soru-ipucu">Her satıra bir proje: "ad — tek cümle".</span>
+          <textarea id="projeler" name="projeler" placeholder="Ödeme servisi — v2 geçişi, ocakta canlıya alınacak"></textarea>
         </div>
-      </section>
-
-      <!-- Adım 3: Cevap uzunluğu ve itiraz -->
-      <section class="adim" data-adim="4">
-        <h2 class="adim-baslik" tabindex="-1">Yanıt uzunluğu ve itiraz biçimi</h2>
-        <p class="adim-aciklama">Yanıtların ayrıntı düzeyini ve kararına katılmadığında ne yapacağını belirler.</p>
-
-        <fieldset class="secim-grubu" data-tek="uzunluk">
-          <legend>Cevap uzunluğu</legend>
-          <div class="kart-izgara uc-sutun">
-            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="kısa ve öz">
-              <input type="radio" name="r_uz" value="kısa ve öz">
-              <span class="kart-ust"><span class="kart-ad">Kısa ve öz</span><span class="kart-tus" aria-hidden="true">1</span></span>
-              <span class="kart-not">Tek bakışta okunacak kadar sıkı.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="duruma göre">
-              <input type="radio" name="r_uz" value="duruma göre">
-              <span class="kart-ust"><span class="kart-ad">Duruma göre</span><span class="kart-tus" aria-hidden="true">2</span></span>
-              <span class="kart-not">Kısa soruya kısa, derin konuya uzun.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="ayrıntılı">
-              <input type="radio" name="r_uz" value="ayrıntılı">
-              <span class="kart-ust"><span class="kart-ad">Ayrıntılı</span><span class="kart-tus" aria-hidden="true">3</span></span>
-              <span class="kart-not">Gerekçeleri ve adımları açıkça döker.</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="secim-grubu" data-tek="itiraz">
-          <legend>Fikrine katılmadığında ne yapsın?</legend>
-          <div class="kart-izgara tek-sutun">
-            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="açıkça itiraz etsin, gerekçesini söylesin">
-              <input type="radio" name="r_it" value="açıkça itiraz etsin, gerekçesini söylesin">
-              <span class="kart-ust"><span class="kart-ad">Açıkça itiraz etsin</span><span class="kart-tus" aria-hidden="true">4</span></span>
-              <span class="kart-not">Yanlış gördüğü yeri çekinmeden söyler, gerekçesini verir.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="nazikçe alternatif önersin">
-              <input type="radio" name="r_it" value="nazikçe alternatif önersin">
-              <span class="kart-ust"><span class="kart-ad">Nazikçe alternatif önersin</span><span class="kart-tus" aria-hidden="true">5</span></span>
-              <span class="kart-not">Fikrini kesmeden başka bir yol daha gösterir.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="yalnız ciddi risk varsa uyarsın">
-              <input type="radio" name="r_it" value="yalnız ciddi risk varsa uyarsın">
-              <span class="kart-ust"><span class="kart-ad">Yalnız ciddi riskte uyarsın</span><span class="kart-tus" aria-hidden="true">6</span></span>
-              <span class="kart-not">Küçük farklarda akışı bölmez, büyük tehlikede uyarır.</span>
-            </label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- Adım 4: Emoji ve öğrenme -->
-      <section class="adim" data-adim="5">
-        <h2 class="adim-baslik" tabindex="-1">Anlatım biçimi</h2>
-        <p class="adim-aciklama">Yeni bir kavramı nasıl açıklayacağını ve emoji kullanıp kullanmayacağını seç.</p>
-
-        <fieldset class="secim-grubu" data-tek="emoji">
-          <legend>Emoji kullanımı</legend>
-          <div class="kart-izgara uc-sutun">
-            <label class="secenek-kart" data-onizle-alan="emoji" data-onizle-deger="hiç kullanmasın">
-              <input type="radio" name="r_em" value="hiç kullanmasın">
-              <span class="kart-ust"><span class="kart-ad">Hiç</span><span class="kart-tus" aria-hidden="true">1</span></span>
-              <span class="kart-not">Yalnız duru metin.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="emoji" data-onizle-deger="ara sıra kullanabilir">
-              <input type="radio" name="r_em" value="ara sıra kullanabilir">
-              <span class="kart-ust"><span class="kart-ad">Ara sıra</span><span class="kart-tus" aria-hidden="true">2</span></span>
-              <span class="kart-not">Yerinde, tek tük vurgu.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-alan="emoji" data-onizle-deger="rahatça kullanabilir">
-              <input type="radio" name="r_em" value="rahatça kullanabilir">
-              <span class="kart-ust"><span class="kart-ad">Rahatça</span><span class="kart-tus" aria-hidden="true">3</span></span>
-              <span class="kart-not">İfadeyi canlı tutar.</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset class="secim-grubu" data-coklu="ogrenme">
-          <legend>Yeni bir şeyi nasıl daha iyi anlarsın?</legend>
-          <span class="soru-ipucu">Birden fazla seçebilirsin.</span>
-          <div class="kart-izgara">
-            <label class="secenek-kart" data-onizle-coklu="ogrenme" data-onizle-deger="benzetmeyle">
-              <input type="checkbox" value="benzetmeyle">
-              <span class="kart-ust"><span class="kart-ad">Benzetmeyle</span><span class="kart-tus" aria-hidden="true">4</span></span>
-              <span class="kart-not">Bildiğin şeylerle bağ kurarak.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="ogrenme" data-onizle-deger="somut örnekle">
-              <input type="checkbox" value="somut örnekle">
-              <span class="kart-ust"><span class="kart-ad">Somut örnekle</span><span class="kart-tus" aria-hidden="true">5</span></span>
-              <span class="kart-not">Gerçek bir vaka üzerinden.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="ogrenme" data-onizle-deger="adım adım">
-              <input type="checkbox" value="adım adım">
-              <span class="kart-ust"><span class="kart-ad">Adım adım</span><span class="kart-tus" aria-hidden="true">6</span></span>
-              <span class="kart-not">Sırayla, hiçbir basamağı atlamadan.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="ogrenme" data-onizle-deger="önce büyük resim">
-              <input type="checkbox" value="önce büyük resim">
-              <span class="kart-ust"><span class="kart-ad">Önce büyük resim</span><span class="kart-tus" aria-hidden="true">7</span></span>
-              <span class="kart-not">Önce çerçeve, sonra ayrıntılar.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="ogrenme" data-onizle-deger="görsel / şemayla">
-              <input type="checkbox" value="görsel / şemayla">
-              <span class="kart-ust"><span class="kart-ad">Görsel / şemayla</span><span class="kart-tus" aria-hidden="true">8</span></span>
-              <span class="kart-not">Akış ve ilişkileri çizerek.</span>
-            </label>
-          </div>
-        </fieldset>
-      </section>
-
-      <!-- Adım 5: Odak alanları -->
-      <section class="adim" data-adim="6">
-        <h2 class="adim-baslik" tabindex="-1">Odak alanların neler?</h2>
-        <p class="adim-aciklama">Asistan bağlam seçerken bu alanlara öncelik verir.</p>
 
         <fieldset class="secim-grubu" data-coklu="odak">
-          <legend>Odak alanların</legend>
-          <span class="soru-ipucu">Birden fazla seçebilirsin. Listede olmayanları aşağıya yaz.</span>
+          <legend>Asistanı en çok ne için kullanacaksın?</legend>
+          <span class="soru-ipucu">Birden fazla seçebilirsin.</span>
           <div class="kart-izgara">
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Okul / sınavlar">
-              <input type="checkbox" value="Okul / sınavlar">
-              <span class="kart-ust"><span class="kart-ad">Okul / sınavlar</span><span class="kart-tus" aria-hidden="true">1</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Kod yazma">
+              <input type="checkbox" value="Kod yazma">
+              <span class="kart-ust"><span class="kart-ad">Kod yazma</span><span class="kart-tus" aria-hidden="true">1</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="İş / kariyer">
-              <input type="checkbox" value="İş / kariyer">
-              <span class="kart-ust"><span class="kart-ad">İş / kariyer</span><span class="kart-tus" aria-hidden="true">2</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Hata ayıklama">
+              <input type="checkbox" value="Hata ayıklama">
+              <span class="kart-ust"><span class="kart-ad">Hata ayıklama</span><span class="kart-tus" aria-hidden="true">2</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Yazılım">
-              <input type="checkbox" value="Yazılım">
-              <span class="kart-ust"><span class="kart-ad">Yazılım</span><span class="kart-tus" aria-hidden="true">3</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Kod inceleme">
+              <input type="checkbox" value="Kod inceleme">
+              <span class="kart-ust"><span class="kart-ad">Kod inceleme</span><span class="kart-tus" aria-hidden="true">3</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Tasarım">
-              <input type="checkbox" value="Tasarım">
-              <span class="kart-ust"><span class="kart-ad">Tasarım</span><span class="kart-tus" aria-hidden="true">4</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Mimari kararlar">
+              <input type="checkbox" value="Mimari kararlar">
+              <span class="kart-ust"><span class="kart-ad">Mimari kararlar</span><span class="kart-tus" aria-hidden="true">4</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Yazı / içerik">
-              <input type="checkbox" value="Yazı / içerik">
-              <span class="kart-ust"><span class="kart-ad">Yazı / içerik</span><span class="kart-tus" aria-hidden="true">5</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Yeni konu öğrenme">
+              <input type="checkbox" value="Yeni konu öğrenme">
+              <span class="kart-ust"><span class="kart-ad">Yeni konu öğrenme</span><span class="kart-tus" aria-hidden="true">5</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Dil öğrenme">
-              <input type="checkbox" value="Dil öğrenme">
-              <span class="kart-ust"><span class="kart-ad">Dil öğrenme</span><span class="kart-tus" aria-hidden="true">6</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Belge ve yazı">
+              <input type="checkbox" value="Belge ve yazı">
+              <span class="kart-ust"><span class="kart-ad">Belge ve yazı</span><span class="kart-tus" aria-hidden="true">6</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Kişisel gelişim">
-              <input type="checkbox" value="Kişisel gelişim">
-              <span class="kart-ust"><span class="kart-ad">Kişisel gelişim</span><span class="kart-tus" aria-hidden="true">7</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Planlama">
+              <input type="checkbox" value="Planlama">
+              <span class="kart-ust"><span class="kart-ad">Planlama</span><span class="kart-tus" aria-hidden="true">7</span></span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Sağlık / spor">
-              <input type="checkbox" value="Sağlık / spor">
-              <span class="kart-ust"><span class="kart-ad">Sağlık / spor</span><span class="kart-tus" aria-hidden="true">8</span></span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Para / girişim">
-              <input type="checkbox" value="Para / girişim">
-              <span class="kart-ust"><span class="kart-ad">Para / girişim</span><span class="kart-tus" aria-hidden="true">9</span></span>
+            <label class="secenek-kart" data-onizle-coklu="odak" data-onizle-deger="Kişisel işler">
+              <input type="checkbox" value="Kişisel işler">
+              <span class="kart-ust"><span class="kart-ad">Kişisel işler</span><span class="kart-tus" aria-hidden="true">8</span></span>
             </label>
           </div>
         </fieldset>
 
-        <div class="soru-grubu ek-giris">
-          <label class="soru-etiket" for="odak-diger">Başka alanlar</label>
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="odak-diger">Başka bir şey</label>
           <input type="text" id="odak-diger" name="odak_diger" placeholder="Virgülle ayırarak yazabilirsin">
         </div>
       </section>
 
-      <!-- Adım 6: Aktif projeler -->
-      <section class="adim" data-adim="7">
-        <h2 class="adim-baslik" tabindex="-1">Aktif projelerin neler?</h2>
-        <p class="adim-aciklama">Her proje için ayrı bir durum notu tutulur: kararlar, açık işler, son durum.</p>
+      <section class="adim" data-adim="4">
+        <h2 class="adim-baslik" tabindex="-1">Hangisini duymak istersin?</h2>
+        <p class="adim-aciklama">Asistan ödeme kodunda bir hata buldu: aynı anda gelen iki istek bakiyeyi iki kez düşürüyor.</p>
 
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="projeler">Aktif projelerin</label>
-          <span class="soru-ipucu">Her satıra bir proje yaz: "ad — tek cümle". İsteğe bağlı.</span>
-          <textarea id="projeler" name="projeler" rows="5" placeholder="Ödeme servisi — v2 geçişi, ocakta canlıya alınacak"></textarea>
-        </div>
-      </section>
-
-      <!-- Adım 7: Hedefler -->
-      <section class="adim" data-adim="8">
-        <h2 class="adim-baslik" tabindex="-1">Hedeflerin neler?</h2>
-        <p class="adim-aciklama">Asistan öncelik önerirken bu hedefleri dikkate alır.</p>
-
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="h3">Önümüzdeki üç ayda neyi başarmak istiyorsun?</label>
-          <textarea id="h3" name="hedef_3_ay" placeholder="Örneğin: test kapsamını artırmak, v2 sürümünü çıkarmak"></textarea>
-        </div>
-
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="h12">Bir yıl sonra nerede olmak istersin?</label>
-          <textarea id="h12" name="hedef_1_yil" placeholder="Örneğin: sistem tasarımı sorumluluğu almak"></textarea>
-        </div>
-      </section>
-
-      <!-- Adım 8: Yaklaşan tarihler -->
-      <section class="adim" data-adim="9">
-        <h2 class="adim-baslik" tabindex="-1">Yaklaşan tarihler</h2>
-        <p class="adim-aciklama">Tarihler yaklaştığında asistan oturum başında seni uyarır.</p>
-
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="tarihler">Yaklaşan önemli tarihler</label>
-          <span class="soru-ipucu">Her satıra bir tane yaz: "GG.AA.YYYY — ne".</span>
-          <textarea id="tarihler" name="tarihler" rows="5" placeholder="15.01.2027 — v2 sürüm tarihi"></textarea>
-        </div>
-      </section>
-
-      <!-- Adım 9: Saatler ve oturum düzeni -->
-      <section class="adim" data-adim="10">
-        <h2 class="adim-baslik" tabindex="-1">Çalışma düzenin nasıl?</h2>
-        <p class="adim-aciklama">Asistan iş önerilerini ve oturum planını buna göre ayarlar.</p>
-
-        <fieldset class="secim-grubu" data-coklu="saatler">
-          <legend>En verimli olduğun saatler</legend>
-          <span class="soru-ipucu">Birden fazla seçebilirsin.</span>
-          <div class="kart-izgara">
-            <label class="secenek-kart" data-onizle-coklu="saatler" data-onizle-deger="sabah">
-              <input type="checkbox" value="sabah">
-              <span class="kart-ust"><span class="kart-ad">Sabah</span><span class="kart-tus" aria-hidden="true">1</span></span>
-              <span class="kart-not">06.00 ile 12.00 arası.</span>
+        <fieldset class="secim-grubu" data-tek="TON">
+          <legend>Bunu sana nasıl söylesin?</legend>
+          <span class="soru-ipucu">Seçmezsen ilki geçerli olur.</span>
+          <div class="kart-izgara tek-sutun">
+            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="sıcak ve direkt">
+              <input type="radio" name="r_ton" value="sıcak ve direkt">
+              <span class="kart-ust"><span class="kart-ad">Sıcak ve direkt</span><span class="kart-tus" aria-hidden="true">1</span></span>
+              <span class="kart-not">“Burada bir sorun var: iki istek aynı anda gelirse bakiye iki kez düşüyor. Bir satır kilidi çözer, ekleyelim.”</span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="saatler" data-onizle-deger="öğleden sonra">
-              <input type="checkbox" value="öğleden sonra">
-              <span class="kart-ust"><span class="kart-ad">Öğleden sonra</span><span class="kart-tus" aria-hidden="true">2</span></span>
-              <span class="kart-not">12.00 ile 18.00 arası.</span>
+            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="kuru ve iş odaklı">
+              <input type="radio" name="r_ton" value="kuru ve iş odaklı">
+              <span class="kart-ust"><span class="kart-ad">Kuru ve iş odaklı</span><span class="kart-tus" aria-hidden="true">2</span></span>
+              <span class="kart-not">“Satır 42: yarış durumu. Eşzamanlı iki istek bakiyeyi iki kez düşürür. Çözüm: satır kilidi.”</span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="saatler" data-onizle-deger="akşam">
-              <input type="checkbox" value="akşam">
-              <span class="kart-ust"><span class="kart-ad">Akşam</span><span class="kart-tus" aria-hidden="true">3</span></span>
-              <span class="kart-not">18.00 ile 24.00 arası.</span>
+            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="samimi ve esprili">
+              <input type="radio" name="r_ton" value="samimi ve esprili">
+              <span class="kart-ust"><span class="kart-ad">Samimi ve esprili</span><span class="kart-tus" aria-hidden="true">3</span></span>
+              <span class="kart-not">“Satır 42 aynı parayı iki kez harcamayı başarmış, muhasebe buna sevinmez. Satır kilidi ekleyelim.”</span>
             </label>
-            <label class="secenek-kart" data-onizle-coklu="saatler" data-onizle-deger="gece">
-              <input type="checkbox" value="gece">
-              <span class="kart-ust"><span class="kart-ad">Gece</span><span class="kart-tus" aria-hidden="true">4</span></span>
-              <span class="kart-not">00.00 ile 06.00 arası.</span>
+            <label class="secenek-kart" data-onizle-alan="TON" data-onizle-deger="sakin ve sabırlı">
+              <input type="radio" name="r_ton" value="sakin ve sabırlı">
+              <span class="kart-ust"><span class="kart-ad">Sakin ve sabırlı</span><span class="kart-tus" aria-hidden="true">4</span></span>
+              <span class="kart-not">“Önce ne olduğuna bakalım: iki istek aynı anda gelince bakiye iki kez düşüyor. Sonra satır kilidini birlikte ekleriz.”</span>
             </label>
           </div>
         </fieldset>
 
-        <fieldset class="secim-grubu" data-tek="oturum">
-          <legend>Oturumların genelde nasıl geçer?</legend>
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="ton-ozel">Hiçbiri değilse kendin tarif et</label>
+          <input type="text" id="ton-ozel" name="ton_ozel" placeholder="Örneğin: teknik, kısa, varsayımlarını belirten">
+        </div>
+      </section>
+
+      <section class="adim" data-adim="5">
+        <h2 class="adim-baslik" tabindex="-1">Yanlış düşündüğünde ne yapsın?</h2>
+        <p class="adim-aciklama">Cuma günü canlıya çıkmak istiyorsun, asistan bunu riskli buluyor. Seçimlerin örnek yanıtı değiştirir.</p>
+
+        <fieldset class="secim-grubu" data-tek="itiraz">
+          <legend>Sana nasıl karşı çıksın?</legend>
+          <div class="kart-izgara tek-sutun">
+            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="açıkça itiraz etsin, gerekçesini söylesin">
+              <input type="radio" name="r_it" value="açıkça itiraz etsin, gerekçesini söylesin">
+              <span class="kart-ust"><span class="kart-ad">“Hayır” desin</span><span class="kart-tus" aria-hidden="true">1</span></span>
+              <span class="kart-not">Gerekçesini söyler, kararı sana bırakır.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="nazikçe alternatif önersin">
+              <input type="radio" name="r_it" value="nazikçe alternatif önersin">
+              <span class="kart-ust"><span class="kart-ad">Başka yol göstersin</span><span class="kart-tus" aria-hidden="true">2</span></span>
+              <span class="kart-not">İsteğini geri çevirmez, yanına daha güvenli bir seçenek koyar.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="itiraz" data-onizle-deger="yalnız ciddi risk varsa uyarsın">
+              <input type="radio" name="r_it" value="yalnız ciddi risk varsa uyarsın">
+              <span class="kart-ust"><span class="kart-ad">Yalnız ciddi riskte uyarsın</span><span class="kart-tus" aria-hidden="true">3</span></span>
+              <span class="kart-not">Küçük fikir ayrılıklarını geçer, veri kaybı gibi durumda durur.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="secim-grubu" data-tek="uzunluk">
+          <legend>Ne kadar uzun yazsın?</legend>
           <div class="kart-izgara uc-sutun">
-            <label class="secenek-kart" data-onizle-alan="oturum" data-onizle-deger="kısa ve sık">
-              <input type="radio" name="r_ot" value="kısa ve sık">
-              <span class="kart-ust"><span class="kart-ad">Kısa ve sık</span><span class="kart-tus" aria-hidden="true">5</span></span>
-              <span class="kart-not">Hızlı giriş çıkışlar.</span>
+            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="kısa ve öz">
+              <input type="radio" name="r_uz" value="kısa ve öz">
+              <span class="kart-ust"><span class="kart-ad">Sonuç yeter</span><span class="kart-tus" aria-hidden="true">4</span></span>
+              <span class="kart-not">Gerekçeyi sorarsam anlatır.</span>
             </label>
-            <label class="secenek-kart" data-onizle-alan="oturum" data-onizle-deger="uzun ve odaklı">
-              <input type="radio" name="r_ot" value="uzun ve odaklı">
-              <span class="kart-ust"><span class="kart-ad">Uzun ve odaklı</span><span class="kart-tus" aria-hidden="true">6</span></span>
-              <span class="kart-not">Derin, kesintisiz çalışma.</span>
+            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="duruma göre">
+              <input type="radio" name="r_uz" value="duruma göre">
+              <span class="kart-ust"><span class="kart-ad">Soruya göre</span><span class="kart-tus" aria-hidden="true">5</span></span>
+              <span class="kart-not">Kısa soruya kısa, zor konuya uzun.</span>
             </label>
-            <label class="secenek-kart" data-onizle-alan="oturum" data-onizle-deger="düzensiz">
-              <input type="radio" name="r_ot" value="düzensiz">
-              <span class="kart-ust"><span class="kart-ad">Düzensiz</span><span class="kart-tus" aria-hidden="true">7</span></span>
-              <span class="kart-not">Günden güne değişir.</span>
+            <label class="secenek-kart" data-onizle-alan="uzunluk" data-onizle-deger="ayrıntılı">
+              <input type="radio" name="r_uz" value="ayrıntılı">
+              <span class="kart-ust"><span class="kart-ad">Hepsini yaz</span><span class="kart-tus" aria-hidden="true">6</span></span>
+              <span class="kart-not">Gerekçe, seçenekler, adımlar.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="sinir">Asistanlarda seni en çok ne sinir ediyor?</label>
+          <span class="soru-ipucu">Kural olarak yazılır.</span>
+          <input type="text" id="sinir" name="sinir_eden" placeholder="Örneğin: varsayımı kesin bilgi gibi yazması">
+        </div>
+      </section>
+
+      <section class="adim" data-adim="6">
+        <h2 class="adim-baslik" tabindex="-1">İş belirsizse ne yapsın?</h2>
+        <p class="adim-aciklama">“Ödeme ekranını düzelt” dedin ama hangi hatayı kastettiğin belli değil.</p>
+
+        <fieldset class="secim-grubu" data-tek="belirsizlik">
+          <legend>İlk hamlesi ne olsun?</legend>
+          <div class="kart-izgara tek-sutun">
+            <label class="secenek-kart" data-onizle-alan="belirsizlik" data-onizle-deger="önce sorsun">
+              <input type="radio" name="r_be" value="önce sorsun">
+              <span class="kart-ust"><span class="kart-ad">Sorsun</span><span class="kart-tus" aria-hidden="true">1</span></span>
+              <span class="kart-not">Cevabını almadan koda dokunmaz.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="belirsizlik" data-onizle-deger="küçükse varsayıp yazsın, büyükse sorsun">
+              <input type="radio" name="r_be" value="küçükse varsayıp yazsın, büyükse sorsun">
+              <span class="kart-ust"><span class="kart-ad">Küçükse karar versin</span><span class="kart-tus" aria-hidden="true">2</span></span>
+              <span class="kart-not">Geri alması kolaysa varsayımını yazıp ilerler, değilse sorar.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="belirsizlik" data-onizle-deger="varsayımını yazıp devam etsin">
+              <input type="radio" name="r_be" value="varsayımını yazıp devam etsin">
+              <span class="kart-ust"><span class="kart-ad">Devam etsin</span><span class="kart-tus" aria-hidden="true">3</span></span>
+              <span class="kart-not">En olası yorumu seçer, neyi varsaydığını sonda söyler.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="secim-grubu" data-tek="bitti">
+          <legend>Sana ne zaman “bitti” desin?</legend>
+          <div class="kart-izgara uc-sutun">
+            <label class="secenek-kart" data-onizle-alan="bitti" data-onizle-deger="kod yazılınca">
+              <input type="radio" name="r_bi" value="kod yazılınca">
+              <span class="kart-ust"><span class="kart-ad">Kod yazılınca</span><span class="kart-tus" aria-hidden="true">4</span></span>
+              <span class="kart-not">Hızlı, denemesi sende.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="bitti" data-onizle-deger="testler geçince">
+              <input type="radio" name="r_bi" value="testler geçince">
+              <span class="kart-ust"><span class="kart-ad">Testler geçince</span><span class="kart-tus" aria-hidden="true">5</span></span>
+              <span class="kart-not">Testi çalıştırıp sonucu gösterir.</span>
+            </label>
+            <label class="secenek-kart" data-onizle-alan="bitti" data-onizle-deger="testler geçip değişiklik çalışırken denenince">
+              <input type="radio" name="r_bi" value="testler geçip değişiklik çalışırken denenince">
+              <span class="kart-ust"><span class="kart-ad">Çalışırken görünce</span><span class="kart-tus" aria-hidden="true">6</span></span>
+              <span class="kart-not">Test artı gerçek deneme. En yavaşı.</span>
             </label>
           </div>
         </fieldset>
       </section>
 
-      <!-- Adım 10: Hatırlatma -->
-      <section class="adim" data-adim="11">
-        <h2 class="adim-baslik" tabindex="-1">Oturum başında ne yapsın?</h2>
-        <p class="adim-aciklama">Açık işleri ve tarihleri kendiliğinden hatırlatıp hatırlatmayacağını seç.</p>
+      <section class="adim" data-adim="7">
+        <h2 class="adim-baslik" tabindex="-1">Neyi sormadan yapabilir?</h2>
+        <p class="adim-aciklama">Her satır kalıcı bir kural olur. Silme ve dışarı veri gönderme hiçbir zaman tamamen serbest değildir.</p>
+
+        <div class="yetki-tablo">
+          <div class="yetki" role="radiogroup" aria-label="Dosya düzenlemek" data-tek="yetki_duzenleme">
+            <span class="yetki-ad">Dosya düzenlemek</span>
+            <label><input type="radio" name="y_duzenleme" value="kendi" checked><span>Kendisi</span></label>
+            <label><input type="radio" name="y_duzenleme" value="sor"><span>Sorsun</span></label>
+            <label><input type="radio" name="y_duzenleme" value="yapma"><span>Yapmasın</span></label>
+          </div>
+          <div class="yetki" role="radiogroup" aria-label="Dosya silmek" data-tek="yetki_silme">
+            <span class="yetki-ad">Dosya silmek</span>
+            <span class="yetki-bos" aria-hidden="true"></span>
+            <label><input type="radio" name="y_silme" value="sor" checked><span>Sorsun</span></label>
+            <label><input type="radio" name="y_silme" value="yapma"><span>Yapmasın</span></label>
+          </div>
+          <div class="yetki" role="radiogroup" aria-label="Paket kurmak" data-tek="yetki_paket">
+            <span class="yetki-ad">Paket kurmak</span>
+            <label><input type="radio" name="y_paket" value="kendi"><span>Kendisi</span></label>
+            <label><input type="radio" name="y_paket" value="sor" checked><span>Sorsun</span></label>
+            <label><input type="radio" name="y_paket" value="yapma"><span>Yapmasın</span></label>
+          </div>
+          <div class="yetki" role="radiogroup" aria-label="Commit atmak" data-tek="yetki_commit">
+            <span class="yetki-ad">Commit atmak</span>
+            <label><input type="radio" name="y_commit" value="kendi"><span>Kendisi</span></label>
+            <label><input type="radio" name="y_commit" value="sor" checked><span>Sorsun</span></label>
+            <label><input type="radio" name="y_commit" value="yapma"><span>Yapmasın</span></label>
+          </div>
+          <div class="yetki" role="radiogroup" aria-label="Push etmek" data-tek="yetki_push">
+            <span class="yetki-ad">Push etmek</span>
+            <label><input type="radio" name="y_push" value="kendi"><span>Kendisi</span></label>
+            <label><input type="radio" name="y_push" value="sor" checked><span>Sorsun</span></label>
+            <label><input type="radio" name="y_push" value="yapma"><span>Yapmasın</span></label>
+          </div>
+          <div class="yetki" role="radiogroup" aria-label="Dışarı veri göndermek" data-tek="yetki_disari">
+            <span class="yetki-ad">Dışarı veri göndermek</span>
+            <span class="yetki-bos" aria-hidden="true"></span>
+            <label><input type="radio" name="y_disari" value="sor" checked><span>Sorsun</span></label>
+            <label><input type="radio" name="y_disari" value="yapma"><span>Yapmasın</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="adim" data-adim="8">
+        <h2 class="adim-baslik" tabindex="-1">Neyi hatırlamasın?</h2>
+        <p class="adim-aciklama">Bu sistem konuşmalarından not çıkarır. Seçtiklerini notlara ve oturum özetlerine yazmaması istenir.</p>
+
+        <fieldset class="secim-grubu" data-coklu="kaydetme">
+          <legend>Kayda geçmesin</legend>
+          <span class="soru-ipucu">Bu bir talimattır, kesin garanti değildir. Şifre ve anahtarlar için ayrıca otomatik maske var.</span>
+          <div class="kart-izgara">
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="sağlık bilgilerim">
+              <input type="checkbox" value="sağlık bilgilerim">
+              <span class="kart-ust"><span class="kart-ad">Sağlık bilgilerim</span><span class="kart-tus" aria-hidden="true">1</span></span>
+            </label>
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="para ve maaş bilgilerim">
+              <input type="checkbox" value="para ve maaş bilgilerim">
+              <span class="kart-ust"><span class="kart-ad">Para ve maaş</span><span class="kart-tus" aria-hidden="true">2</span></span>
+            </label>
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="ailem ve yakınlarımla ilgili bilgiler">
+              <input type="checkbox" value="ailem ve yakınlarımla ilgili bilgiler">
+              <span class="kart-ust"><span class="kart-ad">Ailem ve yakınlarım</span><span class="kart-tus" aria-hidden="true">3</span></span>
+            </label>
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="işverenimin gizli bilgileri">
+              <input type="checkbox" value="işverenimin gizli bilgileri">
+              <span class="kart-ust"><span class="kart-ad">İş yerinin gizli bilgileri</span><span class="kart-tus" aria-hidden="true">4</span></span>
+            </label>
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="müşteri ve kullanıcı verileri">
+              <input type="checkbox" value="müşteri ve kullanıcı verileri">
+              <span class="kart-ust"><span class="kart-ad">Müşteri verileri</span><span class="kart-tus" aria-hidden="true">5</span></span>
+            </label>
+            <label class="secenek-kart" data-onizle-coklu="kaydetme" data-onizle-deger="ruh hâlim ve özel duygularım">
+              <input type="checkbox" value="ruh hâlim ve özel duygularım">
+              <span class="kart-ust"><span class="kart-ad">Ruh hâlim</span><span class="kart-tus" aria-hidden="true">6</span></span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="kaydetme-diger">Başka bir şey</label>
+          <input type="text" id="kaydetme-diger" name="kaydetme_diger" placeholder="Virgülle ayırarak yazabilirsin">
+        </div>
+      </section>
+
+      <section class="adim" data-adim="9">
+        <h2 class="adim-baslik" tabindex="-1">Önünde ne var?</h2>
+        <p class="adim-aciklama">Tarihleri ve hedefi öncelik önerirken kullanır.</p>
+
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="tarihler">Yaklaşan tarihler</label>
+          <span class="soru-ipucu">Her satıra bir tane: "GG.AA.YYYY — ne".</span>
+          <textarea id="tarihler" name="tarihler" placeholder="15.01.2027 — v2 sürüm tarihi"></textarea>
+        </div>
+
+        <div class="soru-grubu">
+          <label class="soru-etiket" for="h3">Üç ay içinde bitmesini istediğin tek şey</label>
+          <input type="text" id="h3" name="hedef_3_ay" placeholder="Örneğin: v2 sürümünü çıkarmak">
+        </div>
 
         <fieldset class="secim-grubu" data-tek="hatirlatma">
-          <legend>Oturum başında hatırlatma</legend>
-          <div class="kart-izgara tek-sutun">
+          <legend>Oturum açılınca bunları söylesin mi?</legend>
+          <div class="kart-izgara uc-sutun">
             <label class="secenek-kart" data-onizle-alan="hatirlatma" data-onizle-deger="açık işleri ve yaklaşan tarihleri hatırlatsın">
               <input type="radio" name="r_ha" value="açık işleri ve yaklaşan tarihleri hatırlatsın">
-              <span class="kart-ust"><span class="kart-ad">Hatırlatsın</span><span class="kart-tus" aria-hidden="true">1</span></span>
-              <span class="kart-not">Açık işleri ve yaklaşan tarihleri kısaca özetleyerek başlar.</span>
+              <span class="kart-ust"><span class="kart-ad">Açık işler ve tarihler</span><span class="kart-tus" aria-hidden="true">1</span></span>
             </label>
             <label class="secenek-kart" data-onizle-alan="hatirlatma" data-onizle-deger="yalnız yaklaşan tarihleri söylesin">
               <input type="radio" name="r_ha" value="yalnız yaklaşan tarihleri söylesin">
               <span class="kart-ust"><span class="kart-ad">Yalnız tarihler</span><span class="kart-tus" aria-hidden="true">2</span></span>
-              <span class="kart-not">Gündemi boğmaz, sadece yaklaşan kritik günleri bildirir.</span>
             </label>
             <label class="secenek-kart" data-onizle-alan="hatirlatma" data-onizle-deger="ben sormadıkça hatırlatmasın">
               <input type="radio" name="r_ha" value="ben sormadıkça hatırlatmasın">
               <span class="kart-ust"><span class="kart-ad">Sormadıkça hayır</span><span class="kart-tus" aria-hidden="true">3</span></span>
-              <span class="kart-not">Temiz bir sayfa ile başlar, sen isteyince hatırlar.</span>
             </label>
           </div>
         </fieldset>
       </section>
 
-      <!-- Adım 11: Sınırlar -->
-      <section class="adim" data-adim="12">
-        <h2 class="adim-baslik" tabindex="-1">Onay gerektiren işlemler</h2>
-        <p class="adim-aciklama">Seçtiklerin kalıcı kural olarak yazılır; asistan bunları sana sormadan yapmaz.</p>
-
-        <fieldset class="secim-grubu" data-coklu="kirmizi">
-          <legend>Onay almadan yapmasın</legend>
-          <span class="soru-ipucu">İlk ikisi güvenlik için baştan açık gelir.</span>
-          <div class="kart-izgara">
-            <label class="secenek-kart" data-onizle-coklu="kirmizi" data-onizle-deger="dosya silmek">
-              <input type="checkbox" value="dosya silmek" checked>
-              <span class="kart-ust"><span class="kart-ad">Dosya silmek</span><span class="kart-tus" aria-hidden="true">1</span></span>
-              <span class="kart-not">Hiçbir notu onay almadan kaldırmaz.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="kirmizi" data-onizle-deger="notlarımı taşımak ya da yeniden adlandırmak">
-              <input type="checkbox" value="notlarımı taşımak ya da yeniden adlandırmak" checked>
-              <span class="kart-ust"><span class="kart-ad">Notlarımı taşımak</span><span class="kart-tus" aria-hidden="true">2</span></span>
-              <span class="kart-not">Klasör ve dosya adlarını izinsiz değiştirmez.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="kirmizi" data-onizle-deger="internete bir şey göndermek">
-              <input type="checkbox" value="internete bir şey göndermek">
-              <span class="kart-ust"><span class="kart-ad">İnternete göndermek</span><span class="kart-tus" aria-hidden="true">3</span></span>
-              <span class="kart-not">Dışarıya veri çıkarmadan önce mutlaka sorar.</span>
-            </label>
-            <label class="secenek-kart" data-onizle-coklu="kirmizi" data-onizle-deger="büyük değişikliğe başlamak">
-              <input type="checkbox" value="büyük değişikliğe başlamak">
-              <span class="kart-ust"><span class="kart-ad">Büyük değişikliğe başlamak</span><span class="kart-tus" aria-hidden="true">4</span></span>
-              <span class="kart-not">Önce planı gösterir, onayını bekler.</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="sinir">Asistanlarda seni en çok sinir eden davranış ne?</label>
-          <span class="soru-ipucu">Örnek: her cevabı övgüyle açması, gereksiz uzun yazması.</span>
-          <textarea id="sinir" name="sinir_eden" placeholder="Örneğin: varsayımı kesin bilgi gibi yazması"></textarea>
-        </div>
-      </section>
-
-      <!-- Adım 12: Ek not -->
-      <section class="adim" data-adim="13">
-        <h2 class="adim-baslik" tabindex="-1">Ek not</h2>
-        <p class="adim-aciklama">Yukarıdaki sorulara girmeyen bir tercih varsa yaz. Yoksa yapılandırmayı tamamla.</p>
-
-        <div class="soru-grubu">
-          <label class="soru-etiket" for="ek">Eklemek istediğin başka bir şey</label>
-          <textarea id="ek" name="ek_not" rows="5" placeholder="İsteğe bağlı"></textarea>
-        </div>
-      </section>
-
-      <!-- Adım 13: Final -->
-      <section class="adim" data-adim="14">
+      <!-- Final -->
+      <section class="adim" data-adim="10">
         <h2 class="adim-baslik" tabindex="-1" id="final-baslik">Asistanın hazır</h2>
         <p class="adim-aciklama">Profil dosyasını indir ve kuruluma bununla devam et.</p>
 
@@ -683,13 +622,21 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     return [...document.querySelectorAll(`[data-coklu="${ad}"] input:checked`)].map(e => e.value);
   }
 
+  const YETKILER = ["duzenleme", "silme", "paket", "commit", "push", "disari"];
+  function yetkiler() {
+    return Object.fromEntries(YETKILER.map(k => [k, tek("yetki_" + k)]));
+  }
+  function kaydetme() {
+    return [...coklu("kaydetme"), ...deger("kaydetme_diger").split(",").map(s => s.trim()).filter(Boolean)];
+  }
+
   function topla() {
     const odak = [
       ...coklu("odak"),
       ...deger("odak_diger").split(",").map(s => s.trim()).filter(Boolean)
     ];
     return {
-      surum: 1,
+      surum: 2,
       degerler: {
         KULLANICI_ADI: deger("KULLANICI_ADI"),
         ASISTAN_ADI: deger("ASISTAN_ADI") || "Asistan",
@@ -699,21 +646,19 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
         BUGUN: bugun()
       },
       profil: {
-        uc_sey: deger("uc_sey"),
+        bildigi: deger("bildigi"),
+        ogreniyor: deger("ogreniyor"),
         projeler: satirlar(deger("projeler")),
-        hedef_3_ay: deger("hedef_3_ay"),
-        hedef_1_yil: deger("hedef_1_yil"),
-        tarihler: satirlar(deger("tarihler")),
         uzunluk: tek("uzunluk"),
         itiraz: tek("itiraz"),
-        emoji: tek("emoji"),
-        ogrenme: coklu("ogrenme"),
-        saatler: coklu("saatler"),
-        oturum: tek("oturum"),
-        hatirlatma: tek("hatirlatma"),
-        onaysiz_yapmasin: coklu("kirmizi"),
         sinir_eden: deger("sinir_eden"),
-        ek_not: deger("ek_not")
+        belirsizlik: tek("belirsizlik"),
+        bitti: tek("bitti"),
+        yetkiler: yetkiler(),
+        kaydetme: kaydetme(),
+        tarihler: satirlar(deger("tarihler")),
+        hedef_3_ay: deger("hedef_3_ay"),
+        hatirlatma: tek("hatirlatma")
       }
     };
   }
@@ -725,27 +670,20 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       KULLANICI_ADI: deger("KULLANICI_ADI"),
       ASISTAN_ADI: deger("ASISTAN_ADI"),
       KULLANICI_BAGLAM: deger("KULLANICI_BAGLAM"),
-      uc_sey: deger("uc_sey"),
+      bildigi: deger("bildigi"),
+      ogreniyor: deger("ogreniyor"),
       odak: [...odakSecili, ...odakDiger],
-      odakSecili,
-      odakDiger: deger("odak_diger"),
       projeler: satirlar(deger("projeler")),
-      hedef_3_ay: deger("hedef_3_ay"),
-      hedef_1_yil: deger("hedef_1_yil"),
-      tarihler: satirlar(deger("tarihler")),
       TON: deger("ton_ozel") || tek("TON") || "sıcak ve direkt",
-      tonSecili: tek("TON"),
       tonOzel: deger("ton_ozel"),
       uzunluk: tek("uzunluk"),
       itiraz: tek("itiraz"),
-      emoji: tek("emoji"),
-      ogrenme: coklu("ogrenme"),
-      saatler: coklu("saatler"),
-      oturum: tek("oturum"),
-      hatirlatma: tek("hatirlatma"),
-      onaysiz_yapmasin: coklu("kirmizi"),
-      sinir_eden: deger("sinir_eden"),
-      ek_not: deger("ek_not")
+      belirsizlik: tek("belirsizlik"),
+      bitti: tek("bitti"),
+      yetkiler: yetkiler(),
+      kaydetme: kaydetme(),
+      tarihler: satirlar(deger("tarihler")),
+      hatirlatma: tek("hatirlatma")
     };
   }
 
@@ -755,18 +693,15 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     const kopya = {
       ...d,
       odak: [...d.odak],
-      ogrenme: [...d.ogrenme],
-      saatler: [...d.saatler],
-      onaysiz_yapmasin: [...d.onaysiz_yapmasin]
+      kaydetme: [...d.kaydetme]
     };
     if (onizlemeGecici.tip === "tek") {
       kopya[onizlemeGecici.alan] = onizlemeGecici.deger;
       if (onizlemeGecici.alan === "TON") {
-        kopya.tonSecili = onizlemeGecici.deger;
         kopya.tonOzel = "";
       }
     } else if (onizlemeGecici.tip === "coklu") {
-      const anahtar = onizlemeGecici.alan === "kirmizi" ? "onaysiz_yapmasin" : onizlemeGecici.alan;
+      const anahtar = onizlemeGecici.alan;
       const dizi = kopya[anahtar] || [];
       if (!dizi.includes(onizlemeGecici.deger)) {
         kopya[anahtar] = [...dizi, onizlemeGecici.deger];
@@ -777,7 +712,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
 
   function kaydet() {
     const veri = {
-      taslakSurum: 2,
+      taslakSurum: 3,
       simdiki,
       metinler: {},
       tekler: {},
@@ -802,7 +737,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
   function yukle() {
     try {
       const k = JSON.parse(localStorage.getItem(ANAHTAR) || "null");
-      if (!k || k.taslakSurum !== 2) return;
+      if (!k || k.taslakSurum !== 3) return;
       if (k.metinler) {
         Object.entries(k.metinler).forEach(([ad, val]) => {
           const el = form.elements[ad];
@@ -840,8 +775,8 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
 
     const metinAlanlari = [
       "KULLANICI_ADI", "ASISTAN_ADI", "KULLANICI_BAGLAM",
-      "uc_sey", "odak_diger", "ton_ozel", "hedef_3_ay",
-      "hedef_1_yil", "sinir_eden", "ek_not"
+      "bildigi", "ogreniyor", "odak_diger", "ton_ozel", "hedef_3_ay",
+      "sinir_eden", "kaydetme_diger"
     ];
     metinAlanlari.forEach(ad => {
       if (ad in kaynak && form.elements[ad]) {
@@ -869,7 +804,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       }
     }
 
-    ["uzunluk", "itiraz", "emoji", "oturum", "hatirlatma"].forEach(ad => {
+    ["uzunluk", "itiraz", "belirsizlik", "bitti", "hatirlatma"].forEach(ad => {
       if (ad in kaynak) {
         document.querySelectorAll(`[data-tek="${ad}"] input`).forEach(r => {
           r.checked = r.value === kaynak[ad];
@@ -893,19 +828,17 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       }
     }
 
-    const cokluHarita = [
-      ["ogrenme", "ogrenme"],
-      ["saatler", "saatler"],
-      ["onaysiz_yapmasin", "kirmizi"],
-      ["kirmizi", "kirmizi"]
-    ];
-    cokluHarita.forEach(([kaynakAd, domAd]) => {
-      if (Array.isArray(kaynak[kaynakAd])) {
-        document.querySelectorAll(`[data-coklu="${domAd}"] input`).forEach(k => {
-          k.checked = kaynak[kaynakAd].includes(k.value);
-        });
-      }
-    });
+    if (Array.isArray(kaynak.kaydetme)) {
+      const kutular = [...document.querySelectorAll('[data-coklu="kaydetme"] input')];
+      kutular.forEach(k => { k.checked = kaynak.kaydetme.includes(k.value); });
+      form.elements.kaydetme_diger.value = kaynak.kaydetme.filter(x => !kutular.some(k => k.value === x)).join(", ");
+    }
+    if (kaynak.yetkiler && typeof kaynak.yetkiler === "object") {
+      Object.entries(kaynak.yetkiler).forEach(([k, v]) => {
+        const hedefler = [...document.querySelectorAll(`[data-tek="yetki_${k}"] input`)];
+        if (hedefler.some(e => e.value === v)) hedefler.forEach(e => { e.checked = e.value === v; });
+      });
+    }
 
     hatalariTemizle();
     kaydet();
@@ -917,12 +850,6 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     if (!window.confirm("Tüm cevaplar silinecek ve baştan başlayacaksın. Emin misin?")) return;
     try { localStorage.removeItem(ANAHTAR); } catch (e) {}
     form.reset();
-    document.querySelectorAll('[data-coklu="kirmizi"] input').forEach(inp => {
-      inp.checked = (
-        inp.value === "dosya silmek" ||
-        inp.value === "notlarımı taşımak ya da yeniden adlandırmak"
-      );
-    });
     hatalariTemizle();
     onizlemeGecici = null;
     sonDegisimNotu = "profil.json henüz değişmedi";
@@ -1020,12 +947,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       "kisa": "Evet, çıkabiliriz; geri dönüş planını hazır tut.",
       "orta": "Evet, çıkabiliriz. Tek ciddi risk geri dönüş planının olmaması; çıkıştan önce önceki sürüme dönüşü bir kez deneyelim.",
       "uzun": "Evet, çıkabiliriz. Testler yeterliyse tek ciddi risk geri dönüş planının olmaması. Çıkıştan önce önceki sürüme dönüşü bir kez deneyelim, ilk bir saat hata oranını birlikte izleyelim."
-    },
-    "emojiTek": " 👍",
-    "emojiCok": [
-      " 👍",
-      " 🚀"
-    ]
+    }
   },
   "kuru": {
     "acik": {
@@ -1042,12 +964,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       "kisa": "Evet. Koşul: geri dönüş denenmiş olmalı.",
       "orta": "Evet. Tek kritik koşul: önceki sürüme dönüş çıkıştan önce denenmiş olmalı.",
       "uzun": "Evet. Tek kritik koşul: önceki sürüme dönüş çıkıştan önce denenmiş olmalı. Çıkış sonrası 60 dakika hata oranı ve gecikme izlenmeli."
-    },
-    "emojiTek": " 📌",
-    "emojiCok": [
-      " 📌",
-      " 🚀"
-    ]
+    }
   },
   "esprili": {
     "acik": {
@@ -1064,12 +981,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       "kisa": "Evet, çıkalım; geri dönüş komutu elinin altında olsun.",
       "orta": "Evet, çıkalım. Tek ciddi risk geri dönüşü ilk kez canlıda denemek; onu bugün test ortamında yapalım.",
       "uzun": "Evet, çıkalım. Tek ciddi risk geri dönüşü ilk kez canlıda denemek; onu bugün test ortamında yapalım. Çıkıştan sonra bir saat panoya bakarız, sonra hafta sonu başlar."
-    },
-    "emojiTek": " 🙂",
-    "emojiCok": [
-      " 🙂",
-      " 🚀"
-    ]
+    }
   },
   "sakin": {
     "acik": {
@@ -1086,12 +998,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       "kisa": "Evet; çıkıştan önce geri dönüşü bir kez deneyelim.",
       "orta": "Evet, çıkabiliriz. Dikkat edilecek tek nokta geri dönüş: çıkıştan önce bir kez deneyelim.",
       "uzun": "Evet, çıkabiliriz. Dikkat edilecek tek nokta geri dönüş. Önce test ortamında önceki sürüme dönmeyi deneyelim, sonra çıkışı yapalım ve ilk bir saat ölçümleri izleyelim."
-    },
-    "emojiTek": " ✅",
-    "emojiCok": [
-      " ✅",
-      " 🚀"
-    ]
+    }
   }
 };
 
@@ -1109,26 +1016,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
 
     if (durum.KULLANICI_ADI) {
       const ad = durum.KULLANICI_ADI;
-      const ilkKucuk = metin.charAt(0).toLocaleLowerCase("tr-TR") + metin.slice(1);
-      if (kat === "kuru") {
-        metin = `${ad}, ${ilkKucuk}`;
-      } else if (kat === "sakin") {
-        metin = `${ad}, ${ilkKucuk}`;
-      } else {
-        metin = `${ad}, ${ilkKucuk}`;
-      }
-    }
-
-    if (durum.emoji === "ara sıra kullanabilir") {
-      metin = metin + paket.emojiTek;
-    } else if (durum.emoji === "rahatça kullanabilir") {
-      const bolumler = metin.split(". ");
-      if (bolumler.length >= 2) {
-        bolumler[0] = bolumler[0] + paket.emojiCok[0];
-        metin = bolumler.join(". ") + paket.emojiCok[1];
-      } else {
-        metin = metin + paket.emojiCok[0] + paket.emojiCok[1];
-      }
+      metin = `${ad}, ${metin.charAt(0).toLocaleLowerCase("tr-TR")}${metin.slice(1)}`;
     }
 
     return metin;
@@ -1153,7 +1041,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     }
 
     if (d.ODAK_ALANLARI && d.ODAK_ALANLARI !== "henüz belirtilmedi") {
-      cumleler.push(`Odak alanlarını not aldım: ${d.ODAK_ALANLARI}.`);
+      cumleler.push(`Beni en çok şunlar için kullanacaksın: ${d.ODAK_ALANLARI.toLocaleLowerCase("tr-TR")}.`);
     }
 
     if (p.projeler && p.projeler.length === 1) {
@@ -1168,22 +1056,16 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       cumleler.push(`Paylaştığın ${p.tarihler.length} önemli tarihi takibimde tutacağım.`);
     }
 
-    if (p.onaysiz_yapmasin && p.onaysiz_yapmasin.length > 0) {
-      const sozler = {
-        "dosya silmek": "dosya silmeyeceğim",
-        "notlarımı taşımak ya da yeniden adlandırmak": "notlarını taşımayacağım",
-        "internete bir şey göndermek": "internete bir şey göndermeyeceğim",
-        "büyük değişikliğe başlamak": "büyük bir değişikliğe başlamayacağım"
-      };
-      cumleler.push(`Senden onay almadan ${p.onaysiz_yapmasin.map(x => sozler[x] || x).join(", ")}.`);
-    }
+    const sozler = {
+      duzenleme: "dosya düzenlemeyeceğim", silme: "dosya silmeyeceğim", paket: "paket kurmayacağım",
+      commit: "commit atmayacağım", push: "push etmeyeceğim", disari: "dışarı veri göndermeyeceğim"
+    };
+    const soracak = YETKILER.filter(k => p.yetkiler[k] === "sor").map(k => sozler[k]);
+    if (soracak.length) cumleler.push(`Sana sormadan ${soracak.join(", ")}.`);
+    if (p.bitti) cumleler.push(`“Bitti” sözünü ${p.bitti} kullanacağım.`);
+    if (p.kaydetme.length) cumleler.push(`Kayda geçirmeyeceklerimi de aldım: ${p.kaydetme.join(", ")}.`);
 
-    let sonuc = cumleler.join(" ");
-    if (p.emoji === "ara sıra kullanabilir") {
-      sonuc += SES_PARCALARI[kat].emojiTek;
-    } else if (p.emoji === "rahatça kullanabilir") {
-      sonuc += SES_PARCALARI[kat].emojiCok[0] + SES_PARCALARI[kat].emojiCok[1];
-    }
+    const sonuc = cumleler.join(" ");
     return sonuc;
   }
 
@@ -1296,7 +1178,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     if (!metin) return yaz(ad(bos, 0.8, true), true, t);
     const a = alan();
     let px = 30, s;
-    do { px -= 1; s = satirla(metin, px, a.g - 4, 650); } while (px > 15 && s.length * px * 1.08 > a.y);
+    do { px -= 1; s = satirla(metin, px, a.g - 4, 650); } while (px > 15 && (s.length * px * 1.08 > a.y || metin.split(/\s+/).some(k => hc.measureText(k).width > a.g - 4)));
     s = s.slice(-Math.max(1, Math.floor(a.y / (px * 1.08))));
     yaz(s.map((m, i) => ({ m, px, kalin: 650, v: 0.85, x: -a.g / 2, imlec: i === s.length - 1 })), true, t);
   }
@@ -1351,51 +1233,37 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     else kutu(x, -a.y / 2, 13, a.y, 0.14);
   }
 
-  function anlatim(d) {
-    const a = alan(), s = a.g / 5, r = s * 0.38, y0 = dar() ? -5 : -12;
-    ["benzetmeyle", "somut örnekle", "adım adım", "önce büyük resim", "görsel / şemayla"].forEach((ad, i) => {
-      const v = d.ogrenme.includes(ad) ? 1 : 0.26, x = -a.g / 2 + s * (i + 0.5);
-      hc.fillStyle = hc.strokeStyle = gri(v); hc.lineWidth = 2.6;
-      if (i === 0) [-1, 1].forEach(q => { hc.beginPath(); hc.arc(x + q * r * 0.42, y0, r * 0.6, 0, 7); hc.stroke(); });
-      if (i === 1) kutu(x - r * 0.72, y0 - r * 0.72, r * 1.44, r * 1.44, v, 1);
-      if (i === 2) for (let k = 0; k < 4; k++) kutu(x - r + k * r / 2, y0 + r - (k + 1) * r / 2, r / 2, (k + 1) * r / 2, v * (0.4 + k * 0.2));
-      if (i === 3) { hc.strokeRect(x - r * 0.9, y0 - r * 0.9, r * 1.8, r * 1.8); kutu(x + r * 0.05, y0 + r * 0.05, r * 0.5, r * 0.5, v); }
-      if (i === 4) {
-        kutu(x - 3, y0 - r, 6, 5, v); kutu(x - 1, y0 - r, 2, r * 1.1, v); kutu(x - r + 2, y0, r * 2 - 4, 2, v);
-        [-1, 0, 1].forEach(q => { kutu(x + q * (r - 3) - 1, y0, 2, r - 4, v); kutu(x + q * (r - 3) - 2.6, y0 + r - 5, 5.2, 5, v); });
-      }
+  // Soru işareti: durup sorar. Ok: ilerler. Alt sırada "bitti" demek için geçilecek eşikler.
+  function belirsizlik(d) {
+    const a = alan(), y = -a.y * 0.2, u = a.y * 0.56, sor = /sorsun/.test(d.belirsizlik), git = /varsay/.test(d.belirsizlik);
+    const px = u * 1.15, ok = a.g * 0.5, x0 = -a.g * 0.17, vo = git ? 1 : 0.16;
+    hc.font = font(px); hc.textAlign = "center"; hc.textBaseline = "middle"; hc.fillStyle = gri(sor ? 1 : 0.16);
+    hc.fillText("?", -a.g * 0.36, y);
+    kutu(x0, y - u * 0.09, ok, u * 0.18, vo);
+    hc.fillStyle = gri(vo); hc.beginPath(); hc.moveTo(x0 + ok, y - u * 0.32); hc.lineTo(x0 + ok + u * 0.42, y); hc.lineTo(x0 + ok, y + u * 0.32); hc.fill();
+    const n = ["", "kod yazılınca", "testler geçince", "testler geçip değişiklik çalışırken denenince"].indexOf(d.bitti);
+    hc.font = font(dar() ? 11 : 16, 700); hc.textBaseline = "alphabetic";
+    ["kod", "test", "canlı"].forEach((m, i) => { hc.fillStyle = gri(i < n ? 0.55 + i * 0.22 : 0.2); hc.fillText(m, (i - 1) * a.g * 0.36, a.y * 0.42); });
+  }
+
+  // Formdaki tablonun aynısı: altı satır, üç sütun; seçilen hücre yükselir.
+  function yetkiTablosu(d) {
+    const a = alan(), h = a.y / 6, g = a.g / 3;
+    YETKILER.forEach((k, i) => ["kendi", "sor", "yapma"].forEach((v, j) => {
+      if (j === 0 && (k === "silme" || k === "disari")) return;
+      kutu(-a.g / 2 + j * g + 1.5, -a.y / 2 + i * h + 1.2, g - 3, h - 2.8, d.yetkiler[k] === v ? 0.5 + j * 0.25 : 0.1, 1.5);
+    }));
+  }
+
+  // Hafıza dolu bir levha; kaydedilmeyen her konu levhada boş bir oyuk.
+  function hafizaLevhasi(d) {
+    const a = alan(), g = a.g / 3, h = a.y / 2;
+    kutu(-a.g / 2, -a.y / 2, a.g, a.y, 0.8, 3);
+    [...document.querySelectorAll('[data-coklu="kaydetme"] input')].forEach((e, i) => {
+      const x = -a.g / 2 + (i % 3) * g + 5, y = -a.y / 2 + Math.floor(i / 3) * h + 5;
+      if (d.kaydetme.includes(e.value)) hc.clearRect(x, y, g - 10, h - 10);
+      else kutu(x, y, g - 10, h - 10, 1, 1);
     });
-    const n = /ara sıra/.test(d.emoji) ? 1 : /rahatça/.test(d.emoji) ? 4 : 0;
-    for (let i = 0; i < n; i++) {
-      const x = (i - (n - 1) / 2) * 24, y = dar() ? 17 : 24, e = dar() ? 6 : 9;
-      hc.strokeStyle = gri(0.9); hc.lineWidth = 2.2;
-      hc.beginPath(); hc.arc(x, y, e, 0, 7); hc.stroke();
-      hc.beginPath(); hc.arc(x, y, e * 0.5, 0.35, Math.PI - 0.35); hc.stroke();
-      kutu(x - e * 0.45, y - e * 0.45, 2, 2.4, 0.9); kutu(x + e * 0.45 - 2, y - e * 0.45, 2, 2.4, 0.9);
-    }
-  }
-
-  function hedefler(d) {
-    const a = alan(), s = a.g / 12, etiket = dar() ? 9 : 14, taban = a.y / 2 - etiket;
-    for (let i = 0; i < 12; i++) {
-      const dolu = i < 3 ? d.hedef_3_ay : d.hedef_1_yil, u = (a.y - etiket - 4) * (0.24 + 0.76 * i / 11);
-      kutu(-a.g / 2 + i * s, taban - u, s - 1.6, u, dolu ? 0.45 + 0.55 * i / 11 : 0.16);
-    }
-    hc.font = font(etiket * 0.92, 650); hc.textBaseline = "top"; hc.fillStyle = gri(0.55);
-    hc.textAlign = "left"; hc.fillText("3 ay", -a.g / 2, taban + 3);
-    hc.textAlign = "right"; hc.fillText("1 yıl", a.g / 2 - 1, taban + 3);
-  }
-
-  function gunSaatleri(d) {
-    const a = alan(), s = a.g / 24, dilim = ["gece", "sabah", "öğleden sonra", "akşam"], et = dar() ? 9 : 12, ust = -a.y / 2, u = a.y - et - 3;
-    for (let i = 0; i < 24; i++) {
-      const v = d.saatler.includes(dilim[Math.floor(i / 6)]) ? 1 : 0.2, x = -a.g / 2 + i * s, g = s - 1.4;
-      if (d.oturum === "kısa ve sık") for (let k = 0; k < 4; k++) kutu(x, ust + k * u / 4, g, u / 4 - 3, v);
-      else if (d.oturum === "düzensiz") { const b = u * (0.35 + (fnv1aHash("s" + i) % 100) / 155); kutu(x, ust + u - b, g, b, v); }
-      else kutu(x, ust, g, u, v);
-    }
-    hc.font = font(et * 0.95, 650); hc.textBaseline = "top"; hc.textAlign = "left"; hc.fillStyle = gri(0.55);
-    ["00", "06", "12", "18"].forEach((m, i) => hc.fillText(m, -a.g / 2 + i * 6 * s, ust + u + 2));
   }
 
   function hatirlatma(d, t) {
@@ -1408,17 +1276,6 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
       const y = (i - 1) * a.y * 0.3, k = a.y * 0.15;
       kutu(-a.g / 2, y - k / 2, k, k, v, 1); kutu(-a.g / 2 + k + 4, y - k * 0.3, (a.g - tk - k - 14) * g, k * 0.6, 0.55 * v, k * 0.3);
     });
-  }
-
-  function sinirlar(d) {
-    const a = alan(), oran = 1.4;
-    ["dosya silmek", "notlarımı taşımak ya da yeniden adlandırmak", "internete bir şey göndermek", "büyük değişikliğe başlamak", "sinir"].forEach((ad, i) => {
-      const var_ = ad === "sinir" ? d.sinir_eden : d.onaysiz_yapmasin.includes(ad);
-      const y = a.y * (0.16 + i * 0.081), x = y * oran;
-      hc.strokeStyle = gri(var_ ? 1 - i * 0.06 : 0.12); hc.lineWidth = a.y * 0.042;
-      hc.strokeRect(-x, -y, x * 2, y * 2);
-    });
-    kutu(-a.y * 0.1, -a.y * 0.075, a.y * 0.2, a.y * 0.15, 0.6, 1);
   }
 
   // Her adımın kabartması ve altındaki açıklama.
@@ -1435,24 +1292,28 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
             : ad(d.KULLANICI_ADI, 1, true), true, t)
         };
       }
-      case 1: return { not: "Bağlamın, kendi cümlelerinle.", canli: true, ciz: t => paragraf(odakta === "uc_sey" || !d.KULLANICI_BAGLAM ? d.uc_sey || d.KULLANICI_BAGLAM : d.KULLANICI_BAGLAM, d.KULLANICI_ADI || "Sen", t) };
-      case 2: return { not: `Ses dalgası: ${tonEtiketGuzel(d.TON).toLocaleLowerCase("tr-TR")}.`, canli: true, ciz: t => sesDalgasi(tonKategorisi(d.TON), t) };
-      case 3: return { not: "Satırlar yanıtın uzunluğu, sağdaki duvar itirazın sertliği.", ciz: () => yanitBicimi(d) };
-      case 4: return { not: "Yükselen şekiller seçtiğin anlatım yolları.", ciz: () => anlatim(d) };
-      case 5: return { not: d.odak.length ? `${d.odak.length} odak alanı.` : "Seçtiğin alanlar burada sıralanır.", ciz: () => liste(d.odak) };
-      case 6: return { not: d.projeler.length ? `${d.projeler.length} proje, ${d.projeler.length} durum notu.` : "Her satır bir proje.", ciz: () => liste(d.projeler.map(p => p.split(/\s[—–-]\s/)[0].trim()).filter(Boolean)) };
-      case 7: return { not: "On iki ay. İlk üç basamak yakın hedefin.", ciz: () => hedefler(d) };
+      case 1: {
+        const alanlar = { bildigi: "Buradan doğrudan ayrıntıya girecek.", ogreniyor: "Burada önce kavramı anlatacak." };
+        const m = alanlar[odakta] && d[odakta];
+        return { not: m ? alanlar[odakta] : "Bağlamın, kendi cümlelerinle.", canli: true, ciz: t => paragraf(m || d.KULLANICI_BAGLAM, d.KULLANICI_ADI || "Sen", t) };
+      }
+      case 2: {
+        const p = d.projeler.map(x => x.split(/\s[—–-]\s/)[0].trim()).filter(Boolean), is = p.length && (odakta === "projeler" || !d.odak.length);
+        return { not: is ? `${p.length} proje, ${p.length} durum notu.` : d.odak.length ? "En çok bunlar için." : "Yazdığın her proje burada sıralanır.", ciz: () => liste(is ? p : d.odak) };
+      }
+      case 3: return { not: `Ses dalgası: ${tonEtiketGuzel(d.TON).toLocaleLowerCase("tr-TR")}.`, canli: true, ciz: t => sesDalgasi(tonKategorisi(d.TON), t) };
+      case 4: return { not: "Satırlar yanıtın uzunluğu, sağdaki duvar itirazın sertliği.", ciz: () => yanitBicimi(d) };
+      case 5: return { not: "Üstte ilk hamlesi, altta “bitti” demeden geçeceği eşikler.", ciz: () => belirsizlik(d) };
+      case 6: return { not: "Sağa gittikçe yükselir: kendisi, sorsun, yapmasın.", ciz: () => yetkiTablosu(d) };
+      case 7: return { not: d.kaydetme.length ? "Oyuklar, kayda geçmeyecek olanlar." : "Hafıza levhası. Seçtiğin konu boş kalır.", ciz: () => hafizaLevhasi(d) };
       case 8: {
-        const y = yakinTarih(d.tarihler);
+        const y = yakinTarih(d.tarihler), takvim = d.hatirlatma && (!y || (document.activeElement && document.activeElement.name === "r_ha"));
+        if (takvim) return { not: "Oturum açıldığında karşına çıkacak olan.", canli: true, ciz: t => hatirlatma(d, t) };
         return {
           not: y ? "En yakın tarihe kalan süre." : "Bugünün tarihi.",
           ciz: () => yaz(y ? [...ad(y.gun ? `${y.gun} gün` : "Bugün", 1, false, 0.56).slice(0, 1), { m: y.yazi, px: dar() ? 14 : 24, v: 0.5 }] : ad(bugun().slice(0, 5), 0.7))
         };
       }
-      case 9: return { not: "Günün 24 saati. Yükselenler verimli saatlerin.", ciz: () => gunSaatleri(d) };
-      case 10: return { not: "Oturum açıldığında karşına çıkacak olan.", canli: true, ciz: t => hatirlatma(d, t) };
-      case 11: return { not: "Her duvar, senin onayın olmadan geçilmeyen bir sınır.", ciz: () => sinirlar(d) };
-      case 12: return { not: "Son notun.", canli: true, ciz: t => paragraf(d.ek_not, asistan, t) };
       default: return { not: `${asistan}, ${d.KULLANICI_ADI ? d.KULLANICI_ADI + " için yapılandırıldı" : "yapılandırıldı"}.`, ciz: () => yaz(ad(asistan, 1)) };
     }
   }
@@ -1485,7 +1346,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
   /* ---- Fizik ---- */
   function ilerle(dt) {
     saat += dt;
-    if (sahne.canli && saat - sonEtki < 40) haritaOku();
+    if (sahne.canli) haritaOku();
     dokunma.guc += (dokunma.hedef - dokunma.guc) * Math.min(1, dt * 8);
     for (let i = 0; i < 3; i++) renk[i] += (hedefRenk[i] - renk[i]) * Math.min(1, dt * 5);
     kamera.sx += (kamera.hx - kamera.sx) * Math.min(1, dt * 3);
@@ -1653,7 +1514,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     const g = Math.max(2, Math.round(r.width * dpr)), u = Math.max(2, Math.round(r.height * dpr));
     if (g !== G || u !== U) { G = tuval.width = g; U = tuval.height = u; }
     const panel = dar() ? 0 : document.querySelector(".form-paneli").offsetWidth / r.width;
-    kayma = panel; kaymaY = dar() ? 0.14 : [2, 3, 4].includes(simdiki) ? 0.2 : 0.06;
+    kayma = panel; kaymaY = dar() ? 0.14 : simdiki === 4 ? 0.2 : 0.06;
   }
   let kaymaYSimdi = 0.06;
   function ciz() {
@@ -1676,11 +1537,11 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     kaymaYSimdi += (kaymaY - kaymaYSimdi) * 0.09;
     const hareket = ilerle(Math.min(0.04, Math.max(0.001, fark / 1000)));
     ciz();
-    const canli = sahne.canli && saat - sonEtki < 40;
-    if (canli || hareket > 0.03 || saat - sahneAni < 1.2 || saat - sonEtki < 1.5) kare = requestAnimationFrame(dongu);
+    const bosta = performance.now() - sonEtki, canli = sahne.canli && bosta < 15000;
+    if (canli || hareket > 0.03 || saat - sahneAni < 1.2 || bosta < 1500) kare = requestAnimationFrame(dongu);
   }
   function uyandir() {
-    sonEtki = saat;
+    sonEtki = performance.now();
     if (reducedMotionQuery.matches) {
       boyutla(); kaymaYSimdi = kaymaY; yerlestir(); ciz();
       return;
@@ -1751,7 +1612,8 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     const p = veri.profil, n = [];
     if (veri.degerler.ODAK_ALANLARI !== "henüz belirtilmedi") n.push(veri.degerler.ODAK_ALANLARI);
     if (p.projeler.length) n.push(`${p.projeler.length} proje`);
-    if (p.onaysiz_yapmasin.length) n.push(`${p.onaysiz_yapmasin.length} onay kuralı`);
+    const sorulan = YETKILER.filter(k => p.yetkiler[k] !== "kendi").length;
+    if (sorulan) n.push(`${sorulan} onay kuralı`);
     return n.join(", ");
   }
 
@@ -1774,7 +1636,7 @@ pre#onizleme{margin:14px 0 0;background:var(--yuzey);border-radius:8px;padding:1
     document.getElementById("ses-kim").textContent = asistanAd;
     document.getElementById("ses-rozet").textContent = tonEtiketGuzel(durum.TON);
     document.getElementById("ses-balon").textContent = sesMetniUret(durum);
-    document.getElementById("yanit").classList.toggle("gizli", ![2, 3, 4].includes(simdiki));
+    document.getElementById("yanit").classList.toggle("gizli", simdiki !== 4);
 
     // "Kalanları geç, bitir" görünürlüğü
     const bitirBtn = document.getElementById("simdi-bitir");

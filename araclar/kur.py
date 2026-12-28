@@ -30,7 +30,7 @@ from pathlib import Path
 KOK = Path(__file__).resolve().parent.parent
 SABLON = KOK / "sablon"
 GEREKLI = ("VAULT_ADI", "ASISTAN_ADI", "KULLANICI_ADI", "KULLANICI_BAGLAM", "ODAK_ALANLARI", "TON", "BUGUN")
-ISTEGE_BAGLI = {"MEVCUT_NOTLAR_SATIRI": ""}
+ISTEGE_BAGLI = {"MEVCUT_NOTLAR_SATIRI": "", "TERCIH_KURALLARI": ""}
 YER_TUTUCU = re.compile(r"\{\{([A-Z_]+)\}\}")
 METIN_UZANTILARI = {".md", ".json", ".py", ".txt", ""}
 
@@ -38,6 +38,7 @@ METIN_UZANTILARI = {".md", ".json", ".py", ".txt", ""}
 def degerleri_oku(yol: Path | None, profil: dict, hedef: Path) -> dict[str, str]:
     from datetime import date
     veri = {"VAULT_ADI": hedef.name, "BUGUN": date.today().strftime("%d.%m.%Y")}
+    veri["TERCIH_KURALLARI"] = tercih_kurallari(profil)
     veri.update(profil.get("degerler", {}))
     if yol:
         veri.update(json.loads(yol.read_text(encoding="utf-8-sig")))
@@ -57,7 +58,76 @@ PROFIL_ETIKETLERI = (
     ("saatler", "Verimli saatler"), ("oturum", "Oturum düzeni"),
     ("hatirlatma", "Oturum başı hatırlatma"), ("onaysiz_yapmasin", "Onaysız yapmasın"),
     ("sinir_eden", "Sinir eden davranış"), ("ek_not", "Ek not"),
-)
+    ("bildigi", "İyi bildiği konular"), ("ogreniyor", "Baştan anlatılacak konular"),
+    ("belirsizlik", "İş belirsizse"), ("bitti", "“Bitti” demek için"), ("yetkiler", "Yetkiler"),
+    ("kaydetme", "Kaydedilmeyecekler"),
+)  # İlk sürüm anketin alanları da durur; eski profil.json okunabilir.
+
+
+TERCIH_CUMLELERI = {
+    "uzunluk": {
+        "kısa ve öz": "Yanıtı kısa tut: önce sonuç, gerekçe en fazla bir iki cümle. Ayrıntıyı sorulunca ver.",
+        "duruma göre": "Yanıt uzunluğunu soruya göre ayarla: kısa soruya kısa, zor konuya ayrıntılı.",
+        "ayrıntılı": "Yanıtta gerekçeyi, seçenekleri ve adımları açıkça yaz.",
+    },
+    "itiraz": {
+        "açıkça itiraz etsin, gerekçesini söylesin": "Yanlış bulduğun karara açıkça “hayır” de ve gerekçesini söyle; son karar kullanıcının.",
+        "nazikçe alternatif önersin": "Katılmadığında isteği geri çevirme; yanına daha güvenli bir seçenek koy.",
+        "yalnız ciddi risk varsa uyarsın": "Küçük fikir ayrılıklarını dile getirme; veri kaybı ya da güvenlik gibi ciddi riskte dur ve uyar.",
+    },
+    "belirsizlik": {
+        "önce sorsun": "İstek belirsizse cevabı almadan değişiklik yapma, önce sor.",
+        "küçükse varsayıp yazsın, büyükse sorsun": "İstek belirsizse: geri alması kolay işte varsayımını yazıp ilerle, değilse önce sor.",
+        "varsayımını yazıp devam etsin": "İstek belirsizse en olası yorumla devam et, neyi varsaydığını sonda söyle.",
+    },
+    "bitti": {
+        "kod yazılınca": "Kod yazılınca “bitti” diyebilirsin; denemediysen denemediğini açıkça yaz.",
+        "testler geçince": "Testleri çalıştırıp sonucu göstermeden “bitti” deme.",
+        "testler geçip değişiklik çalışırken denenince": "Testler geçmeden ve değişikliği çalışırken denemeden “bitti” deme.",
+    },
+    "hatirlatma": {
+        "açık işleri ve yaklaşan tarihleri hatırlatsın": "Oturum başında açık işleri ve yaklaşan tarihleri kısaca söyle.",
+        "yalnız yaklaşan tarihleri söylesin": "Oturum başında yalnız yaklaşan tarihleri söyle, açık işleri sayma.",
+        "ben sormadıkça hatırlatmasın": "Sorulmadıkça açık iş ya da tarih hatırlatma.",
+    },
+}
+YETKI_ADLARI = {"duzenleme": "dosya düzenlemek", "silme": "dosya silmek", "paket": "paket kurmak",
+                "commit": "commit atmak", "push": "push etmek", "disari": "dışarı veri göndermek"}
+YETKI_CUMLELERI = {"kendi": "Sormadan yapabileceklerin", "sor": "Her seferinde önce onay alacakların",
+                   "yapma": "Hiç yapmayıp kullanıcıya bırakacakların"}
+
+
+def _tek_satir(deger) -> str:
+    return " ".join(str(deger or "").split())[:300]
+
+
+def _kaydetme(profil: dict) -> str:
+    liste = profil.get("profil", {}).get("kaydetme") or []
+    return _tek_satir(", ".join(map(_tek_satir, liste)))
+
+
+def tercih_kurallari(profil: dict) -> str:
+    """Anket cevaplarını, her oturumun başında yüklenen çalışma çekirdeğine kural olarak yazar."""
+    c = profil.get("profil", {})
+    kurallar = [cumleler[c[alan]] for alan, cumleler in TERCIH_CUMLELERI.items() if c.get(alan) in cumleler]
+    yetkiler = c.get("yetkiler") or {}
+    for deger, baslik in YETKI_CUMLELERI.items():
+        adlar = [ad for k, ad in YETKI_ADLARI.items() if yetkiler.get(k) == deger]
+        if adlar:
+            kurallar.append(f"{baslik}: {', '.join(adlar)}.")
+    for alan, bas in (("bildigi", "Şu konularda temeli anlatma, doğrudan ayrıntıya gir"),
+                      ("ogreniyor", "Şu konularda önce kavramı kısaca açıkla"),
+                      ("sinir_eden", "Kullanıcının istemediği davranış")):
+        if _tek_satir(c.get(alan)):
+            kurallar.append(f"{bas}: {_tek_satir(c[alan]).rstrip('.')}.")
+    if _kaydetme(profil):
+        kurallar.append(f"Hiçbir nota, hafıza dosyasına ya da özete yazma: {_kaydetme(profil)}.")
+    if not kurallar:
+        return ""
+    return "\n".join([
+        "- **Kurulumda seçilen tercihler.** Üstteki genel maddelerle çelişirse bunlar geçerlidir; sırları koruma ve",
+        "  silmeden önce onay alma gevşemez. Kullanıcı sonradan farklı bir şey isterse ilgili maddeyi güncelle.",
+        *[f"- {k}" for k in kurallar]])
 
 
 def profil_notu(profil: dict, degerler: dict[str, str]) -> str:
@@ -75,6 +145,8 @@ def profil_notu(profil: dict, degerler: dict[str, str]) -> str:
         if not deger:
             continue
         dolu = True
+        if anahtar == "yetkiler":
+            deger = [f"{YETKI_ADLARI[k]}: {v}" for k, v in deger.items() if k in YETKI_ADLARI]
         if isinstance(deger, list) and anahtar in ("projeler", "tarihler"):
             satirlar += [f"## {etiket}", "", *[f"- {d}" for d in deger], ""]
         else:
@@ -214,6 +286,19 @@ def main() -> int:
         if not args.kuru:
             profil_yolu.parent.mkdir(parents=True, exist_ok=True)
             profil_yolu.write_text(profil_notu(profil, degerler), encoding="utf-8")
+
+    if degerler["TERCIH_KURALLARI"]:
+        cekirdek = "850-hafiza/calisma-cekirdegi.md"
+        if cekirdek in atlanan:
+            rapor.append(f"ELLE  {cekirdek} zaten vardı; şu tercihleri `## Kurallar` bölümüne ekle:\n" + degerler["TERCIH_KURALLARI"])
+        else:
+            rapor.append(f"KURAL {cekirdek} (anketteki tercihler)")
+    if _kaydetme(profil):
+        sinir = hedef / ".beyin/config/kaydetme.txt"
+        rapor.append("YAZ   .beyin/config/kaydetme.txt (oturum özetine girmeyecek konular)")
+        if not args.kuru and not sinir.exists():
+            sinir.parent.mkdir(parents=True, exist_ok=True)
+            sinir.write_text(_kaydetme(profil) + "\n", encoding="utf-8")
 
     for ad in araclar or ["antigravity"]:
         dosya = ".claude/settings.json" if ad == "claude" else ".agents/hooks.json"
